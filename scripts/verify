@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Single definition of "done" for this repo. Used locally, by pre-commit, by agents, and by CI.
+# Bootstraps its own virtualenv; nothing to install by hand.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+FAST=0; [[ "${1:-}" == "--fast" ]] && FAST=1
+
+if [[ -z "${VAD_NO_VENV:-}" ]]; then
+  PY="${PYTHON:-python3}"; command -v "$PY" >/dev/null || PY=python
+  [[ -d .venv ]] || "$PY" -m venv .venv
+  if [[ -f .venv/Scripts/activate ]]; then source .venv/Scripts/activate; else source .venv/bin/activate; fi
+  python -m pip install -q --disable-pip-version-check -e ".[dev]"
+fi
+
+echo "== lint";   ruff check .
+echo "== format"; ruff format --check .
+echo "== repo checks"; python -m vad.checks all
+if [[ $FAST -eq 0 ]]; then echo "== tests"; python -m pytest -q; fi
+echo "verify: PASS"

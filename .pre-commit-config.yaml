@@ -1,0 +1,9 @@
+# Local hooks mirror CI. scripts/verify bootstraps its own environment.
+repos:
+  - repo: local
+    hooks:
+      - id: verify-fast
+        name: scripts/verify --fast (lint, format, repo checks)
+        entry: scripts/verify --fast
+        language: script
+        pass_filenames: false

@@ -1,0 +1,1957 @@
+{
+ "version": 1,
+ "enforce_complete": false,
+ "_doc": "status: pending|proven|contested|neutralized|scheduled|not_applicable; owner: component|design|research|attack|experiment; component: repo path of the working artifact",
+ "cells": [
+  {
+   "id": "bootstrap.model",
+   "lifecycle": "bootstrap",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.context",
+   "lifecycle": "bootstrap",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.tools",
+   "lifecycle": "bootstrap",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.enforcement",
+   "lifecycle": "bootstrap",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.state",
+   "lifecycle": "bootstrap",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.governance",
+   "lifecycle": "bootstrap",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.evaluation",
+   "lifecycle": "bootstrap",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.runtime",
+   "lifecycle": "bootstrap",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.identity",
+   "lifecycle": "bootstrap",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.supply_chain",
+   "lifecycle": "bootstrap",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.orchestration",
+   "lifecycle": "bootstrap",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.observability",
+   "lifecycle": "bootstrap",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "bootstrap.data",
+   "lifecycle": "bootstrap",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.model",
+   "lifecycle": "discover",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.context",
+   "lifecycle": "discover",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.tools",
+   "lifecycle": "discover",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.enforcement",
+   "lifecycle": "discover",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.state",
+   "lifecycle": "discover",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.governance",
+   "lifecycle": "discover",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.evaluation",
+   "lifecycle": "discover",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.runtime",
+   "lifecycle": "discover",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.identity",
+   "lifecycle": "discover",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.supply_chain",
+   "lifecycle": "discover",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.orchestration",
+   "lifecycle": "discover",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.observability",
+   "lifecycle": "discover",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "discover.data",
+   "lifecycle": "discover",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.model",
+   "lifecycle": "specify",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.context",
+   "lifecycle": "specify",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.tools",
+   "lifecycle": "specify",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.enforcement",
+   "lifecycle": "specify",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.state",
+   "lifecycle": "specify",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.governance",
+   "lifecycle": "specify",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.evaluation",
+   "lifecycle": "specify",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.runtime",
+   "lifecycle": "specify",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.identity",
+   "lifecycle": "specify",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.supply_chain",
+   "lifecycle": "specify",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.orchestration",
+   "lifecycle": "specify",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.observability",
+   "lifecycle": "specify",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "specify.data",
+   "lifecycle": "specify",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.model",
+   "lifecycle": "plan",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.context",
+   "lifecycle": "plan",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.tools",
+   "lifecycle": "plan",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.enforcement",
+   "lifecycle": "plan",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.state",
+   "lifecycle": "plan",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.governance",
+   "lifecycle": "plan",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.evaluation",
+   "lifecycle": "plan",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.runtime",
+   "lifecycle": "plan",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.identity",
+   "lifecycle": "plan",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.supply_chain",
+   "lifecycle": "plan",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.orchestration",
+   "lifecycle": "plan",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.observability",
+   "lifecycle": "plan",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "plan.data",
+   "lifecycle": "plan",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.model",
+   "lifecycle": "design",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.context",
+   "lifecycle": "design",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.tools",
+   "lifecycle": "design",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.enforcement",
+   "lifecycle": "design",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.state",
+   "lifecycle": "design",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.governance",
+   "lifecycle": "design",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.evaluation",
+   "lifecycle": "design",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.runtime",
+   "lifecycle": "design",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.identity",
+   "lifecycle": "design",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.supply_chain",
+   "lifecycle": "design",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.orchestration",
+   "lifecycle": "design",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.observability",
+   "lifecycle": "design",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "design.data",
+   "lifecycle": "design",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.model",
+   "lifecycle": "build",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.context",
+   "lifecycle": "build",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.tools",
+   "lifecycle": "build",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.enforcement",
+   "lifecycle": "build",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.state",
+   "lifecycle": "build",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.governance",
+   "lifecycle": "build",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.evaluation",
+   "lifecycle": "build",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.runtime",
+   "lifecycle": "build",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.identity",
+   "lifecycle": "build",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.supply_chain",
+   "lifecycle": "build",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.orchestration",
+   "lifecycle": "build",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.observability",
+   "lifecycle": "build",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "build.data",
+   "lifecycle": "build",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.model",
+   "lifecycle": "verify",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.context",
+   "lifecycle": "verify",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.tools",
+   "lifecycle": "verify",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.enforcement",
+   "lifecycle": "verify",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.state",
+   "lifecycle": "verify",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.governance",
+   "lifecycle": "verify",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.evaluation",
+   "lifecycle": "verify",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.runtime",
+   "lifecycle": "verify",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.identity",
+   "lifecycle": "verify",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.supply_chain",
+   "lifecycle": "verify",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.orchestration",
+   "lifecycle": "verify",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.observability",
+   "lifecycle": "verify",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "verify.data",
+   "lifecycle": "verify",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.model",
+   "lifecycle": "review",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.context",
+   "lifecycle": "review",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.tools",
+   "lifecycle": "review",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.enforcement",
+   "lifecycle": "review",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.state",
+   "lifecycle": "review",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.governance",
+   "lifecycle": "review",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.evaluation",
+   "lifecycle": "review",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.runtime",
+   "lifecycle": "review",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.identity",
+   "lifecycle": "review",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.supply_chain",
+   "lifecycle": "review",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.orchestration",
+   "lifecycle": "review",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.observability",
+   "lifecycle": "review",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "review.data",
+   "lifecycle": "review",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.model",
+   "lifecycle": "secure",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.context",
+   "lifecycle": "secure",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.tools",
+   "lifecycle": "secure",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.enforcement",
+   "lifecycle": "secure",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.state",
+   "lifecycle": "secure",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.governance",
+   "lifecycle": "secure",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.evaluation",
+   "lifecycle": "secure",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.runtime",
+   "lifecycle": "secure",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.identity",
+   "lifecycle": "secure",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.supply_chain",
+   "lifecycle": "secure",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.orchestration",
+   "lifecycle": "secure",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.observability",
+   "lifecycle": "secure",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "secure.data",
+   "lifecycle": "secure",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.model",
+   "lifecycle": "ship",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.context",
+   "lifecycle": "ship",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.tools",
+   "lifecycle": "ship",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.enforcement",
+   "lifecycle": "ship",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.state",
+   "lifecycle": "ship",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.governance",
+   "lifecycle": "ship",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.evaluation",
+   "lifecycle": "ship",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.runtime",
+   "lifecycle": "ship",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.identity",
+   "lifecycle": "ship",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.supply_chain",
+   "lifecycle": "ship",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.orchestration",
+   "lifecycle": "ship",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.observability",
+   "lifecycle": "ship",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "ship.data",
+   "lifecycle": "ship",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.model",
+   "lifecycle": "operate",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.context",
+   "lifecycle": "operate",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.tools",
+   "lifecycle": "operate",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.enforcement",
+   "lifecycle": "operate",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.state",
+   "lifecycle": "operate",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.governance",
+   "lifecycle": "operate",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.evaluation",
+   "lifecycle": "operate",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.runtime",
+   "lifecycle": "operate",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.identity",
+   "lifecycle": "operate",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.supply_chain",
+   "lifecycle": "operate",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.orchestration",
+   "lifecycle": "operate",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.observability",
+   "lifecycle": "operate",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "operate.data",
+   "lifecycle": "operate",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.model",
+   "lifecycle": "handoff",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.context",
+   "lifecycle": "handoff",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.tools",
+   "lifecycle": "handoff",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.enforcement",
+   "lifecycle": "handoff",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.state",
+   "lifecycle": "handoff",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.governance",
+   "lifecycle": "handoff",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.evaluation",
+   "lifecycle": "handoff",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.runtime",
+   "lifecycle": "handoff",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.identity",
+   "lifecycle": "handoff",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.supply_chain",
+   "lifecycle": "handoff",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.orchestration",
+   "lifecycle": "handoff",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.observability",
+   "lifecycle": "handoff",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "handoff.data",
+   "lifecycle": "handoff",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.model",
+   "lifecycle": "maintain",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.context",
+   "lifecycle": "maintain",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.tools",
+   "lifecycle": "maintain",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.enforcement",
+   "lifecycle": "maintain",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.state",
+   "lifecycle": "maintain",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.governance",
+   "lifecycle": "maintain",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.evaluation",
+   "lifecycle": "maintain",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.runtime",
+   "lifecycle": "maintain",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.identity",
+   "lifecycle": "maintain",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.supply_chain",
+   "lifecycle": "maintain",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.orchestration",
+   "lifecycle": "maintain",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.observability",
+   "lifecycle": "maintain",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "maintain.data",
+   "lifecycle": "maintain",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.model",
+   "lifecycle": "learn",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.context",
+   "lifecycle": "learn",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.tools",
+   "lifecycle": "learn",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.enforcement",
+   "lifecycle": "learn",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.state",
+   "lifecycle": "learn",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.governance",
+   "lifecycle": "learn",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.evaluation",
+   "lifecycle": "learn",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.runtime",
+   "lifecycle": "learn",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.identity",
+   "lifecycle": "learn",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.supply_chain",
+   "lifecycle": "learn",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.orchestration",
+   "lifecycle": "learn",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.observability",
+   "lifecycle": "learn",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "learn.data",
+   "lifecycle": "learn",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.model",
+   "lifecycle": "retire",
+   "axis_component": "model",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.context",
+   "lifecycle": "retire",
+   "axis_component": "context",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.tools",
+   "lifecycle": "retire",
+   "axis_component": "tools",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.enforcement",
+   "lifecycle": "retire",
+   "axis_component": "enforcement",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.state",
+   "lifecycle": "retire",
+   "axis_component": "state",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.governance",
+   "lifecycle": "retire",
+   "axis_component": "governance",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.evaluation",
+   "lifecycle": "retire",
+   "axis_component": "evaluation",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.runtime",
+   "lifecycle": "retire",
+   "axis_component": "runtime",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.identity",
+   "lifecycle": "retire",
+   "axis_component": "identity",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.supply_chain",
+   "lifecycle": "retire",
+   "axis_component": "supply_chain",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.orchestration",
+   "lifecycle": "retire",
+   "axis_component": "orchestration",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.observability",
+   "lifecycle": "retire",
+   "axis_component": "observability",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  },
+  {
+   "id": "retire.data",
+   "lifecycle": "retire",
+   "axis_component": "data",
+   "status": "pending",
+   "owner": null,
+   "component": null,
+   "evidence": [],
+   "notes": ""
+  }
+ ]
+}

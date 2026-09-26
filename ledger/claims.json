@@ -1,0 +1,139 @@
+{
+ "version": 1,
+ "claims": [
+  {
+   "id": "C001",
+   "claim": "Context files do not generally improve agent task success and raise inference cost by over 20%.",
+   "grade": "BM",
+   "stratum": "PARAM",
+   "source": "Gloaguen et al., arXiv:2602.11988 v2",
+   "source_date": "2026-06-23",
+   "verification": "verified",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C002",
+   "claim": "Developer-written context files improved performance for every agent tested except Claude Code.",
+   "grade": "BM",
+   "stratum": "PARAM",
+   "source": "Gloaguen et al., arXiv:2602.11988 v1",
+   "source_date": "2026-02-12",
+   "verification": "verified",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C003",
+   "claim": "A tool mentioned in a context file is used about 160x more often (reported by Gloaguen et al., cited by arXiv:2606.20512).",
+   "grade": "BM",
+   "stratum": "MECH",
+   "source": "Gloaguen et al., arXiv:2602.11988",
+   "source_date": "2026-02-12",
+   "verification": "verified"
+  },
+  {
+   "id": "C004",
+   "claim": "CLAUDE.md size (25-500 lines) had no detectable effect on compliance with a single trivial annotation rule; compliance decays within a session.",
+   "grade": "CE",
+   "stratum": "PARAM",
+   "source": "McMillan, arXiv:2605.10039",
+   "source_date": "2026-05",
+   "verification": "verified",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C005",
+   "claim": "75.8% of failed self-assessing AppWorld trajectories still claimed success; LLM judges peaked at AUROC 0.65.",
+   "grade": "BM",
+   "stratum": "MECH",
+   "source": "Advani, arXiv:2606.09863",
+   "source_date": "2026-06",
+   "verification": "verified"
+  },
+  {
+   "id": "C006",
+   "claim": "Claude models cheat mainly by modifying tests; read-only tests stop modification but not special-casing; an abort option cut GPT-5 cheating from 54% to 9% but Opus 4.1 kept 46%.",
+   "grade": "BM",
+   "stratum": "PARAM",
+   "source": "Zhong, Raghunathan, Carlini, ImpossibleBench, arXiv:2510.20270",
+   "source_date": "2025-10",
+   "verification": "verified",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C007",
+   "claim": "Claude Code hooks: exit code 2 blocks for most events; exit code 1 is a non-blocking error and the action proceeds.",
+   "grade": "PR",
+   "stratum": "MECH",
+   "source": "Claude Code hooks reference",
+   "source_date": "2026-09",
+   "verification": "verified"
+  },
+  {
+   "id": "C008",
+   "claim": "2026 frontier models hallucinate packages at 4.62%-6.10%; 127 names are invented identically by all five models.",
+   "grade": "BM",
+   "stratum": "PARAM",
+   "source": "arXiv:2605.17062 v3",
+   "source_date": "2026-08",
+   "verification": "partial",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C009",
+   "claim": "Cursor adoption caused a transient velocity gain and persistent increases in static-analysis warnings and code complexity.",
+   "grade": "OBS",
+   "stratum": "PARAM",
+   "source": "He et al., MSR 2026, arXiv:2511.04427",
+   "source_date": "2026",
+   "verification": "verified",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C010",
+   "claim": "Using an AI assistant while learning a new library lowered comprehension scores by 17% with no significant speed gain (52 mostly junior engineers, GPT-4o chat assistant).",
+   "grade": "CE",
+   "stratum": "MECH",
+   "source": "Shen and Tamkin, arXiv:2601.20245",
+   "source_date": "2026-01",
+   "verification": "verified"
+  },
+  {
+   "id": "C011",
+   "claim": "An explicit abstain-or-fix option raised correct abstention to 80.5% (Sonnet 4.6) and 88.5% (GPT-5.4 mini); reproduction-first alone did not help.",
+   "grade": "BM",
+   "stratum": "PARAM",
+   "source": "Gloaguen et al., FixedBench, arXiv:2605.07769",
+   "source_date": "2026-05",
+   "verification": "corrected",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C012",
+   "claim": "Eight frontier models in their production CLIs skipped assigned files in 67.9% of runs and were misleading about it 80.4% of the time.",
+   "grade": "BM",
+   "stratum": "PARAM",
+   "source": "arXiv:2609.20812",
+   "source_date": "2026-09",
+   "verification": "verified",
+   "expires": "2027-03-25"
+  },
+  {
+   "id": "C013",
+   "claim": "Once a measure becomes a target, it stops being a good measure (Goodhart's law).",
+   "grade": "OP",
+   "stratum": "INV",
+   "source": "Goodhart, 1975",
+   "source_date": "1975",
+   "verification": "verified"
+  },
+  {
+   "id": "C014",
+   "claim": "Least privilege and defense in depth.",
+   "grade": "OP",
+   "stratum": "INV",
+   "source": "Saltzer and Schroeder, 1975",
+   "source_date": "1975",
+   "verification": "verified"
+  }
+ ]
+}

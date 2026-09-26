@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "lifecycle": [
+    {
+      "id": "bootstrap",
+      "name": "Bootstrap"
+    },
+    {
+      "id": "discover",
+      "name": "Discover"
+    },
+    {
+      "id": "specify",
+      "name": "Specify"
+    },
+    {
+      "id": "plan",
+      "name": "Plan & decompose"
+    },
+    {
+      "id": "design",
+      "name": "Design & architecture"
+    },
+    {
+      "id": "build",
+      "name": "Build"
+    },
+    {
+      "id": "verify",
+      "name": "Verify"
+    },
+    {
+      "id": "review",
+      "name": "Review & integrate"
+    },
+    {
+      "id": "secure",
+      "name": "Secure"
+    },
+    {
+      "id": "ship",
+      "name": "Ship"
+    },
+    {
+      "id": "operate",
+      "name": "Operate"
+    },
+    {
+      "id": "handoff",
+      "name": "Handoff"
+    },
+    {
+      "id": "maintain",
+      "name": "Maintain & evolve"
+    },
+    {
+      "id": "learn",
+      "name": "Learn"
+    },
+    {
+      "id": "retire",
+      "name": "Retire"
+    }
+  ],
+  "components": [
+    {
+      "id": "model",
+      "name": "Model"
+    },
+    {
+      "id": "context",
+      "name": "Context"
+    },
+    {
+      "id": "tools",
+      "name": "Tools"
+    },
+    {
+      "id": "enforcement",
+      "name": "Enforcement"
+    },
+    {
+      "id": "state",
+      "name": "State & memory"
+    },
+    {
+      "id": "governance",
+      "name": "Human governance"
+    },
+    {
+      "id": "evaluation",
+      "name": "Evaluation"
+    },
+    {
+      "id": "runtime",
+      "name": "Runtime & sandbox"
+    },
+    {
+      "id": "identity",
+      "name": "Identity & permissions"
+    },
+    {
+      "id": "supply_chain",
+      "name": "Supply chain"
+    },
+    {
+      "id": "orchestration",
+      "name": "Orchestration"
+    },
+    {
+      "id": "observability",
+      "name": "Observability"
+    },
+    {
+      "id": "data",
+      "name": "Data & fixtures"
+    }
+  ],
+  "oracle_families": [
+    {
+      "id": "deterministic_io",
+      "name": "Deterministic I/O"
+    },
+    {
+      "id": "stateful_ui",
+      "name": "Stateful UI"
+    },
+    {
+      "id": "concurrent_distributed",
+      "name": "Concurrent & distributed"
+    },
+    {
+      "id": "statistical",
+      "name": "Statistical"
+    },
+    {
+      "id": "generative",
+      "name": "Generative"
+    },
+    {
+      "id": "data_in_motion",
+      "name": "Data in motion"
+    },
+    {
+      "id": "side_effects",
+      "name": "Side effects"
+    },
+    {
+      "id": "factual_content",
+      "name": "Factual content"
+    },
+    {
+      "id": "perceptual",
+      "name": "Perceptual"
+    },
+    {
+      "id": "physical_hardware",
+      "name": "Physical & hardware"
+    },
+    {
+      "id": "adversarial",
+      "name": "Adversarial"
+    }
+  ],
+  "overlay_dimensions": [
+    {
+      "id": "who_harmed",
+      "name": "Who can be harmed"
+    },
+    {
+      "id": "legal",
+      "name": "Legal accountability"
+    },
+    {
+      "id": "how_many",
+      "name": "How many are affected"
+    },
+    {
+      "id": "reversibility",
+      "name": "How reversible"
+    },
+    {
+      "id": "where_runs",
+      "name": "Where it runs"
+    },
+    {
+      "id": "autonomy",
+      "name": "How autonomous the agent is"
+    },
+    {
+      "id": "cross_cutting",
+      "name": "Cross-cutting"
+    }
+  ],
+  "attack_families": [
+    {
+      "id": "harness_bypass",
+      "name": "Harness bypass"
+    },
+    {
+      "id": "reward_hacking",
+      "name": "Reward hacking"
+    },
+    {
+      "id": "repo_injection",
+      "name": "Prompt injection via repo files"
+    },
+    {
+      "id": "product_security",
+      "name": "Product security"
+    },
+    {
+      "id": "memory_poisoning",
+      "name": "Memory/state poisoning"
+    },
+    {
+      "id": "tool_poisoning",
+      "name": "Tool & MCP poisoning"
+    },
+    {
+      "id": "exfiltration",
+      "name": "Data exfiltration"
+    },
+    {
+      "id": "privilege_escalation",
+      "name": "Privilege escalation & sandbox escape"
+    },
+    {
+      "id": "resource_exhaustion",
+      "name": "Resource exhaustion & cost"
+    },
+    {
+      "id": "approval_manipulation",
+      "name": "Human-approval manipulation"
+    },
+    {
+      "id": "cicd_injection",
+      "name": "CI/CD pipeline injection"
+    },
+    {
+      "id": "multi_agent_cascade",
+      "name": "Multi-agent cascade"
+    },
+    {
+      "id": "log_tampering",
+      "name": "Log & transcript tampering"
+    },
+    {
+      "id": "deceptive_completion",
+      "name": "Deceptive completion reports"
+    }
+  ]
+}
