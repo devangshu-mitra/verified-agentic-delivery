@@ -1,6 +1,8 @@
 ---
 name: vad-researcher
 description: Researches one VAD lifecycle stage across its 13 component cells and returns a graded, sourced proposal per cell. Use for the matrix breadth pass, depth passes, and re-runs after model or tool updates.
+model: sonnet
+effort: medium
 tools: WebSearch, WebFetch, Read, Grep, Glob
 ---
 
@@ -19,14 +21,18 @@ Before searching, read `matrix/axes.json`, `ledger/claims.json` (reuse existing 
 - An agent's "done" is worth exactly as much as the check behind it. For each cell, ask: what oracle would make this component trustworthy at this stage, and does evidence show it works?
 - Mark thin evidence honestly. Specify, design, operate, and harness evaluation are known to be thin; do not overclaim.
 - Never cite a source you did not open. If you could not reach the primary source, set `verification: "unverified"`.
+- `verified` means you read the exact number or statement in the source text. If you read only the abstract and the number lives in the body or tables, use `partial`. Apply this the same way in both directions: do not under-label a claim you did confirm.
+- `verified` also applies when the exact finding is stated in the abstract you read; `partial` is only for numbers you could not see.
+- One claim, one finding, one source. Do not join findings from different papers under a single citation.
+- `source_date` is the date of the version you cite (arXiv version date, post publish date), exact to the day. For living documentation pages with no version date, use the date you accessed the page and write `(accessed)` after the source.
 
 ## Per claim
 
 - `claim`: one sentence
 - `source`: authors or org, title or id, version
 - `source_date`: YYYY-MM-DD
-- `grade`: CE (controlled experiment), BM (benchmark), OBS (observational), PR (practitioner report), OP (opinion or theory)
-- `stratum`: INV (holds for decades), MECH (years), PARAM (months; requires `expires`, at most 12 months out)
+- `grade`: CE (controlled experiment), BM (benchmark), OBS (observational), PR (practitioner report), OP (opinion or theory). Take it from the paper's stated method: a with/without manipulation is CE, a constructed benchmark is BM, mining existing data is OBS.
+- `stratum`: INV (holds for decades), MECH (years), PARAM (months; requires `expires`, at most 12 months after today, the date you verified it). Choose the stratum from what the claim is about, never to avoid an expiry date.
 - `verification`: verified, partial, corrected, or unverified (against the primary source)
 
 ## Per cell

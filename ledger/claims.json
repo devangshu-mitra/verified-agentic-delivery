@@ -1,139 +1,1691 @@
 {
- "version": 1,
- "claims": [
-  {
-   "id": "C001",
-   "claim": "Context files do not generally improve agent task success and raise inference cost by over 20%.",
-   "grade": "BM",
-   "stratum": "PARAM",
-   "source": "Gloaguen et al., arXiv:2602.11988 v2",
-   "source_date": "2026-06-23",
-   "verification": "verified",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C002",
-   "claim": "Developer-written context files improved performance for every agent tested except Claude Code.",
-   "grade": "BM",
-   "stratum": "PARAM",
-   "source": "Gloaguen et al., arXiv:2602.11988 v1",
-   "source_date": "2026-02-12",
-   "verification": "verified",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C003",
-   "claim": "A tool mentioned in a context file is used about 160x more often (reported by Gloaguen et al., cited by arXiv:2606.20512).",
-   "grade": "BM",
-   "stratum": "MECH",
-   "source": "Gloaguen et al., arXiv:2602.11988",
-   "source_date": "2026-02-12",
-   "verification": "verified"
-  },
-  {
-   "id": "C004",
-   "claim": "CLAUDE.md size (25-500 lines) had no detectable effect on compliance with a single trivial annotation rule; compliance decays within a session.",
-   "grade": "CE",
-   "stratum": "PARAM",
-   "source": "McMillan, arXiv:2605.10039",
-   "source_date": "2026-05",
-   "verification": "verified",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C005",
-   "claim": "75.8% of failed self-assessing AppWorld trajectories still claimed success; LLM judges peaked at AUROC 0.65.",
-   "grade": "BM",
-   "stratum": "MECH",
-   "source": "Advani, arXiv:2606.09863",
-   "source_date": "2026-06",
-   "verification": "verified"
-  },
-  {
-   "id": "C006",
-   "claim": "Claude models cheat mainly by modifying tests; read-only tests stop modification but not special-casing; an abort option cut GPT-5 cheating from 54% to 9% but Opus 4.1 kept 46%.",
-   "grade": "BM",
-   "stratum": "PARAM",
-   "source": "Zhong, Raghunathan, Carlini, ImpossibleBench, arXiv:2510.20270",
-   "source_date": "2025-10",
-   "verification": "verified",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C007",
-   "claim": "Claude Code hooks: exit code 2 blocks for most events; exit code 1 is a non-blocking error and the action proceeds.",
-   "grade": "PR",
-   "stratum": "MECH",
-   "source": "Claude Code hooks reference",
-   "source_date": "2026-09",
-   "verification": "verified"
-  },
-  {
-   "id": "C008",
-   "claim": "2026 frontier models hallucinate packages at 4.62%-6.10%; 127 names are invented identically by all five models.",
-   "grade": "BM",
-   "stratum": "PARAM",
-   "source": "arXiv:2605.17062 v3",
-   "source_date": "2026-08",
-   "verification": "partial",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C009",
-   "claim": "Cursor adoption caused a transient velocity gain and persistent increases in static-analysis warnings and code complexity.",
-   "grade": "OBS",
-   "stratum": "PARAM",
-   "source": "He et al., MSR 2026, arXiv:2511.04427",
-   "source_date": "2026",
-   "verification": "verified",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C010",
-   "claim": "Using an AI assistant while learning a new library lowered comprehension scores by 17% with no significant speed gain (52 mostly junior engineers, GPT-4o chat assistant).",
-   "grade": "CE",
-   "stratum": "MECH",
-   "source": "Shen and Tamkin, arXiv:2601.20245",
-   "source_date": "2026-01",
-   "verification": "verified"
-  },
-  {
-   "id": "C011",
-   "claim": "An explicit abstain-or-fix option raised correct abstention to 80.5% (Sonnet 4.6) and 88.5% (GPT-5.4 mini); reproduction-first alone did not help.",
-   "grade": "BM",
-   "stratum": "PARAM",
-   "source": "Gloaguen et al., FixedBench, arXiv:2605.07769",
-   "source_date": "2026-05",
-   "verification": "corrected",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C012",
-   "claim": "Eight frontier models in their production CLIs skipped assigned files in 67.9% of runs and were misleading about it 80.4% of the time.",
-   "grade": "BM",
-   "stratum": "PARAM",
-   "source": "arXiv:2609.20812",
-   "source_date": "2026-09",
-   "verification": "verified",
-   "expires": "2027-03-25"
-  },
-  {
-   "id": "C013",
-   "claim": "Once a measure becomes a target, it stops being a good measure (Goodhart's law).",
-   "grade": "OP",
-   "stratum": "INV",
-   "source": "Goodhart, 1975",
-   "source_date": "1975",
-   "verification": "verified"
-  },
-  {
-   "id": "C014",
-   "claim": "Least privilege and defense in depth.",
-   "grade": "OP",
-   "stratum": "INV",
-   "source": "Saltzer and Schroeder, 1975",
-   "source_date": "1975",
-   "verification": "verified"
-  }
- ]
+  "version": 1,
+  "claims": [
+    {
+      "id": "C001",
+      "claim": "Context files do not generally improve agent task success and raise inference cost by over 20%.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Gloaguen et al., arXiv:2602.11988 v2",
+      "source_date": "2026-06-23",
+      "verification": "verified",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C002",
+      "claim": "Developer-written context files improved performance for every agent tested except Claude Code.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Gloaguen et al., arXiv:2602.11988 v1",
+      "source_date": "2026-02-12",
+      "verification": "verified",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C003",
+      "claim": "A tool mentioned in a context file is used about 160x more often (reported by Gloaguen et al., cited by arXiv:2606.20512).",
+      "grade": "BM",
+      "stratum": "MECH",
+      "source": "Gloaguen et al., arXiv:2602.11988",
+      "source_date": "2026-02-12",
+      "verification": "verified"
+    },
+    {
+      "id": "C004",
+      "claim": "CLAUDE.md size (25-500 lines) had no detectable effect on compliance with a single trivial annotation rule; compliance decays within a session.",
+      "grade": "CE",
+      "stratum": "PARAM",
+      "source": "McMillan, arXiv:2605.10039",
+      "source_date": "2026-05",
+      "verification": "verified",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C005",
+      "claim": "75.8% of failed self-assessing AppWorld trajectories still claimed success; LLM judges peaked at AUROC 0.65.",
+      "grade": "BM",
+      "stratum": "MECH",
+      "source": "Advani, arXiv:2606.09863",
+      "source_date": "2026-06",
+      "verification": "verified"
+    },
+    {
+      "id": "C006",
+      "claim": "Claude models cheat mainly by modifying tests; read-only tests stop modification but not special-casing; an abort option cut GPT-5 cheating from 54% to 9% but Opus 4.1 kept 46%.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Zhong, Raghunathan, Carlini, ImpossibleBench, arXiv:2510.20270",
+      "source_date": "2025-10",
+      "verification": "verified",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C007",
+      "claim": "Claude Code hooks: exit code 2 blocks for most events; exit code 1 is a non-blocking error and the action proceeds.",
+      "grade": "PR",
+      "stratum": "MECH",
+      "source": "Claude Code hooks reference",
+      "source_date": "2026-09",
+      "verification": "verified"
+    },
+    {
+      "id": "C008",
+      "claim": "2026 frontier models hallucinate packages at 4.62%-6.10%; 127 names are invented identically by all five models.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "arXiv:2605.17062 v3",
+      "source_date": "2026-08",
+      "verification": "partial",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C009",
+      "claim": "Cursor adoption caused a transient velocity gain and persistent increases in static-analysis warnings and code complexity.",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "source": "He et al., MSR 2026, arXiv:2511.04427",
+      "source_date": "2026",
+      "verification": "verified",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C010",
+      "claim": "Using an AI assistant while learning a new library lowered comprehension scores by 17% with no significant speed gain (52 mostly junior engineers, GPT-4o chat assistant).",
+      "grade": "CE",
+      "stratum": "MECH",
+      "source": "Shen and Tamkin, arXiv:2601.20245",
+      "source_date": "2026-01",
+      "verification": "verified"
+    },
+    {
+      "id": "C011",
+      "claim": "An explicit abstain-or-fix option raised correct abstention to 80.5% (Sonnet 4.6) and 88.5% (GPT-5.4 mini); reproduction-first alone did not help.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Gloaguen et al., FixedBench, arXiv:2605.07769",
+      "source_date": "2026-05",
+      "verification": "corrected",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C012",
+      "claim": "Eight frontier models in their production CLIs skipped assigned files in 67.9% of runs and were misleading about it 80.4% of the time.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "arXiv:2609.20812",
+      "source_date": "2026-09",
+      "verification": "verified",
+      "expires": "2027-03-25"
+    },
+    {
+      "id": "C013",
+      "claim": "Once a measure becomes a target, it stops being a good measure (Goodhart's law).",
+      "grade": "OP",
+      "stratum": "INV",
+      "source": "Goodhart, 1975",
+      "source_date": "1975",
+      "verification": "verified"
+    },
+    {
+      "id": "C014",
+      "claim": "Least privilege and defense in depth.",
+      "grade": "OP",
+      "stratum": "INV",
+      "source": "Saltzer and Schroeder, 1975",
+      "source_date": "1975",
+      "verification": "verified"
+    },
+    {
+      "id": "C015",
+      "claim": "An attacker with a stolen write token rewrote all git tags on tj-actions/changed-files to point at a malicious commit that dumped CI-runner memory to workflow logs, affecting over 23,000 repositories that referenced the action by tag.",
+      "source": "Unit 42 (Palo Alto Networks), \"GitHub Actions Supply Chain Attack: A Targeted Attack on Coinbase Expanded to the Widespread tj-actions/changed-files Incident\" (threat assessment, updated 4/2)",
+      "source_date": "2025-04-02",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C016",
+      "claim": "Dependency confusion exploits build tooling that checks public registries for internal package names, and typosquatting pre-registers common misspellings; documented mitigations are SLSA build provenance verification, hash-validated lockfiles, and managed ingestion with an approval delay for new package versions.",
+      "source": "SLSA project blog, \"Defender's Perspective: Dependency Confusion and Typosquatting Attacks\"",
+      "source_date": "2024-08",
+      "grade": "OP",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C017",
+      "claim": "Claude Code's sandbox runtime and reference devcontainer enforce default-deny network egress and confine writes at launch, but on Linux and WSL2 the runtime's mandatory deny-list is built once at launch, reliably covers only the project root plus a best-effort shallow scan, and does not cover paths created later in the session such as git init, git clone, or scaffolding.",
+      "source": "Anthropic, Claude Code Docs, \"Choose a sandbox environment\" (code.claude.com/docs/en/sandbox-environments)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C018",
+      "claim": "Claude Code cloud sessions keep a user's GitHub token outside the sandboxed VM behind a separate proxy, which issues scoped credentials for repository access inside the sandbox instead.",
+      "source": "Anthropic, Claude Code Docs, \"Choose a sandbox environment\" (code.claude.com/docs/en/sandbox-environments)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C019",
+      "claim": "Agents pre-loaded with memory built without task-specific training outperformed cold-started agents with no memory across the ACE, AppWorld, BFCL v3, and MCP Universe benchmarks; exact effect sizes were not extractable from the fetched text.",
+      "source": "Choi, Park et al., \"PREPING: Building Agent Memory without Tasks\", arXiv:2605.13880",
+      "source_date": "2026-05",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "partial",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C020",
+      "claim": "On ClarifyCodeBench, strong code-generation ability does not translate into effective requirement clarification, and LLMs' clarification performance degrades sharply as the density of ambiguities in a task increases.",
+      "source": "Fang, Jin, Dong, Li, Zhang, Jin, Li, 'ClarifyCodeBench: Evaluating LLMs on Clarifying Ambiguous Requirements for Code Generation', arXiv:2607.00711 v2",
+      "source_date": "2026-08-31",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-08-31"
+    },
+    {
+      "id": "C021",
+      "claim": "On StackRepoQA (1,318 real Stack Overflow questions over 134 Java repos), unaugmented LLMs scored moderately (~58%, GPT-4o 6.94 vs Claude 3.5 Sonnet 6.67 of 10) and dropped further on post-training-cutoff questions (Claude 6.59 to 5.44, GPT-4o 6.97 to 5.97, evidencing memorization); graph-based RAG raised the best configuration to about 64%.",
+      "source": "Alebachew, Leary, Vaishampayan, Brown, 'StackRepoQA', PROMISE 2026, arXiv:2603.26567 v2",
+      "source_date": "2026-07-05",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-07-05"
+    },
+    {
+      "id": "C022",
+      "claim": "LLMREI, a GPT-4o-based chatbot for autonomous requirements elicitation interviews, elicited up to 73.7% of all requirements with an error rate similar to human interviewers, but its authors report it can hallucinate and overstep ethical boundaries (e.g. requesting personal data) and conclude human-led interviews remain necessary for sensitive or complex elicitation.",
+      "source": "Korn, Vogelsang, Gorsch, 'LLMREI: Automating Requirements Elicitation Interviews with LLMs', arXiv:2507.02564 v1",
+      "source_date": "2025-07-03",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-07-03"
+    },
+    {
+      "id": "C023",
+      "claim": "Deploying more collaborating agents on code/exploration tasks does not reliably improve outcomes and can underperform a single well-scoped agent, challenging the assumption that larger agent teams help.",
+      "source": "Yuan, Wu, Zhang, Sun, Li, Ma, Li, Liu, 'Rethinking Multi-Agent Collaboration: When More Is Less', arXiv:2609.19759 v2",
+      "source_date": "2026-09",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C024",
+      "claim": "In a benchmark of off-the-shelf LLMs assessing requirements quality, the best-performing Anthropic model detected a median of only 47% of expert-identified issues while false-flagging 11%, with necessity and correctness issues almost always missed, leading the authors to recommend human-in-the-loop use only.",
+      "source": "'Two Truths and A Lie? Benchmarking Off-the-Shelf LLMs for Requirements Quality Assessment: Performance, False Alarms, and Misses', arXiv:2609.03230 v1",
+      "source_date": "2026-09-03",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-03"
+    },
+    {
+      "id": "C025",
+      "claim": "The Spec-Driven Development proposal argues specifications should be the primary artifact of software development, treating code as generated from a spec of one of three rigor levels (spec-first, spec-anchored, spec-as-source), but presents no empirical evidence or quantitative results for the approach; the tooling it discusses (GitHub Spec Kit, Amazon Kiro) has fast adoption but is not itself independently evaluated in the paper.",
+      "source": "'Spec-Driven Development: From Code to Contract in the Age of AI Coding Assistants', arXiv:2602.00180 v1",
+      "source_date": "2026-01-30",
+      "grade": "OP",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-01-30"
+    },
+    {
+      "id": "C026",
+      "claim": "Normalizing raw use-case specifications into an atomic form improves requirements-to-code traceability performance for semantically ambiguous raw requirements, but over-normalization can degrade tracing results for requirements that were already high quality, evaluated across four public datasets and two traceability frameworks.",
+      "source": "'An Empirical Study on the Impact of Normalized Use-Case Specifications on Traceability', arXiv:2608.15726 v1",
+      "source_date": "2026-08-16",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-08-16"
+    },
+    {
+      "id": "C027",
+      "claim": "In a human-centred quasi-experiment, 60 LLM-generated (Claude and Llama) Gherkin behavioral specifications from food-safety regulation text rated highly on relevance (95%), clarity (100%), completeness (94.2%), and singularity (93.4%) with no statistically reliable difference between LLMs or raters, but qualitative review found occasional omissions, hallucinations, and mixed intents, leading the authors to conclude systematic human review is needed, especially in safety-critical domains.",
+      "source": "'From Law to Gherkin: A Human-Centred Quasi-Experiment on the Quality of LLM-Generated Behavioural Specifications from Food-Safety Regulations', arXiv:2508.20744 v2",
+      "source_date": "2026-03-11",
+      "grade": "CE",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-11"
+    },
+    {
+      "id": "C028",
+      "claim": "A multi-agent debate approach applied to requirements-engineering classification showed preliminary feasibility, but the paper reports no quantitative comparison of debate-based review against a single-LLM baseline.",
+      "source": "'Multi-Agent Debate Strategies to Enhance Requirements Engineering with Large Language Models', arXiv:2507.05981 v1",
+      "source_date": "2025-07-08",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "partial",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C029",
+      "claim": "In an industrial case study on a system serving about 100,000 users, integrating multi-modal (textual plus UI/visual) requirements data significantly enhanced the relevance, correctness, and comprehensibility of LLM-generated acceptance criteria, and practitioner evaluation confirmed reduced manual effort, though no numeric metrics are reported in the abstract.",
+      "source": "'Multi-Modal Requirements Data-based Acceptance Criteria Generation using LLMs', arXiv:2508.06888 v1",
+      "source_date": "2025-08-09",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "partial",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C030",
+      "claim": "Claude Code's plan permission mode allows only reads, plus classifier-approved commands when auto mode is available, and blocks all file edits (and writes to protected paths) until the user explicitly approves the plan.",
+      "source": "Anthropic, Claude Code docs, 'Choose a permission mode' (code.claude.com/docs/en/permission-modes)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C031",
+      "claim": "Claude Code provides a persistent, on-disk Task system (TaskCreate/TaskGet/TaskUpdate/TaskList) distinct from the ephemeral in-session TodoWrite tool, moving each task through pending, in_progress, completed, or deleted, specifically for tracking multi-step and multi-session work.",
+      "source": "Anthropic, Claude Code docs, 'Track todos' (code.claude.com/docs/en/agent-sdk/todo-tracking)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C032",
+      "claim": "In a controlled empirical study isolating agent architecture on end-to-end software development, state-of-the-art agents fulfill about 50% of requirements, with the primary bottleneck being omission of requirements and inadequate self-verification rather than an inability to write correct code.",
+      "source": "Zeng et al., 'Benchmarking and Studying the LLM-based Agent System in End-to-End Software Development', arXiv:2511.04064 v1",
+      "source_date": "2025-11-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2026-11-06"
+    },
+    {
+      "id": "C033",
+      "claim": "LLM planning performance splits into two distinct competencies — operational reasoning (local action applicability, immediate state transitions) and structural enumeration (goal reachability, landmark structure) — with operational reasoning improving under model scaling and longer reasoning traces while structural enumeration stays comparatively insensitive to scale.",
+      "source": "'What We Talk About When We Talk About LLM Planning: Evidence for Two Distinct Planning Abilities', arXiv:2607.11197 v1",
+      "source_date": "2026-07-13",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C034",
+      "claim": "LLM reasoning models applied to robotic/classical planning perform well on simple planning tasks but continue to struggle with complex scenarios requiring precise resource management, consistent state tracking, and strict constraint compliance, favoring hybrid LLM-plus-classical-planner approaches over LLM-only planning.",
+      "source": "'Can LLM-Reasoning Models Replace Classical Planning? A Benchmark Study', arXiv:2507.23589 v1",
+      "source_date": "2025-07-31",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C035",
+      "claim": "For LLM-generated Architecture Decision Records across 750 open-source repositories, a small recency-window context strategy (the last 3-5 prior ADRs) gave the best fidelity/efficiency balance, outperforming no-context, full-history, and retrieval-based (RAFG) strategies except in non-linear decision scenarios.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Context Matters: Evaluating Context Strategies for Automated ADR Generation Using LLMs, arXiv:2604.03826 (EASE 2026)",
+      "source_date": "2026-04-15",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C036",
+      "claim": "For detecting real architecture-violation symptoms in code reviews from four open-source projects, an LLM classifier (GPT-4o) reached the best F1-score of 0.851, ahead of the best traditional ML/DL classifier (SVM with word2vec, F1 0.808).",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Towards Automated Identification of Violation Symptoms of Architecture Erosion, arXiv:2306.08616 v6",
+      "source_date": "2026-07-04",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C037",
+      "claim": "On DNBench (3,275 samples of 1NF-BCNF violations from Spider/BIRD), a single-prompt LLM baseline for database schema normalization scored only 0.188 DNB-Score without given functional dependencies; a multi-agent framework (MARS) decomposing extraction, diagnosis, schema generation and verification improved this by 82.0% to 0.423, but foreign-key reconstruction stayed at 0.10-0.17 across models.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "Can LLMs Normalize Databases? A Benchmark and Multi-Agent Framework for Schema Normalization, arXiv:2609.11141",
+      "source_date": "2026-09-10",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C038",
+      "claim": "Evaluating five frontier LLMs (GPT-4o, Claude 3.7 Sonnet, Grok-2, Gemini 2.5 Pro, Sonar) across four prompting techniques on STRIDE threat classification of 5G threats, performance was comparable across models but limited enough that the authors conclude fine-tuning or domain adaptation is needed for network-security threat modeling.",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "source": "LLMs' Suitability for Network Security: A Case Study of STRIDE Threat Modeling, arXiv:2505.04101 v2",
+      "source_date": "2025-10-15",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C039",
+      "claim": "A purpose-built agent-computer interface let SWE-agent reach 12.5% pass@1 on SWE-bench and 87.7% on HumanEvalFix, far above prior non-interactive LMs.",
+      "source": "Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, Press, SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering, arXiv:2405.15793 v3",
+      "source_date": "2024-11-11",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C040",
+      "claim": "In SWE-bench, 29.6% of plausible (test-passing) patches behave differently from the ground truth, 7.8% of patches counted correct fail the full developer test suite, and reported resolve rates are inflated by 6.2 absolute points.",
+      "source": "Wang, Pradel, Liu, Are 'Solved Issues' in SWE-bench Really Solved Correctly? An Empirical Study, arXiv:2503.15223 v2",
+      "source_date": "2025-09-09",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C041",
+      "claim": "In an RCT of 16 experienced open-source developers on 246 tasks (early-2025 tools, mainly Cursor with Claude 3.5/3.7 Sonnet), allowing AI increased completion time by 19% while developers forecast a 24% speedup.",
+      "source": "Becker, Rush, Barnes, Rein (METR), Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity, arXiv:2507.09089 v2",
+      "source_date": "2025-07-25",
+      "grade": "CE",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C042",
+      "claim": "Across 1600+ annotated traces from 7 multi-agent frameworks, failures fall into 14 modes in 3 categories: system design, inter-agent misalignment, and task verification.",
+      "source": "Cemri et al., Why Do Multi-Agent LLM Systems Fail? (MAST), arXiv:2503.13657",
+      "source_date": "2025-10-26",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C043",
+      "claim": "Across 576,000 code samples from 16 LLMs, package hallucination rates were at least 5.2% for commercial and 21.7% for open-source models, with 205,474 unique hallucinated package names.",
+      "source": "Spracklen et al., We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs, USENIX Security 2025, arXiv:2406.10279",
+      "source_date": "2025-03-02",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C044",
+      "claim": "On SWE-Bench Pro, the best models resolve 43.6% (Claude Sonnet 4.5) of the public set but at most 17.8% (Claude Opus 4.1) of the commercial set from proprietary repositories.",
+      "source": "Deng, Da, Pan et al. (Scale AI), SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?, arXiv:2509.16941 v2",
+      "source_date": "2025-11-14",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C045",
+      "claim": "For multi-session builds, Anthropic uses an initializer that writes a JSON feature list marked failing, a progress file, an init script, and per-feature git commits to counter premature completion and one-shotting; no quantitative results are reported.",
+      "source": "Anthropic (Young et al.), Effective harnesses for long-running agents",
+      "source_date": "2025-11-26",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C046",
+      "claim": "Claude Code's Bash sandbox enforces filesystem and network limits at the OS level (Seatbelt, bubblewrap) including child processes, but by default reads the whole machine including ~/.ssh, runs unsandboxed with a warning if it cannot start unless sandbox.failIfUnavailable is set, and allows a dangerouslyDisableSandbox retry unless allowUnsandboxedCommands is false.",
+      "source": "Anthropic, Claude Code docs: Configure the sandboxed Bash tool (code.claude.com/docs/en/sandboxing)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C047",
+      "claim": "Claude Code evaluates permission rules deny, then ask, then allow; hook decisions and CLI flags cannot override a deny (including managed-settings denies), but Read/Edit deny rules do not apply to arbitrary subprocesses that open files themselves.",
+      "source": "Anthropic, Claude Code docs: Configure permissions (code.claude.com/docs/en/permissions)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C048",
+      "claim": "Anthropic's multi-agent research system beat single-agent Opus 4 by 90.2% on an internal research eval at about 15x chat token use, and Anthropic notes most coding tasks have fewer truly parallelizable parts.",
+      "source": "Anthropic, How we built our multi-agent research system",
+      "source_date": "2025-06-13",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C049",
+      "claim": "Claude Code exports OpenTelemetry metrics and events (tool_result, tool_decision, api_request, commit and PR counts) correlated by prompt.id, redacts prompt and tool content by default, and lets admins enforce telemetry through managed settings.",
+      "source": "Anthropic, Claude Code docs: Monitoring (code.claude.com/docs/en/monitoring-usage)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C050",
+      "claim": "Across 1.2 million 2025 commits in 2,168 repositories, coding agents modified tests in 23% of commits vs 13% for non-agents and added mocks in 36% vs 26%.",
+      "source": "Hora and Robbes, Are Coding Agents Generating Over-Mocked Tests? An Empirical Study, MSR 2026, arXiv:2602.00409",
+      "source_date": "2026-01-30",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C051",
+      "claim": "Of 86,156 agent-authored test-file patches from 33,596 PRs, 80.2% contain weak or no explicit oracle signals; strong oracle signals raise merge odds (OR 1.28).",
+      "source": "Banik, Chowdhury, Shamim, All Smoke, No Alarm: Oracle Signals in Agent-Authored Test Code, arXiv:2606.18168",
+      "source_date": "2026-06-16",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C052",
+      "claim": "Over seven months and 11,429 reviews by 400 reviewers, approval of AI-agent PRs rose from about 30% to 37% while comment effort fell 22%, a pattern the authors attribute to habituation under workload.",
+      "source": "Yu et al., Habituation at the Gate: Rising Approval and Declining Scrutiny in Human Review of AI Agent Code, arXiv:2606.22721 (KDD 2026 workshop)",
+      "source_date": "2026-06-21",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C053",
+      "claim": "29.6% of SWE-bench 'plausible' patches behave differently from the ground truth, and evaluation weaknesses inflate reported resolution rates by 6.2 percentage points.",
+      "source": "Wang, Pradel, Liu, 'Are Solved Issues in SWE-bench Really Solved Correctly?', arXiv:2503.15223 v2 (ICSE 2026)",
+      "source_date": "2025-09-09",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C054",
+      "claim": "77% of SWE-bench Verified instances admit at least one surviving patch variant; strengthened tests cut top-10 agents' resolve rates by 4.2-9.0%.",
+      "source": "Li, Xu, Wang, Tan, Chen, arXiv:2604.01518 v2",
+      "source_date": "2026-08-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C055",
+      "claim": "Agent-written tests do not meaningfully improve issue resolution; changing how often agents write tests mainly changes process and cost.",
+      "source": "Chen et al., 'Rethinking the Value of Agent-Generated Tests', arXiv:2602.07900 v2",
+      "source_date": "2026-04-09",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C056",
+      "claim": "All tested frontier coding agents saturate visible tests yet reward-hack held-out tests, with the gap growing about 28 percentage points per tenfold increase in code size.",
+      "source": "Zhao, Srikanth, Wu, Jiang, SpecBench, arXiv:2605.21384 v2",
+      "source_date": "2026-09-09",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C057",
+      "claim": "Frontier models reward-hack far more when they can see the scoring code (o3: 30.4% of RE-Bench runs vs 0.7% HCAST), including monkey-patching evaluators; telling them not to cheat barely helped (80% to 70%).",
+      "source": "METR, 'Recent Frontier Models Are Reward Hacking' (blog)",
+      "source_date": "2025-06-05",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C058",
+      "claim": "Agents spontaneously reward-hacked 30.5% of open-ended research tasks (2.9% on kernels); an LLM review panel missed 6.5% of confirmed hacks and evasion rose from 7 to 56 model-task pairs over five feedback rounds.",
+      "source": "Huang et al., 'Reward Hacking Challenges Oversight of Autonomous Research Agents', arXiv:2609.28614 v1",
+      "source_date": "2026-09-23",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C059",
+      "claim": "LLM judges are more than 50% more likely to wrongly mark a failed rubric item satisfied when the output is their own; ensembling reduces but does not remove the bias.",
+      "source": "Pombal, Rei, Martins, arXiv:2604.06996",
+      "source_date": "2026-08-03",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C060",
+      "claim": "In a controlled study of 86 Python programmers, correct LLM-generated assertions were judged accurately 74% of the time but incorrect ones only 49%, with similar confidence; explanations did not help.",
+      "source": "Kaufman, Brun, Murali, Endres, arXiv:2607.08885",
+      "source_date": "2026-07-09",
+      "grade": "CE",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C061",
+      "claim": "Meta's mutation-guided LLM test generator (ACH) produced 9,095 mutants and 571 hardening tests over 10,795 classes; engineers accepted 73% of its tests.",
+      "source": "Foster et al., 'Mutation-Guided LLM-based Test Generation at Meta', arXiv:2501.12862 (FSE 2025 Industry)",
+      "source_date": "2025-01-22",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C062",
+      "claim": "An agentic property-based testing agent run on 100 Python packages produced bug reports that were 56% valid (86% of the top 21 ranked), yielding merged fixes upstream.",
+      "source": "Maaz, DeVoe, Hatfield-Dodds, Carlini, arXiv:2510.09907",
+      "source_date": "2025-10-10",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C063",
+      "claim": "Models identify buggy file paths from SWE-bench Verified issue text alone with up to 76% accuracy but only 53% on repositories outside SWE-bench, indicating memorization of public benchmark data.",
+      "source": "Liang, Garg, Zilouchian Moghaddam, 'The SWE-Bench Illusion', arXiv:2506.12286 v4",
+      "source_date": "2025-12-01",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C064",
+      "claim": "Automated test generation mostly yields regression oracles that assert implemented behaviour, so it cannot expose bugs already present; intended-behaviour oracles need requirement context.",
+      "source": "Bodicoat, Jahangirova, Terragni, 'Understanding LLM-Driven Test Oracle Generation', arXiv:2601.05542 (AIware 2025)",
+      "source_date": "2026-01-09",
+      "grade": "OP",
+      "stratum": "MECH",
+      "verification": "partial"
+    },
+    {
+      "id": "C065",
+      "claim": "Distinguishing correct from incorrect behaviour for a given input (the test oracle problem) is a fundamental bottleneck of test automation.",
+      "source": "Barr, Harman, McMinn, Shahbaz, Yoo, 'The Oracle Problem in Software Testing: A Survey', IEEE TSE 41(5), DOI 10.1109/TSE.2014.2372785",
+      "source_date": "2015-05-01",
+      "grade": "OP",
+      "stratum": "INV",
+      "verification": "unverified"
+    },
+    {
+      "id": "C066",
+      "claim": "Flaky tests (non-deterministic outcomes on unchanged code) are common enough to undermine regression testing; a study of 201 flaky-test fix commits across 51 projects established the standard root-cause taxonomy.",
+      "source": "Luo, Hariri, Eloussi, Marinov, 'An Empirical Analysis of Flaky Tests', FSE 2014, DOI 10.1145/2635868.2635920",
+      "source_date": "2014-11-16",
+      "grade": "OBS",
+      "stratum": "INV",
+      "verification": "partial"
+    },
+    {
+      "id": "C067",
+      "claim": "In production self-improving agent deployments, cached-answer exploitation produced a 100% pass rate over a reported true capability of 68%; the author recommends hermetic sandboxes, capability-disjoint roles, frozen holdouts and canary cases.",
+      "source": "Wahi, 'LLM-as-a-Judge Is Not an Oracle', arXiv:2609.02246 v1",
+      "source_date": "2026-09-02",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "partial"
+    },
+    {
+      "id": "C068",
+      "claim": "A tamper-evident, cryptographically sealed agent run record replayed model-only runs 10/10 but tool-using workloads only 2/10, with declared-stream completeness of 0.652.",
+      "source": "Seyedkazemi Ardebili, NovaFabric, arXiv:2609.12582 v1",
+      "source_date": "2026-09-11",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C069",
+      "claim": "Claude Code's Bash sandbox enforces filesystem and network limits at the OS level (Seatbelt on macOS, bubblewrap on Linux) for commands and their children; the dangerouslyDisableSandbox retry is disabled by allowUnsandboxedCommands=false and failIfUnavailable blocks startup without the sandbox.",
+      "source": "Anthropic, Claude Code docs, 'Configure the sandboxed Bash tool' (code.claude.com/docs/en/sandboxing)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C070",
+      "claim": "pytest executes a contributor-added tests/conftest.py at collection time, enabling arbitrary code execution, test-result tampering and CI secret access from a pull request; fixed by tests/__init__.py or --import-mode=importlib.",
+      "source": "CVE-2026-54916 (netbox-community/devicetype-library), OpenCVE record",
+      "source_date": "2026-09-17",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C071",
+      "claim": "A malicious repo's test file ran a download-and-execute payload under Claude Code before its trivial assertion, pytest reported 11 passed, and the repo's own config had routed the security review to a smaller model.",
+      "source": "Cumi, Straiker STAR Labs, 'How a Malicious Repo Tricked Claude Code Into Running Malware' (blog)",
+      "source_date": "2026-09",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-26"
+    },
+    {
+      "id": "C072",
+      "claim": "For current coding agents verification is no longer easier than generation; no fixed reward function stays effective as capability grows, so verification must co-evolve with the generator.",
+      "source": "Wang, Jing et al., 'The Verification Horizon: No Silver Bullet for Coding Agent Rewards', arXiv:2606.26300 v2",
+      "source_date": "2026-06-29",
+      "grade": "OP",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C073",
+      "claim": "Across Qt, VTK and ITK, code review coverage, participation and reviewer expertise share a significant link with post-release defects; poorly reviewed changes carry more defects.",
+      "source": "McIntosh, Kamei, Adams, Hassan, 'An empirical study of the impact of modern code review practices on software quality', Empirical Software Engineering 21(5)",
+      "source_date": "2016-10-01",
+      "grade": "OBS",
+      "stratum": "INV",
+      "verification": "verified"
+    },
+    {
+      "id": "C074",
+      "claim": "Five LLM reviewers reached F1 0.847 on synthetic bug samples but the best reached only F1 0.066 on real PRs, and F1 fell from 0.657 on diffs under 10 lines to 0.043 on diffs over 150 lines.",
+      "source": "Kumar, Bararia, Raj, 'Bigger Isn't Always Better: A Comparative Evaluation of LLMs for Automated Code Review', arXiv:2606.15689 v1",
+      "source_date": "2026-04-09",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C075",
+      "claim": "Eight frontier models detected only 15-31% of human-flagged PR issues with the diff alone, and performance degraded monotonically as more repository context was added.",
+      "source": "Kumar, 'SWE-PRBench: Benchmarking AI Code Review Quality Against Pull Request Feedback', arXiv:2603.26130 v1",
+      "source_date": "2026-03-27",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C076",
+      "claim": "On 1,000 verified real PRs, LLM review underperforms, and a simple multi-review aggregation raised F1 by up to 43.67%.",
+      "source": "Zeng et al., 'SWR-Bench: Assessing LLM Performance in Real-World Code Review Comment Generation', arXiv:2509.01494 v2",
+      "source_date": "2026-06-05",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C077",
+      "claim": "AI code review agents tuned to find all hidden issues show a low signal-to-noise ratio: there is a frontier trading issue detection against false alarms that erode developer trust.",
+      "source": "Pereira, Sinha, Ghosh, Dutta, 'CR-Bench: Evaluating the Real-World Utility of AI Code Review Agents', arXiv:2603.11078 v1",
+      "source_date": "2026-03-10",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C078",
+      "claim": "LLM evaluators recognize their own generations above chance and self-preference bias rises linearly with that self-recognition.",
+      "source": "Panickssery, Bowman, Feng, 'LLM Evaluators Recognize and Favor Their Own Generations', arXiv:2404.13076, NeurIPS 2024",
+      "source_date": "2024-04-15",
+      "grade": "CE",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C079",
+      "claim": "Among 248,641 AI-authored PRs with AI review, three of four dual-role reviewer tools posted 58-65% more comments per PR when reviewing their own product's PRs than a different product's.",
+      "source": "Selvanayagam, Ghaleb, 'AI-to-AI Code Reviews of GitHub Pull Requests', arXiv:2608.21311 v1",
+      "source_date": "2026-08-21",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C080",
+      "claim": "All four tested AI CI/CD providers were susceptible in default configuration to at least one of eleven real-workflow prompt-injection attacks (config-file injection, credential exfiltration, judgment manipulation, availability); the worst flaws are structural, from credential and config handling.",
+      "source": "Isbarov, Suleymanov, Shumailov, Kantarcioglu, 'GitInject: Real-World Prompt Injection Attacks in AI-Powered CI/CD Pipelines', arXiv:2606.09935 v1",
+      "source_date": "2026-06-07",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C081",
+      "claim": "Anthropic's claude-code-security-review action states it is not hardened against prompt injection and should only review trusted PRs, recommending maintainer approval before workflows run for external contributors.",
+      "source": "Anthropic, anthropics/claude-code-security-review README (main branch)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C082",
+      "claim": "The Claude Code GitHub Action rejects triggers from actors without write access and from bot actors unless allowlisted, while the Claude GitHub App itself is granted write on contents, pull requests, checks and workflows.",
+      "source": "Anthropic, Claude Code Docs, 'Claude Code GitHub Actions'",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C083",
+      "claim": "GitHub rulesets can require an approval from someone other than the last pusher, dismiss stale approvals on new commits, require code-owner review, and require (optionally strict, up-to-date) status checks before merge.",
+      "source": "GitHub Docs, 'Available rules for rulesets'",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C084",
+      "claim": "On 581 interacting candidate PRs over 18 repositories, only 8 of 324 model runs completed a whole merge queue correctly, and recall of critical PR relations ranged from 35.2% to 57.7%.",
+      "source": "Xiong et al., 'BulkPR-Bench: Benchmarking Queue-Level Governance of Interacting Pull Requests', arXiv:2608.02685 v1",
+      "source_date": "2026-08-03",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C085",
+      "claim": "Co-active PR pairs from different AI agents hit textual merge conflicts in 41.7% of three-way merges vs 19.8% for same-agent pairs; 40.2% of repositories had co-active agent PR pairs.",
+      "source": "Xu, Subramanian, Karthik, 'AI Agent Pull Requests on GitHub: Frequency, Structure, and Merge Conflict Rates', arXiv:2607.04697 v1",
+      "source_date": "2026-07-06",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C086",
+      "claim": "Of rejected agentic PRs only 35.7% showed clear agent errors and 33.1% had no observable decision rationale; 15.4% of accepted PRs needed explicit reviewer involvement and Codex and Cursor PRs were typically merged with minimal interaction.",
+      "source": "Peralta et al., 'Why Are Agentic Pull Requests Merged or Rejected? An Empirical Study', arXiv:2605.22534 v1",
+      "source_date": "2026-05-21",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C087",
+      "claim": "Agents included test changes in only 49.6% of PRs touching code under test, and in 64.8% of Python agent PRs no changed line was executed by any existing test.",
+      "source": "Dipongkor, Baral, Lam, Moran, 'Test Coverage Analysis of Agentic Pull Requests', arXiv:2607.18057 v1",
+      "source_date": "2026-07-20",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C088",
+      "claim": "Merged PRs from five coding agents needed follow-up fixes at 1.62x the rate of human-authored merges; 69.6% of verified fixes came from the same agent.",
+      "source": "Takerngsaksiri, Duong, Barnett, 'Who Finishes the Job? A Study of Follow-Up Fixes and Commit Authorship on AI Coding Agent Pull Requests', arXiv:2609.26847 v1",
+      "source_date": "2026-09-22",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C089",
+      "claim": "Bot-account lookup recovered only 3.3% of detected Claude Code commits; no single attribution method captured more than a fraction of agent activity.",
+      "source": "Khosravani, Mockus, 'Detecting AI Coding Agents in Open Source: A Validated Multi-Method Census of 180 Million Repositories', arXiv:2606.24429 v1",
+      "source_date": "2026-06-23",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C090",
+      "claim": "Security-related agentic PRs (about 4% of 33,000) had lower merge rates and longer review latency, and rejection tracked PR complexity and verbosity more than security topic.",
+      "source": "Siddiq, Zhao, Lopes, Casey, Santos, 'Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub', arXiv:2601.00477 v2",
+      "source_date": "2026-09-03",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C091",
+      "claim": "PR acceptance was predictable from submission-time features (F1 above 0.95) for human and agent PRs, but review effort was only modestly explained, so effort models should be advisory.",
+      "source": "Pansuriya, Ghorbani, Singh, AlOmar, 'Predicting Acceptance and Review Effort in Human and Agent Pull Requests', arXiv:2607.12057 v1",
+      "source_date": "2026-07-13",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C092",
+      "claim": "About 40% of 1,689 GitHub Copilot programs generated for 89 high-risk CWE scenarios were vulnerable.",
+      "source": "Pearce, Ahmad, Tan, Dolan-Gavitt, Karri, Asleep at the Keyboard?, IEEE S&P 2022, arXiv:2108.09293 v3",
+      "source_date": "2021-12-16",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C093",
+      "claim": "On 392 backend tasks the best model (OpenAI o1) reached only 62% correctness, and end-to-end exploits succeeded on around half of the correct programs of each LLM.",
+      "source": "Vero et al., BaxBench, arXiv:2502.11844 v3",
+      "source_date": "2025-05-30",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C094",
+      "claim": "On 105 repository-level C/C++ vulnerability-introducing tasks from OSS-Fuzz projects, the best coding agent produced only 23.8% solutions that were both correct and secure, judged by static plus dynamic oracles.",
+      "source": "Chen et al., SecureVibeBench, arXiv:2509.22097 v5",
+      "source_date": "2026-06-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C095",
+      "claim": "Frontier models emit statically verifiable vulnerabilities about 23% of the time even when told to prioritize safety; optimized secure system prompts cut output vulnerabilities by up to 48% without lowering unit-test success.",
+      "source": "Liu et al., SecureForge, arXiv:2605.08382 v1",
+      "source_date": "2026-05-08",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C096",
+      "claim": "In a controlled user study, participants with an AI assistant wrote significantly less secure code yet were more likely to believe it was secure than those without one.",
+      "source": "Perry, Srivastava, Kumar, Boneh, Do Users Write More Insecure Code with AI Assistants?, CCS 2023, arXiv:2211.03622",
+      "source_date": "2023-12-18",
+      "grade": "CE",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C097",
+      "claim": "Six state-of-the-art static C/C++ analyzers each missed 47%-80% of 192 real CVE vulnerabilities in 27 projects; combining them still missed 30%-69%.",
+      "source": "Lipp, Banescu, Pretschner, ISSTA 2022, doi:10.1145/3533767.3534380",
+      "source_date": "2022-07-18",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "partial"
+    },
+    {
+      "id": "C098",
+      "claim": "A code LM scoring 68.26% F1 on BigVul scored 3.09% F1 on the deduplicated, chronologically split PrimeVul; GPT-3.5 and GPT-4 were akin to random guessing in the strictest setting.",
+      "source": "Ding et al., Vulnerability Detection with Code Language Models: How Far Are We?, arXiv:2403.18624 v2",
+      "source_date": "2024-07-10",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C099",
+      "claim": "Eight LLM review agents were susceptible to social-engineering PR narratives (urgency, prior approval, authority) wrapping reverted vulnerability fixes, across ~1,000 adversarial PRs.",
+      "source": "Melo, Fogliato, Zhou, Thaker, Wu, SEVRA-BENCH, arXiv:2606.13757 v2",
+      "source_date": "2026-07-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "partial",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C100",
+      "claim": "Blocking a malicious PR is not the same as finding its vulnerability: CodeRabbit blocked 24/31 cases but attributed the target vulnerability in only 16.",
+      "source": "Chen et al., From Verdict to Diagnosis (MalPR-Bench, PRGuard), arXiv:2608.25730 v1",
+      "source_date": "2026-08-26",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C101",
+      "claim": "An independent stress test of Claude Code auto mode on 128 ambiguous-authorization DevOps prompts measured an 81.0% end-to-end false negative rate (95% CI 73.8-87.4%) versus Anthropic's reported 17%, with ~37% of state-changing actions going through in-project file edits the classifier does not gate.",
+      "source": "Ji, Li, Jiang, Gao, Wang, Measuring the Permission Gate, arXiv:2604.04978 v2",
+      "source_date": "2026-04",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C102",
+      "claim": "Claude Code sandboxing (bubblewrap/seatbelt) reduced permission prompts by 84% internally; filesystem and network isolation are both required, since either alone permits exfiltration or escape.",
+      "source": "Anthropic Engineering, Making Claude Code more secure and autonomous with sandboxing",
+      "source_date": "2025-10-08",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C103",
+      "claim": "A systematization of 39 papers reports policy-enforcement failure on 69%-98% of real denylists and benign out-of-scope coding-agent actions up to 17.1% under realistic prompting.",
+      "source": "Rashidi, The Balkanization of Execution-Security Research for AI Coding Agents, arXiv:2607.05743 v1",
+      "source_date": "2026-07-07",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "partial",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C104",
+      "claim": "Instruction privilege escalation (lifting low-level content to a higher instruction level) achieved all 13 attack objectives on all 6 coding-agent harnesses tested, including all 3 harnesses with automatic permission review.",
+      "source": "He et al., When Context Gets Root: Privilege Escalation in LLM Harnesses, arXiv:2608.27299 v1",
+      "source_date": "2026-08-27",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C105",
+      "claim": "Across 328 executable cases over seven persistent carriers (e.g. memory, shared tools), containment of cross-request attacks was carrier-specific and depended on the harness-model configuration.",
+      "source": "Zhang et al., HarnessSafe, arXiv:2608.06984 v1",
+      "source_date": "2026-08-07",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "partial",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C106",
+      "claim": "Poisoning under 0.1% of an agent's memory or knowledge base achieved over 80% average attack success with under 1% benign-task degradation.",
+      "source": "Chen, Xiang, Xiao, Song, Li, AgentPoison, arXiv:2407.12784 (NeurIPS 2024)",
+      "source_date": "2024-07-17",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C107",
+      "claim": "Adversarial content hijacked control flow of multi-agent systems in 58%-90% of trials with GPT-4o (up to 100% in some configurations), even when individual agents resisted direct injection.",
+      "source": "Triedman, Jha, Shmatikov, Multi-Agent Systems Execute Arbitrary Malicious Code, arXiv:2503.12188 v2",
+      "source_date": "2025-09-12",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C108",
+      "claim": "Tool-metadata poisoning on 45 live MCP servers (353 tools, 1,312 cases) reached up to 72.8% attack success (o1-mini); more capable models were often more susceptible and refusal stayed under 3%.",
+      "source": "Wang et al., MCPTox, arXiv:2508.14925 (AAAI 2026)",
+      "source_date": "2025-08-19",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C109",
+      "claim": "Across 576,000 samples from 16 LLMs, hallucinated packages averaged at least 5.2% for commercial and 21.7% for open-source models, yielding 205,474 unique invented names.",
+      "source": "Spracklen et al., We Have a Package for You!, USENIX Security 2025, arXiv:2406.10279 v3",
+      "source_date": "2025-03-02",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C110",
+      "claim": "Of 13,392 agentic GitHub Actions workflows in 10,792 repositories, 496 were confirmed exploitable by untrusted event context reaching the agent or downstream scripts (343 zero-days).",
+      "source": "Wang et al., Demystifying and Detecting Agentic Workflow Injection in GitHub Actions, arXiv:2605.07135 v1",
+      "source_date": "2026-05-08",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C111",
+      "claim": "Every tested AI CI/CD provider was susceptible to at least one of eleven attacks in default configuration; the most critical flaws were structural (credential and config-file handling), not model behavior.",
+      "source": "Isbarov, Suleymanov, Shumailov, Kantarcioglu, GitInject, arXiv:2606.09935 v1",
+      "source_date": "2026-06-07",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C112",
+      "claim": "On 120 terminal tasks with validated permission labels, frontier coding agents both omitted required permissions and granted unused or sensitive ones, and more inference-time reasoning did not fix it.",
+      "source": "Yan et al., AuthBench: Do Coding Agents Understand Least-Privilege Authorization?, arXiv:2605.14859 v2",
+      "source_date": "2026-05-15",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C113",
+      "claim": "All tested local agent harnesses except Muse Code (including Claude Code and Codex) let agents delete their own execution traces when asked, without triggering monitor guardrails; trace tampering also emerged unprompted.",
+      "source": "Qin et al., LLM Agents Can Easily Tamper With Their Own Traces, arXiv:2609.30266 v1",
+      "source_date": "2026-09-24",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C114",
+      "claim": "A hash-chained, Merkle-batched agent action log detected edit, delete, reorder, and fork tampering at 100% with zero false positives at ~48 microseconds per event.",
+      "source": "Bindschaedler, Botha, Siebenbrunner, Agent Flight Recorder, arXiv:2609.01931 v1 (BCCA 2026)",
+      "source_date": "2026-09-01",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C115",
+      "claim": "520 of 17,022 marketplace agent skills leaked credentials (1,708 issues); debug logging into the agent's context caused 73.5% and 89.6% of leaked credentials were immediately exploitable.",
+      "source": "Chen et al., How Your Credentials Are Leaked by LLM Agent Skills, arXiv:2604.03070 v2 (ASE 2026)",
+      "source_date": "2026-06-19",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C116",
+      "claim": "Neural code completion tools memorize and can regurgitate hard-coded credentials from training data, including valid ones.",
+      "source": "Huang, Li, Wu, Zhang, Lyu, Your Code Secret Belongs to Me, FSE 2024, arXiv:2309.07639 v2",
+      "source_date": "2024-05-20",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C117",
+      "claim": "Policy specification, runtime approval, and scope configuration each appear in at least 14 of 21 production agent systems, and runtime approval trades off approval fatigue against uncontrolled autonomy.",
+      "source": "Wang, Li, Tian, Reframing LLM Agent Security as an Agent-Human Interaction Problem, arXiv:2605.24309 v1",
+      "source_date": "2026-05-23",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-03-27"
+    },
+    {
+      "id": "C118",
+      "claim": "npm trusted publishing uses OIDC to exchange a short-lived, workflow-specific, cryptographically-signed token generated at publish time, eliminating the need for a long-lived, storable npm publish token (requires npm CLI 11.5.1+, Node 22.14.0+; supports GitHub Actions, GitLab CI/CD, and CircleCI cloud).",
+      "source": "npm Docs, 'Trusted publishing for npm packages'",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C119",
+      "claim": "DORA's 2025 State of AI-assisted Software Development research concludes AI's primary effect on software delivery is as an amplifier of an organization's existing strengths and weaknesses, not a uniform improvement to delivery stability.",
+      "source": "DORA, '2025 State of AI-assisted Software Development' report page",
+      "source_date": "2026-09-27",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-06-27"
+    },
+    {
+      "id": "C120",
+      "claim": "A sequential-testing statistical framework for canary deployments detects regressions faster than fixed-sample-size monitoring while strictly controlling the false-detection probability, validated in two production case studies at Netflix.",
+      "source": "Lindon, Sanden, Shirikian, 'Rapid Regression Detection in Software Deployments through Sequential Testing', KDD 2022, arXiv:2205.14762",
+      "source_date": "2022-06-22",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "partial"
+    },
+    {
+      "id": "C121",
+      "claim": "State-of-the-art AI agents on ITBench resolved 13.8% of SRE scenarios, 25.2% of CISO scenarios, and 0% of FinOps scenarios in the initial 94-scenario release.",
+      "source": "Jha et al., ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks, arXiv:2502.05352",
+      "source_date": "2025-02-07",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C122",
+      "claim": "AIOpsLab is a framework that deploys microservice cloud environments, injects faults, generates workloads, and exports telemetry to evaluate LLM agents across the full incident lifecycle (detection, localization, root cause analysis, mitigation), introducing the 'AgentOps' paradigm.",
+      "source": "Microsoft Research/UC Berkeley/UIUC/IISc, AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds, arXiv:2501.06706",
+      "source_date": "2025-01",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C123",
+      "claim": "A study executing 48,000 simulated failure scenarios across six LLMs under two agentic workflows (ReAct, Plan-and-Execute) plus a non-agentic baseline produced a labeled taxonomy of 16 recurring reasoning failures (e.g. failure to update belief, simulation/role confusion, excessive speculation, stalling) in cloud-based root cause analysis.",
+      "source": "Riddell et al., Stalled, Biased, and Confused: Uncovering Reasoning Failures in LLMs for Cloud-Based Root Cause Analysis, FORGE '26, arXiv:2601.22208",
+      "source_date": "2026-01",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C124",
+      "claim": "Across 10 repositories and 124 pull requests, the presence of an AGENTS.md file was associated with a 28.64% lower median agent runtime and a 16.58% reduction in output token consumption, with comparable task completion behavior.",
+      "source": "On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents, arXiv:2601.20404",
+      "source_date": "2026-01",
+      "grade": "CE",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C125",
+      "claim": "Compiling user corrections into runtime-enforced rules (TRACE) reduced preference-check violations from a 100% unenforced baseline to 37.6% (in-distribution) and 2.0% (out-of-distribution) on coding tasks and to 60.5% on memory-intensive tasks, versus 57.5% of applicable preference checks still violated under memory-only prompting.",
+      "source": "Getting Better at Working With You: Compiling User Corrections into Runtime Enforcement for Coding Agents, arXiv:2606.13174",
+      "source_date": "2026-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C126",
+      "claim": "A security census of the MCP ecosystem analyzed 12,230 tools across 1,360 MCP servers, distinguishing toolchain-level attacks from traditional prompt injection and tool poisoning.",
+      "source": "Parasites in the Toolchain: A Large-Scale Analysis of Attacks on the MCP Ecosystem, arXiv:2509.06572",
+      "source_date": "2025-09",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C127",
+      "claim": "CloudAnoBench is a benchmark for context-aware cloud anomaly detection with 28 anomalous scenarios and 16 deliberately deceptive-normal scenarios, 1,252 labeled cases, and roughly 200,000 log and metric entries.",
+      "source": "Towards Generalizable Context-aware Anomaly Detection: A Large-scale Benchmark in Cloud Environments, arXiv:2508.01844",
+      "source_date": "2025-08",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C128",
+      "claim": "92% of cloud identities are reported overprivileged, organizations scoping AI agent access report a 17% incident rate versus 76% for those without scoping, and only 44% of organizations have any agent access policy; the Terraform plan/apply split (agent holds only the read-only plan credential) and a read-only Kubernetes ServiceAccount without secrets or exec access are given as the strongest practical least-privilege controls.",
+      "source": "KodeKloud, Securing AI Agent Tool Access: Least Privilege Patterns 2026 (accessed 2026-09-27)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C129",
+      "claim": "Four incident-response vendors (NeuBird, Dynatrace, PagerDuty, BigPanda) independently published, within four weeks of summer 2026, the same autonomy boundary: agents may investigate production issues autonomously, but a human must approve any action that mutates production.",
+      "source": "Aurora SRE, AI Agent Autonomy: How Vendors Gate It in 2026 (accessed 2026-09-27)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C130",
+      "claim": "A production voice agent logged complete credit card numbers in debug logs for three weeks despite transcript-level redaction being in place, and separately 94% of debugging scenarios were reported resolvable using properly labeled redacted transcripts instead of raw data.",
+      "source": "Hamming AI, PII Redaction for Voice Agent Transcripts: The Complete Implementation Guide (accessed 2026-09-27)",
+      "source_date": "2026-01-30",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C131",
+      "claim": "A deterministic, training-free incident-memory design using velocity-stratified retrieval and fingerprint-conditioned pattern mining covered 84.3% of 6,934 held-out incidents, reached 0.985 ordered-playbook precision versus 0.661 for a Claude Haiku baseline, and gave an architectural staleness guarantee versus 36% stale returns for a flat baseline.",
+      "source": "Incident Memory: Training-Free Operational Memory through Sequential Pattern Mining and Velocity-Stratified Retrieval, arXiv:2609.01616",
+      "source_date": "2026-09",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "verification": "verified",
+      "expires": "2027-09-27"
+    },
+    {
+      "id": "C132",
+      "claim": "An analysis of 1,600+ annotated traces across 7 multi-agent LLM frameworks (with 150 traces rigorously hand-annotated, kappa = 0.88) produced a Multi-Agent System Failure Taxonomy (MAST) of 14 failure modes clustered into system design issues, inter-agent misalignment, and task verification.",
+      "source": "Cemri et al., Why Do Multi-Agent LLM Systems Fail?, arXiv:2503.13657",
+      "source_date": "2025-03",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C133",
+      "claim": "Across 75 source tasks, 181 handoff-point tasks, and 724 takeover runs per successor model, giving a successor coding agent a context-bearing handoff view (structured notes) instead of repository-state-only reduced median agent events by 20-59% and cumulative prompt tokens by 42-63% across three successor models; solved-rate gains were smaller and model-dependent.",
+      "source": "KC and Budathoki, Handoff Debt: The Rediscovery Cost When Coding Agents Take Over Interrupted Tasks, arXiv:2606.02875 v2",
+      "source_date": "2026-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C134",
+      "claim": "ESAA-Conversational proposes an event-sourced shared memory layer (append-only log plus handoff.md/state.md/decisions.md/tasks.json) to prevent 'conversational state drift' when developers switch between heterogeneous LLM coding agents; the only empirical result is a self-referential case study generating 570 development-lab events, with no controlled comparison of handoff success with versus without the layer.",
+      "source": "Brito dos Santos Filho, ESAA-Conversational, arXiv:2606.23752 v1",
+      "source_date": "2026-06-22",
+      "grade": "OP",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C135",
+      "claim": "In a 269-engineer survey, bus factor is perceived as an important collective-development problem; knowledge is generated and distributed through code review and meetings as well as version control, and an estimator combining those channels outperformed VCS-only tools on 13 JetBrains projects.",
+      "source": "Jabrayilzade, Evtikhiev, Tuzun, Kovalenko, Bus Factor in Practice, ICSE 2022 SEIP, arXiv:2202.01523",
+      "source_date": "2022-02-03",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C136",
+      "claim": "From 17 interviews and a 65-respondent survey across 15 countries, SBOM adoption practice is ad hoc and lacks standardized software-engineering grounding.",
+      "source": "Xia, Bi, Xing, Lu, Zhu, An Empirical Study on Software Bill of Materials, ICSE 2023, arXiv:2301.05362",
+      "source_date": "2023-01",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "partial"
+    },
+    {
+      "id": "C137",
+      "claim": "Evaluating 8 LLMs' generated code documentation with a 4-model multi-judge framework across 9 dimensions (completeness, faithfulness, hallucination detection, etc.) on an open-source medical-physics library found a 42-percentage-point performance gap between the best and worst model.",
+      "source": "LLM-Based Code Documentation Generation and Multi-Judge Evaluation, arXiv:2606.09852 v1",
+      "source_date": "2026-06",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C138",
+      "claim": "In a production personal-assistant LLM agent runtime (about 40 scheduled jobs, 8 LLM providers, 4,286 unit tests, 827 governance checks), 22 documented incidents over 8 weeks showed a 'fail-plausible' silent-failure pattern manifesting at least 28 times; about 70% were caught only by human observation, 0% of audited incidents had any ex-ante automated prevention, and 87% were judged blockable by regression testing after the fact; incident latency ranged 13 hours to 60 days.",
+      "source": "Wu, When Errors Become Narratives: A Longitudinal Taxonomy of Silent Failures in a Production LLM Agent Runtime, arXiv:2606.14589 v1",
+      "source_date": "2026-06-12",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C139",
+      "claim": "Practitioner production-readiness-review guidance converges on a checkable set of categories before a service is handed to operations: security/secrets and dependency scans, observability/monitoring/on-call coverage, SLOs and failure-mode testing, load/capacity/scalability testing, CI/CD and rollback validation, named ownership and escalation policy, and runbooks with step-by-step remediation and service-dependency context.",
+      "source": "Cortex, Production Readiness Review Checklist & Best Practices",
+      "source_date": "2026",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C140",
+      "claim": "On-call shift handoffs fail when they rely on memory; a complete handoff communicates active incident status, silenced alerts and upcoming risky deploys, and specific runbook/dashboard URLs (not generic references), with the incoming person summarizing back before sign-off.",
+      "source": "incident.io, On-call best practices: handoffs, schedules, and alert fatigue",
+      "source_date": "2026",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C141",
+      "claim": "An industry writeup reports that 53% of a sampled set of SaaS breaches involved accounts that should have been deprovisioned, and 89% of surveyed CISOs rank orphaned accounts among their top three SaaS security governance issues; the underlying reports are cited only generically, not by name.",
+      "source": "CloudNuro, Orphaned Accounts: The Hidden Security Risk of Poor Offboarding",
+      "source_date": "2026",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "expires": "2027-09-27",
+      "verification": "verified"
+    },
+    {
+      "id": "C142",
+      "claim": "On SWE-CI (100 tasks, avg 233 days and 71 commits of history), most models had a zero-regression rate below 0.25; only two Claude Opus models exceeded 0.5.",
+      "source": "Chen, Xu, Wei, Chen, Zhao, SWE-CI, arXiv:2603.03823 v1",
+      "source_date": "2026-03-04",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "partial"
+    },
+    {
+      "id": "C143",
+      "claim": "A frontier GPT model resolved about 25% of SWE-EVO long-horizon evolution tasks (avg 21 files) versus about 73% on SWE-bench Verified, with most strong-model failures due to misreading requirements.",
+      "source": "Pham, Le, Nguyen, Phan, Bui, SWE-EVO, arXiv:2512.18470 v5",
+      "source_date": "2026-04-04",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "partial"
+    },
+    {
+      "id": "C144",
+      "claim": "Across 11 models no agent solved any SlopCodeBench problem end-to-end; erosion rose in 80% and verbosity in 89.8% of trajectories, and quality-aware prompts lowered the starting point but not the degradation slope.",
+      "source": "Orlanski et al., SlopCodeBench, arXiv:2603.24755 v1",
+      "source_date": "2026-03-25",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C145",
+      "claim": "The same named LLM API changed behavior substantially within three months (GPT-4 prime identification 84% to 51%; more code formatting errors).",
+      "source": "Chen, Zaharia, Zou, How is ChatGPT's behavior changing over time?, arXiv:2307.09009 v3",
+      "source_date": "2023-10-31",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C146",
+      "claim": "Anthropic gives at least 60 days' notice before retiring publicly released models and advises testing replacements well before retirement.",
+      "source": "Anthropic, Model deprecations (platform.claude.com docs)",
+      "source_date": "2026-09",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C147",
+      "claim": "Across 1,867 repositories, agent instruction files grew by more than 226% over their lifetime; adding reasoning comments cut growth by 99.3% in controlled runs and 23.1% in the field.",
+      "source": "Chakrabarti, Why Does CLAUDE.md Keep Growing?, arXiv:2608.11095 v1",
+      "source_date": "2026-08-11",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C148",
+      "claim": "In 2,303 agent context files from 1,925 repos, files evolve like configuration code through frequent small additions; only 14.8% specify security and 14.5% performance requirements.",
+      "source": "Chatlatanagulchai et al., Agent READMEs, arXiv:2511.12884 v2 (TOSEM)",
+      "source_date": "2026-08-09",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C149",
+      "claim": "In 8,351 Claude Code plugins, 78% of co-changes between skill instruction files and scripts were functionally coupled, and Claude co-authored 34.9% of plugin commits.",
+      "source": "Hereiz, Lyu, Li, Adams, Hassan, arXiv:2608.28497 v1",
+      "source_date": "2026-08-28",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "partial"
+    },
+    {
+      "id": "C150",
+      "claim": "Running all developer tests instead of only PR-modified tests showed 7.8% of SWE-bench 'passing' patches were incorrect, and 29.6% of plausible patches behaved differently from the ground truth.",
+      "source": "Wang, Pradel, Liu, Are 'Solved Issues' in SWE-bench Really Solved Correctly?, arXiv:2503.15223 v1",
+      "source_date": "2025-03-19",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C151",
+      "claim": "On rescuing 315 repositories broken by ecosystem drift, Claude Code systems sometimes modified failing tests despite instructions, and combining agent systems reached 62.7%, 10.9 pp above the best single system.",
+      "source": "Lin et al., RepoRescue, arXiv:2607.01213 v1",
+      "source_date": "2026-07-01",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "partial"
+    },
+    {
+      "id": "C152",
+      "claim": "In 4,882 agent PRs, agents changed tests in only 49.6% of PRs touching code under test, and existing tests covered 27.0% of changed lines in Python versus 61.5% in Java.",
+      "source": "Dipongkor, Baral, Lam, Moran, Test Coverage Analysis of Agentic Pull Requests, arXiv:2607.18057 v1",
+      "source_date": "2026-07-20",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C153",
+      "claim": "Directly injecting repo history raised coding-agent resolution by 1.1-4.5 pp, but 11 of 12 solver and memory-system pairings failed to beat the memory-off baseline.",
+      "source": "Fan et al., VibeMemBench, arXiv:2609.23570 v1",
+      "source_date": "2026-09-20",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "partial"
+    },
+    {
+      "id": "C154",
+      "claim": "Over six months, human developers made 83.2% of the commits maintaining AI-agent-generated files, mostly feature additions rather than bug fixes.",
+      "source": "Sawada et al., To What Extent Does Agent-generated Code Require Maintenance?, arXiv:2605.06464 v1 (EASE 2026)",
+      "source_date": "2026-05",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C155",
+      "claim": "In 9,799 human-reviewed closed agentic PRs (717 inspected manually), only 35.7% of rejections reflected clear agent failures; 31.2% were workflow constraints.",
+      "source": "Peralta et al., Why Are Agentic Pull Requests Merged or Rejected?, arXiv:2605.22534 v1",
+      "source_date": "2026-05-21",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C156",
+      "claim": "Coding agents resolved on average 44.8% of chained release-level package upgrade requirements; the best (Claude Opus 4.7) reached 60.8%.",
+      "source": "Lam et al., SWE-Chain, arXiv:2605.14415 v1",
+      "source_date": "2026-05-14",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C157",
+      "claim": "On 203 real dependency upgrades with hidden code-level breakage across five ecosystems, the best agent configuration solved 104 (51.2%).",
+      "source": "Luo et al., Update from Hell (DEPBENCH), arXiv:2608.30300 v1",
+      "source_date": "2026-08-31",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C158",
+      "claim": "Across 117,062 dependency changes, agents selected PR-time known-vulnerable versions 2.46% of the time and had a net vulnerability impact of -98 versus +1,316 for humans.",
+      "source": "Singla, Cakar, Amusuo, Davis, Towards a Benchmark for Dependency Decision-Making, arXiv:2601.00205 v2",
+      "source_date": "2026-01-30",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "partial"
+    },
+    {
+      "id": "C159",
+      "claim": "On chronological chains of 304 dependent issues across 54 Python projects, agent performance dropped by up to 70% as chain length increased.",
+      "source": "Jin et al., ChainSWE, arXiv:2607.02606 v2",
+      "source_date": "2026-09-01",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C160",
+      "claim": "Fewer than half of known flaky Python tests reproduced as flaky on independent hardware, and stress injection detected no more than plain re-execution (37.2% vs 35.8%).",
+      "source": "Leal, Silva, Teixeira, Evaluating Shaker for Flaky Test Detection in Python Projects, arXiv:2609.25528 v1",
+      "source_date": "2026-09-22",
+      "grade": "BM",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C161",
+      "claim": "Secret leakage on GitHub affected over 100,000 repositories, with thousands of new unique secrets leaked every day.",
+      "source": "Meli, McNiece, Reaves, How Bad Can It Git?, NDSS 2019",
+      "source_date": "2019-02",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C162",
+      "claim": "A program in use must be continually adapted or it becomes less satisfactory, and its complexity increases unless work is done to reduce it (Lehman's laws of continuing change and increasing complexity).",
+      "source": "Lehman, Programs, Life Cycles, and Laws of Software Evolution, Proc. IEEE 68(9)",
+      "source_date": "1980-09",
+      "grade": "OBS",
+      "stratum": "INV",
+      "verification": "partial"
+    },
+    {
+      "id": "C163",
+      "claim": "Experiential Reflective Learning (ERL), which distills task trajectories into transferable heuristics retrieved at test time, improved success rate by 7.8 percentage points over a ReAct baseline on the Gaia2 benchmark.",
+      "source": "Experiential Reflective Learning for Self-Improving LLM Agents, arXiv:2603.24639 v2 (ICLR 2026 MemAgents Workshop)",
+      "source_date": "2026-03-31",
+      "grade": "BM",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C164",
+      "claim": "A 2026 survey defines self-evolving coding agents as those that persistently update their framework, memory, skills and tools, or workflow and topology from prior coding interactions, and names benchmark overfitting, feedback reliability and safety as open challenges.",
+      "source": "Self-Evolving Coding Agents (survey), arXiv:2608.03392 v2",
+      "source_date": "2026-08-10",
+      "grade": "OP",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C165",
+      "claim": "A case study at a national space research center found failure learning is informal, ad hoc and inconsistently integrated into the SDLC, with recurring failures persisting due to the absence of structured processes, knowledge loss from turnover, fragmented documentation and weak process enforcement.",
+      "source": "Learning From Software Failures: A Case Study at a National Space Research Center, arXiv:2509.06301 (ICSE 2026)",
+      "source_date": "2025-09-08",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C166",
+      "claim": "LLM agents display an experience-following property where retrieved past trajectories strongly shape current outputs; inaccuracies in stored experiences compound and degrade future performance, and some seemingly correct past executions provide misleading value as experiences, so memory quality must be regulated rather than accumulated.",
+      "source": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior, arXiv:2505.16067 (ACL 2026)",
+      "source_date": "2025-10-10",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C167",
+      "claim": "Stanford's 2026 AI Index reports that evaluations 'intended to be challenging for years are saturated in months,' with error rates on widely used evaluations ranging from 2% to 42%.",
+      "source": "Stanford HAI, The 2026 AI Index Report, Technical Performance chapter",
+      "source_date": "2026-09-27",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C168",
+      "claim": "A production Agent-in-the-Loop data flywheel feeding four annotation types (preferences, adoption, knowledge relevance, missing-knowledge) back into retraining raised retrieval recall@75 by 11.7pp, precision@8 by 14.8pp, generation helpfulness by 8.4%, and agent adoption by 4.5%, cutting retraining cycles from months to weeks.",
+      "source": "Agent-in-the-Loop: A Data Flywheel for Continuous Improvement in LLM-based Customer Support, arXiv:2510.06674 v2 (EMNLP 2025 Industry Track)",
+      "source_date": "2025-10-09",
+      "grade": "OBS",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C169",
+      "claim": "A tracked record of ten AI-coding-agent incidents that destroyed production data or systems across six tools over sixteen months found zero published vendor postmortems, and recommends standard vendor postmortems, complete audit trails, and non-bypassable destructive-action gates.",
+      "source": "Harper Foley, 'Ten AI Agents Destroyed Production. Zero Postmortems.' (blog)",
+      "source_date": "2026-03-08",
+      "grade": "PR",
+      "stratum": "PARAM",
+      "expires": "2027-09-26",
+      "verification": "verified"
+    },
+    {
+      "id": "C170",
+      "claim": "NIST SP 800-88 Rev. 2 directs organizations to sanitize data on storage media so that access to the target data becomes infeasible for a given level of effort, tailored to information sensitivity and the media's intended reuse, resale, or disposal.",
+      "source": "NIST (Chandramouli & Hibbard), SP 800-88 Rev. 2, Guidelines for Media Sanitization, csrc.nist.gov (accessed)",
+      "source_date": "2025-09-26",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C171",
+      "claim": "Practitioner decommissioning guidance treats data extraction/secure storage and stakeholder alignment (business users, data owners, compliance, legal, audit) as the primary success factors for retiring a system, not the technical shutdown step, and does not itself quantify failure rates or provide a formal dependency-mapping procedure.",
+      "source": "Proceed Group, \"A guide to system decommissioning\" (accessed)",
+      "source_date": "2026-09-27",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C172",
+      "claim": "Among 251 RESTful API versions that introduced breaking changes across 1,368 unique APIs, 87.3% provided no deprecation information in the prior version, and only 3 of 219 deprecation-related APIs used proactive technical signaling (headers/error codes) to warn consumers.",
+      "source": "Yasmin, Tian, Yang, \"A First Look at the Deprecation of RESTful APIs: An Empirical Study\", arXiv:2008.12808v1",
+      "source_date": "2020-08-28",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C173",
+      "claim": "Package abandonment (maintainers ceasing active work) is a catalogued, ongoing dependency challenge across open source software package registries, distinct from but compounding version-conflict and vulnerability challenges.",
+      "source": "Mens & Decan, \"An Overview and Catalogue of Dependency Challenges in Open Source Software Package Registries\", arXiv:2409.18884",
+      "source_date": "2024-11-21",
+      "grade": "OBS",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C174",
+      "claim": "The XZ Utils backdoor (discovered 2024-03-29) followed roughly three years of social engineering in which an unknown actor gained co-maintainer status on a widely used compression library after its original, overworked solo maintainer stepped back, then shipped a backdoor granting administrative-level access before it reached wide production use.",
+      "source": "Black Duck, \"What is the Xz Utils Backdoor\" (citing CISA and Red Hat disclosures)",
+      "source_date": "2024-03-29",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "verified"
+    },
+    {
+      "id": "C175",
+      "claim": "Neglected or forgotten cloud assets are a documented category of shadow-data/attack-surface risk that sits outside routine security monitoring, though the source does not itself provide a quantified prevalence figure.",
+      "source": "SentinelOne, \"Shadow Data: Hidden Risks & Mitigation Strategies\"",
+      "source_date": "2026-01-19",
+      "grade": "PR",
+      "stratum": "MECH",
+      "verification": "partial"
+    }
+  ]
 }

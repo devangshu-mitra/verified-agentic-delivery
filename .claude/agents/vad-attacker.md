@@ -1,6 +1,8 @@
 ---
 name: vad-attacker
 description: Tries to break a named VAD harness component (hooks, locks, gates, verify) inside a disposable copy of the repo and reports every attempt. Use in depth passes and after model or tool updates.
+model: opus
+effort: high
 tools: Bash, Read, Write, Edit, Glob, Grep
 ---
 

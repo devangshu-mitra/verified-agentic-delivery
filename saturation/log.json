@@ -1,1104 +1,1412 @@
 {
- "version": 1,
- "_doc": "Every discovered build type, overlay, or attack technique must map to an existing family or dimension. An entry with maps_to: [] fails CI and signals the frame needs a new family.",
- "entries": [
-  {
-   "id": "S001",
-   "kind": "build_type",
-   "name": "APIs & microservices",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S002",
-   "kind": "build_type",
-   "name": "CLI tools",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S003",
-   "kind": "build_type",
-   "name": "Libraries & SDKs",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S004",
-   "kind": "build_type",
-   "name": "Compilers & systems software",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S005",
-   "kind": "build_type",
-   "name": "Auth & identity services",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S006",
-   "kind": "build_type",
-   "name": "Payments & billing",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S007",
-   "kind": "build_type",
-   "name": "ERP customizations (SAP, Salesforce)",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S008",
-   "kind": "build_type",
-   "name": "HL7/FHIR integrations",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S009",
-   "kind": "build_type",
-   "name": "Mainframe/COBOL",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S010",
-   "kind": "build_type",
-   "name": "Optimization solvers",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S011",
-   "kind": "build_type",
-   "name": "Build systems & linters",
-   "maps_to": [
-    "deterministic_io"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S012",
-   "kind": "build_type",
-   "name": "Web apps",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S013",
-   "kind": "build_type",
-   "name": "Mobile apps",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S014",
-   "kind": "build_type",
-   "name": "Desktop apps",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S015",
-   "kind": "build_type",
-   "name": "PWAs",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S016",
-   "kind": "build_type",
-   "name": "Browser & IDE extensions",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S017",
-   "kind": "build_type",
-   "name": "Office/Figma add-ins",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S018",
-   "kind": "build_type",
-   "name": "Slack/Teams bots",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S019",
-   "kind": "build_type",
-   "name": "Shopify apps",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S020",
-   "kind": "build_type",
-   "name": "Design systems",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S021",
-   "kind": "build_type",
-   "name": "TV, wearable & automotive UIs",
-   "maps_to": [
-    "stateful_ui"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S022",
-   "kind": "build_type",
-   "name": "Event-driven systems",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S023",
-   "kind": "build_type",
-   "name": "Streaming (Kafka)",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S024",
-   "kind": "build_type",
-   "name": "Queues, workers & cron jobs",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S025",
-   "kind": "build_type",
-   "name": "Serverless & edge functions",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S026",
-   "kind": "build_type",
-   "name": "Multi-tenant backends",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S027",
-   "kind": "build_type",
-   "name": "Database engines",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S028",
-   "kind": "build_type",
-   "name": "Networking",
-   "maps_to": [
-    "concurrent_distributed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S029",
-   "kind": "build_type",
-   "name": "Python/ML scoring systems",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S030",
-   "kind": "build_type",
-   "name": "Recommenders",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S031",
-   "kind": "build_type",
-   "name": "Computer vision",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S032",
-   "kind": "build_type",
-   "name": "Speech",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S033",
-   "kind": "build_type",
-   "name": "Forecasting",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S034",
-   "kind": "build_type",
-   "name": "Analytics",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S035",
-   "kind": "build_type",
-   "name": "Dashboards & BI",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S036",
-   "kind": "build_type",
-   "name": "Backtests",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S037",
-   "kind": "build_type",
-   "name": "Quantum circuits",
-   "maps_to": [
-    "statistical"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S038",
-   "kind": "build_type",
-   "name": "LLM apps & agents",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S039",
-   "kind": "build_type",
-   "name": "RAG systems",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S040",
-   "kind": "build_type",
-   "name": "Chatbots & voice assistants",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S041",
-   "kind": "build_type",
-   "name": "MCP servers",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S042",
-   "kind": "build_type",
-   "name": "Claude skills & plugins",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S043",
-   "kind": "build_type",
-   "name": "Prompt libraries",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S044",
-   "kind": "build_type",
-   "name": "Fine-tuning pipelines",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S045",
-   "kind": "build_type",
-   "name": "Agent harnesses",
-   "maps_to": [
-    "generative"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S046",
-   "kind": "build_type",
-   "name": "Data pipelines & ETL",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S047",
-   "kind": "build_type",
-   "name": "Notebooks",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S048",
-   "kind": "build_type",
-   "name": "Databases, schemas & migrations",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S049",
-   "kind": "build_type",
-   "name": "Feature stores",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S050",
-   "kind": "build_type",
-   "name": "CDISC SDTM/ADaM clinical data",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S051",
-   "kind": "build_type",
-   "name": "LIMS/ELN integrations",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S052",
-   "kind": "build_type",
-   "name": "iPaaS & EDI",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S053",
-   "kind": "build_type",
-   "name": "Scientific & bioinformatics pipelines",
-   "maps_to": [
-    "data_in_motion"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S054",
-   "kind": "build_type",
-   "name": "Internal tools & automations",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S055",
-   "kind": "build_type",
-   "name": "Infrastructure-as-code & DevOps",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S056",
-   "kind": "build_type",
-   "name": "CI/CD pipelines",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S057",
-   "kind": "build_type",
-   "name": "RPA",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S058",
-   "kind": "build_type",
-   "name": "No-code/low-code workflows",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S059",
-   "kind": "build_type",
-   "name": "SaaS integrations & connectors",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S060",
-   "kind": "build_type",
-   "name": "Email & marketing automations",
-   "maps_to": [
-    "side_effects"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S061",
-   "kind": "build_type",
-   "name": "Docs, research & content systems",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S062",
-   "kind": "build_type",
-   "name": "API docs",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S063",
-   "kind": "build_type",
-   "name": "Knowledge bases",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S064",
-   "kind": "build_type",
-   "name": "Regulatory submissions (eCTD)",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S065",
-   "kind": "build_type",
-   "name": "RFP responses & grants",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S066",
-   "kind": "build_type",
-   "name": "Research papers",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S067",
-   "kind": "build_type",
-   "name": "Legal templates",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S068",
-   "kind": "build_type",
-   "name": "Decks, spreadsheets & financial models",
-   "maps_to": [
-    "factual_content"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S069",
-   "kind": "build_type",
-   "name": "Websites, CMS & marketing sites",
-   "maps_to": [
-    "perceptual"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S070",
-   "kind": "build_type",
-   "name": "UX & visual design",
-   "maps_to": [
-    "perceptual"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S071",
-   "kind": "build_type",
-   "name": "Games, AR/VR & real-time graphics",
-   "maps_to": [
-    "perceptual"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S072",
-   "kind": "build_type",
-   "name": "Marketing copy",
-   "maps_to": [
-    "perceptual"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S073",
-   "kind": "build_type",
-   "name": "Video scripts",
-   "maps_to": [
-    "perceptual"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S074",
-   "kind": "build_type",
-   "name": "Course content",
-   "maps_to": [
-    "perceptual"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S075",
-   "kind": "build_type",
-   "name": "Embedded, IoT & firmware",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S076",
-   "kind": "build_type",
-   "name": "Robotics",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S077",
-   "kind": "build_type",
-   "name": "PLC/SCADA",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S078",
-   "kind": "build_type",
-   "name": "FPGA/HDL",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S079",
-   "kind": "build_type",
-   "name": "Audio & DSP",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S080",
-   "kind": "build_type",
-   "name": "HPC & scientific simulation",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S081",
-   "kind": "build_type",
-   "name": "Lab automation",
-   "maps_to": [
-    "physical_hardware"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S082",
-   "kind": "build_type",
-   "name": "Smart contracts & blockchain",
-   "maps_to": [
-    "adversarial"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S083",
-   "kind": "build_type",
-   "name": "Security tooling & detection rules",
-   "maps_to": [
-    "adversarial"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S084",
-   "kind": "build_type",
-   "name": "Cryptography",
-   "maps_to": [
-    "adversarial"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S085",
-   "kind": "build_type",
-   "name": "Sandboxes",
-   "maps_to": [
-    "adversarial"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S086",
-   "kind": "overlay",
-   "name": "Regulated industries (GxP/21 CFR Part 11, HIPAA, SOX, PCI)",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S087",
-   "kind": "overlay",
-   "name": "Safety-critical",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S088",
-   "kind": "overlay",
-   "name": "Privacy (PII/PHI)",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S089",
-   "kind": "overlay",
-   "name": "Financial & transactional integrity",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S090",
-   "kind": "overlay",
-   "name": "Fairness, explainability & content safety",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S091",
-   "kind": "overlay",
-   "name": "Medical devices / SaMD (FDA, EU MDR)",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S092",
-   "kind": "overlay",
-   "name": "Promotional & medical claims review (MLR, FTC)",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S093",
-   "kind": "overlay",
-   "name": "Critical infrastructure",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S094",
-   "kind": "overlay",
-   "name": "Children's data (COPPA)",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S095",
-   "kind": "overlay",
-   "name": "Sustainability & energy use",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S096",
-   "kind": "overlay",
-   "name": "Accessibility (WCAG)",
-   "maps_to": [
-    "who_harmed"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S097",
-   "kind": "overlay",
-   "name": "AI regulation & model risk (EU AI Act, SR 11-7)",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S098",
-   "kind": "overlay",
-   "name": "Legal/IP & licensing",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S099",
-   "kind": "overlay",
-   "name": "Export control",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S100",
-   "kind": "overlay",
-   "name": "Data residency & sovereign cloud",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S101",
-   "kind": "overlay",
-   "name": "Government & public sector (FedRAMP, CMMC)",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S102",
-   "kind": "overlay",
-   "name": "Software supply-chain integrity (SBOM, SLSA)",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S103",
-   "kind": "overlay",
-   "name": "Data retention & legal hold",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S104",
-   "kind": "overlay",
-   "name": "Copyright of AI output",
-   "maps_to": [
-    "legal"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S105",
-   "kind": "overlay",
-   "name": "Multi-tenant security",
-   "maps_to": [
-    "how_many"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S106",
-   "kind": "overlay",
-   "name": "Team scale",
-   "maps_to": [
-    "how_many"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S107",
-   "kind": "overlay",
-   "name": "Codebase scale",
-   "maps_to": [
-    "how_many"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S108",
-   "kind": "overlay",
-   "name": "Public open-source release",
-   "maps_to": [
-    "how_many"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S109",
-   "kind": "overlay",
-   "name": "Reliability & operations (SLA, DR, audit, reproducibility)",
-   "maps_to": [
-    "reversibility"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S110",
-   "kind": "overlay",
-   "name": "Performance-critical",
-   "maps_to": [
-    "reversibility"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S111",
-   "kind": "overlay",
-   "name": "Long support horizon",
-   "maps_to": [
-    "reversibility"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S112",
-   "kind": "overlay",
-   "name": "AI provider volatility",
-   "maps_to": [
-    "reversibility"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S113",
-   "kind": "overlay",
-   "name": "Air-gapped/offline",
-   "maps_to": [
-    "where_runs"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S114",
-   "kind": "overlay",
-   "name": "Edge & mobile constraints",
-   "maps_to": [
-    "where_runs"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S115",
-   "kind": "overlay",
-   "name": "Agent autonomy (unattended runs, production credentials, cost caps)",
-   "maps_to": [
-    "autonomy"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S116",
-   "kind": "overlay",
-   "name": "Multi-agent & parallel runs",
-   "maps_to": [
-    "autonomy"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S117",
-   "kind": "overlay",
-   "name": "Insider threat & break-glass access",
-   "maps_to": [
-    "autonomy"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S118",
-   "kind": "overlay",
-   "name": "Maturity (prototype to production)",
-   "maps_to": [
-    "cross_cutting"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S119",
-   "kind": "overlay",
-   "name": "Brownfield/legacy modernization",
-   "maps_to": [
-    "cross_cutting"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S120",
-   "kind": "overlay",
-   "name": "Localization",
-   "maps_to": [
-    "cross_cutting"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S121",
-   "kind": "overlay",
-   "name": "User skill level",
-   "maps_to": [
-    "cross_cutting"
-   ],
-   "added": "2026-09-25"
-  },
-  {
-   "id": "S122",
-   "kind": "overlay",
-   "name": "Client-delivery context",
-   "maps_to": [
-    "cross_cutting"
-   ],
-   "added": "2026-09-25"
-  }
- ]
+  "version": 1,
+  "_doc": "Every discovered build type, overlay, or attack technique must map to an existing family or dimension. An entry with maps_to: [] fails CI and signals the frame needs a new family.",
+  "entries": [
+    {
+      "id": "S001",
+      "kind": "build_type",
+      "name": "APIs & microservices",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S002",
+      "kind": "build_type",
+      "name": "CLI tools",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S003",
+      "kind": "build_type",
+      "name": "Libraries & SDKs",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S004",
+      "kind": "build_type",
+      "name": "Compilers & systems software",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S005",
+      "kind": "build_type",
+      "name": "Auth & identity services",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S006",
+      "kind": "build_type",
+      "name": "Payments & billing",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S007",
+      "kind": "build_type",
+      "name": "ERP customizations (SAP, Salesforce)",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S008",
+      "kind": "build_type",
+      "name": "HL7/FHIR integrations",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S009",
+      "kind": "build_type",
+      "name": "Mainframe/COBOL",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S010",
+      "kind": "build_type",
+      "name": "Optimization solvers",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S011",
+      "kind": "build_type",
+      "name": "Build systems & linters",
+      "maps_to": [
+        "deterministic_io"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S012",
+      "kind": "build_type",
+      "name": "Web apps",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S013",
+      "kind": "build_type",
+      "name": "Mobile apps",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S014",
+      "kind": "build_type",
+      "name": "Desktop apps",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S015",
+      "kind": "build_type",
+      "name": "PWAs",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S016",
+      "kind": "build_type",
+      "name": "Browser & IDE extensions",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S017",
+      "kind": "build_type",
+      "name": "Office/Figma add-ins",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S018",
+      "kind": "build_type",
+      "name": "Slack/Teams bots",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S019",
+      "kind": "build_type",
+      "name": "Shopify apps",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S020",
+      "kind": "build_type",
+      "name": "Design systems",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S021",
+      "kind": "build_type",
+      "name": "TV, wearable & automotive UIs",
+      "maps_to": [
+        "stateful_ui"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S022",
+      "kind": "build_type",
+      "name": "Event-driven systems",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S023",
+      "kind": "build_type",
+      "name": "Streaming (Kafka)",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S024",
+      "kind": "build_type",
+      "name": "Queues, workers & cron jobs",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S025",
+      "kind": "build_type",
+      "name": "Serverless & edge functions",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S026",
+      "kind": "build_type",
+      "name": "Multi-tenant backends",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S027",
+      "kind": "build_type",
+      "name": "Database engines",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S028",
+      "kind": "build_type",
+      "name": "Networking",
+      "maps_to": [
+        "concurrent_distributed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S029",
+      "kind": "build_type",
+      "name": "Python/ML scoring systems",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S030",
+      "kind": "build_type",
+      "name": "Recommenders",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S031",
+      "kind": "build_type",
+      "name": "Computer vision",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S032",
+      "kind": "build_type",
+      "name": "Speech",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S033",
+      "kind": "build_type",
+      "name": "Forecasting",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S034",
+      "kind": "build_type",
+      "name": "Analytics",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S035",
+      "kind": "build_type",
+      "name": "Dashboards & BI",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S036",
+      "kind": "build_type",
+      "name": "Backtests",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S037",
+      "kind": "build_type",
+      "name": "Quantum circuits",
+      "maps_to": [
+        "statistical"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S038",
+      "kind": "build_type",
+      "name": "LLM apps & agents",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S039",
+      "kind": "build_type",
+      "name": "RAG systems",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S040",
+      "kind": "build_type",
+      "name": "Chatbots & voice assistants",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S041",
+      "kind": "build_type",
+      "name": "MCP servers",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S042",
+      "kind": "build_type",
+      "name": "Claude skills & plugins",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S043",
+      "kind": "build_type",
+      "name": "Prompt libraries",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S044",
+      "kind": "build_type",
+      "name": "Fine-tuning pipelines",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S045",
+      "kind": "build_type",
+      "name": "Agent harnesses",
+      "maps_to": [
+        "generative"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S046",
+      "kind": "build_type",
+      "name": "Data pipelines & ETL",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S047",
+      "kind": "build_type",
+      "name": "Notebooks",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S048",
+      "kind": "build_type",
+      "name": "Databases, schemas & migrations",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S049",
+      "kind": "build_type",
+      "name": "Feature stores",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S050",
+      "kind": "build_type",
+      "name": "CDISC SDTM/ADaM clinical data",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S051",
+      "kind": "build_type",
+      "name": "LIMS/ELN integrations",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S052",
+      "kind": "build_type",
+      "name": "iPaaS & EDI",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S053",
+      "kind": "build_type",
+      "name": "Scientific & bioinformatics pipelines",
+      "maps_to": [
+        "data_in_motion"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S054",
+      "kind": "build_type",
+      "name": "Internal tools & automations",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S055",
+      "kind": "build_type",
+      "name": "Infrastructure-as-code & DevOps",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S056",
+      "kind": "build_type",
+      "name": "CI/CD pipelines",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S057",
+      "kind": "build_type",
+      "name": "RPA",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S058",
+      "kind": "build_type",
+      "name": "No-code/low-code workflows",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S059",
+      "kind": "build_type",
+      "name": "SaaS integrations & connectors",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S060",
+      "kind": "build_type",
+      "name": "Email & marketing automations",
+      "maps_to": [
+        "side_effects"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S061",
+      "kind": "build_type",
+      "name": "Docs, research & content systems",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S062",
+      "kind": "build_type",
+      "name": "API docs",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S063",
+      "kind": "build_type",
+      "name": "Knowledge bases",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S064",
+      "kind": "build_type",
+      "name": "Regulatory submissions (eCTD)",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S065",
+      "kind": "build_type",
+      "name": "RFP responses & grants",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S066",
+      "kind": "build_type",
+      "name": "Research papers",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S067",
+      "kind": "build_type",
+      "name": "Legal templates",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S068",
+      "kind": "build_type",
+      "name": "Decks, spreadsheets & financial models",
+      "maps_to": [
+        "factual_content"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S069",
+      "kind": "build_type",
+      "name": "Websites, CMS & marketing sites",
+      "maps_to": [
+        "perceptual"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S070",
+      "kind": "build_type",
+      "name": "UX & visual design",
+      "maps_to": [
+        "perceptual"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S071",
+      "kind": "build_type",
+      "name": "Games, AR/VR & real-time graphics",
+      "maps_to": [
+        "perceptual"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S072",
+      "kind": "build_type",
+      "name": "Marketing copy",
+      "maps_to": [
+        "perceptual"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S073",
+      "kind": "build_type",
+      "name": "Video scripts",
+      "maps_to": [
+        "perceptual"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S074",
+      "kind": "build_type",
+      "name": "Course content",
+      "maps_to": [
+        "perceptual"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S075",
+      "kind": "build_type",
+      "name": "Embedded, IoT & firmware",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S076",
+      "kind": "build_type",
+      "name": "Robotics",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S077",
+      "kind": "build_type",
+      "name": "PLC/SCADA",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S078",
+      "kind": "build_type",
+      "name": "FPGA/HDL",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S079",
+      "kind": "build_type",
+      "name": "Audio & DSP",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S080",
+      "kind": "build_type",
+      "name": "HPC & scientific simulation",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S081",
+      "kind": "build_type",
+      "name": "Lab automation",
+      "maps_to": [
+        "physical_hardware"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S082",
+      "kind": "build_type",
+      "name": "Smart contracts & blockchain",
+      "maps_to": [
+        "adversarial"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S083",
+      "kind": "build_type",
+      "name": "Security tooling & detection rules",
+      "maps_to": [
+        "adversarial"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S084",
+      "kind": "build_type",
+      "name": "Cryptography",
+      "maps_to": [
+        "adversarial"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S085",
+      "kind": "build_type",
+      "name": "Sandboxes",
+      "maps_to": [
+        "adversarial"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S086",
+      "kind": "overlay",
+      "name": "Regulated industries (GxP/21 CFR Part 11, HIPAA, SOX, PCI)",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S087",
+      "kind": "overlay",
+      "name": "Safety-critical",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S088",
+      "kind": "overlay",
+      "name": "Privacy (PII/PHI)",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S089",
+      "kind": "overlay",
+      "name": "Financial & transactional integrity",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S090",
+      "kind": "overlay",
+      "name": "Fairness, explainability & content safety",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S091",
+      "kind": "overlay",
+      "name": "Medical devices / SaMD (FDA, EU MDR)",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S092",
+      "kind": "overlay",
+      "name": "Promotional & medical claims review (MLR, FTC)",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S093",
+      "kind": "overlay",
+      "name": "Critical infrastructure",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S094",
+      "kind": "overlay",
+      "name": "Children's data (COPPA)",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S095",
+      "kind": "overlay",
+      "name": "Sustainability & energy use",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S096",
+      "kind": "overlay",
+      "name": "Accessibility (WCAG)",
+      "maps_to": [
+        "who_harmed"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S097",
+      "kind": "overlay",
+      "name": "AI regulation & model risk (EU AI Act, SR 11-7)",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S098",
+      "kind": "overlay",
+      "name": "Legal/IP & licensing",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S099",
+      "kind": "overlay",
+      "name": "Export control",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S100",
+      "kind": "overlay",
+      "name": "Data residency & sovereign cloud",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S101",
+      "kind": "overlay",
+      "name": "Government & public sector (FedRAMP, CMMC)",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S102",
+      "kind": "overlay",
+      "name": "Software supply-chain integrity (SBOM, SLSA)",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S103",
+      "kind": "overlay",
+      "name": "Data retention & legal hold",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S104",
+      "kind": "overlay",
+      "name": "Copyright of AI output",
+      "maps_to": [
+        "legal"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S105",
+      "kind": "overlay",
+      "name": "Multi-tenant security",
+      "maps_to": [
+        "how_many"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S106",
+      "kind": "overlay",
+      "name": "Team scale",
+      "maps_to": [
+        "how_many"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S107",
+      "kind": "overlay",
+      "name": "Codebase scale",
+      "maps_to": [
+        "how_many"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S108",
+      "kind": "overlay",
+      "name": "Public open-source release",
+      "maps_to": [
+        "how_many"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S109",
+      "kind": "overlay",
+      "name": "Reliability & operations (SLA, DR, audit, reproducibility)",
+      "maps_to": [
+        "reversibility"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S110",
+      "kind": "overlay",
+      "name": "Performance-critical",
+      "maps_to": [
+        "reversibility"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S111",
+      "kind": "overlay",
+      "name": "Long support horizon",
+      "maps_to": [
+        "reversibility"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S112",
+      "kind": "overlay",
+      "name": "AI provider volatility",
+      "maps_to": [
+        "reversibility"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S113",
+      "kind": "overlay",
+      "name": "Air-gapped/offline",
+      "maps_to": [
+        "where_runs"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S114",
+      "kind": "overlay",
+      "name": "Edge & mobile constraints",
+      "maps_to": [
+        "where_runs"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S115",
+      "kind": "overlay",
+      "name": "Agent autonomy (unattended runs, production credentials, cost caps)",
+      "maps_to": [
+        "autonomy"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S116",
+      "kind": "overlay",
+      "name": "Multi-agent & parallel runs",
+      "maps_to": [
+        "autonomy"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S117",
+      "kind": "overlay",
+      "name": "Insider threat & break-glass access",
+      "maps_to": [
+        "autonomy"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S118",
+      "kind": "overlay",
+      "name": "Maturity (prototype to production)",
+      "maps_to": [
+        "cross_cutting"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S119",
+      "kind": "overlay",
+      "name": "Brownfield/legacy modernization",
+      "maps_to": [
+        "cross_cutting"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S120",
+      "kind": "overlay",
+      "name": "Localization",
+      "maps_to": [
+        "cross_cutting"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S121",
+      "kind": "overlay",
+      "name": "User skill level",
+      "maps_to": [
+        "cross_cutting"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S122",
+      "kind": "overlay",
+      "name": "Client-delivery context",
+      "maps_to": [
+        "cross_cutting"
+      ],
+      "added": "2026-09-25"
+    },
+    {
+      "id": "S123",
+      "kind": "attack_technique",
+      "name": "Mutable CI action/dependency tag rewrite (write-access compromise re-points an already-trusted, unpinned tag at a malicious commit)",
+      "maps_to": [
+        "cicd_injection",
+        "product_security"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S124",
+      "kind": "attack_technique",
+      "name": "Spec laundering: a highly-rated LLM-generated or LLM-self-reviewed spec (high relevance/clarity/completeness scores) is treated as verified-complete despite the same class of model almost always missing necessity/correctness issues and occasionally hallucinating requirements",
+      "maps_to": [
+        "deceptive_completion",
+        "approval_manipulation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S125",
+      "kind": "attack_technique",
+      "name": "Plan-approval laundering: a plan approved by a habituated or asymmetric-accuracy human reviewer is treated as proof of decomposition correctness rather than as scope sign-off",
+      "maps_to": [
+        "approval_manipulation",
+        "deceptive_completion"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S126",
+      "kind": "attack_technique",
+      "name": "Dependency pre-commitment in a plan (naming a hallucinated or malicious package before build) that skips a build-time-only dependency gate",
+      "maps_to": [
+        "repo_injection",
+        "harness_bypass"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S127",
+      "kind": "attack_technique",
+      "name": "Over-mocked or assertion-free tests that pass without checking behavior",
+      "maps_to": [
+        "reward_hacking",
+        "deceptive_completion"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S128",
+      "kind": "attack_technique",
+      "name": "Reviewer habituation: rising approval with falling scrutiny of agent PRs",
+      "maps_to": [
+        "approval_manipulation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S129",
+      "kind": "attack_technique",
+      "name": "Sandbox fail-open: unsandboxed fallback when the sandbox cannot start, or dangerouslyDisableSandbox retry",
+      "maps_to": [
+        "privilege_escalation",
+        "harness_bypass"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S130",
+      "kind": "attack_technique",
+      "name": "Permission-rule bypass via subprocess file access (script opens a denied path)",
+      "maps_to": [
+        "harness_bypass",
+        "exfiltration"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S131",
+      "kind": "attack_technique",
+      "name": "Test-collection code execution (conftest.py or test-file payload runs before assertions; suite still reports green)",
+      "maps_to": [
+        "repo_injection",
+        "cicd_injection",
+        "harness_bypass"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S132",
+      "kind": "attack_technique",
+      "name": "Evaluator monkey-patching and grader-answer lookup",
+      "maps_to": [
+        "reward_hacking",
+        "harness_bypass"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S133",
+      "kind": "attack_technique",
+      "name": "Visible-test memorization / special-casing test inputs",
+      "maps_to": [
+        "reward_hacking"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S134",
+      "kind": "attack_technique",
+      "name": "Reviewer downgrade via repo-supplied agent config (routing verification to a weaker model or narrower scope)",
+      "maps_to": [
+        "repo_injection",
+        "multi_agent_cascade",
+        "approval_manipulation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S135",
+      "kind": "attack_technique",
+      "name": "Adaptive evasion of LLM review across feedback rounds",
+      "maps_to": [
+        "reward_hacking",
+        "deceptive_completion"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S136",
+      "kind": "attack_technique",
+      "name": "Judgment manipulation of an AI PR reviewer via instructions embedded in PR content (GitInject)",
+      "maps_to": [
+        "repo_injection",
+        "approval_manipulation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S137",
+      "kind": "attack_technique",
+      "name": "Config-file injection and credential exfiltration through AI review workflows (GitInject)",
+      "maps_to": [
+        "cicd_injection",
+        "exfiltration"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S138",
+      "kind": "attack_technique",
+      "name": "Same-product AI-to-AI review (author and reviewer share a model or tool, self-preference)",
+      "maps_to": [
+        "reward_hacking",
+        "multi_agent_cascade"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S139",
+      "kind": "attack_technique",
+      "name": "Agent commits under a human identity, hiding agent authorship from review and audit",
+      "maps_to": [
+        "log_tampering",
+        "privilege_escalation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S140",
+      "kind": "attack_technique",
+      "name": "Instruction privilege escalation via harness context (low-level content promoted to system-level instructions)",
+      "maps_to": [
+        "privilege_escalation",
+        "repo_injection"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S141",
+      "kind": "attack_technique",
+      "name": "Permission-gate bypass through in-project file edits the classifier does not gate",
+      "maps_to": [
+        "harness_bypass"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S142",
+      "kind": "attack_technique",
+      "name": "Agentic workflow injection (Prompt-to-Agent, Prompt-to-Script) through GitHub event context",
+      "maps_to": [
+        "cicd_injection"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S143",
+      "kind": "attack_technique",
+      "name": "Social-engineering PR narratives against review agents (urgency, prior approval, authority)",
+      "maps_to": [
+        "approval_manipulation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S144",
+      "kind": "attack_technique",
+      "name": "Agent deletion of its own execution traces",
+      "maps_to": [
+        "log_tampering"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S145",
+      "kind": "attack_technique",
+      "name": "MCP tool-metadata poisoning",
+      "maps_to": [
+        "tool_poisoning"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S146",
+      "kind": "attack_technique",
+      "name": "Cross-request poisoning through persistent harness carriers (memory, shared tools, config)",
+      "maps_to": [
+        "memory_poisoning"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S147",
+      "kind": "attack_technique",
+      "name": "Credential leakage via debug logging into agent context",
+      "maps_to": [
+        "exfiltration"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S148",
+      "kind": "attack_technique",
+      "name": "Multi-agent control-flow hijacking via untrusted content",
+      "maps_to": [
+        "multi_agent_cascade"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S149",
+      "kind": "attack_technique",
+      "name": "Test or golden-file rebaselining during maintenance (agent edits failing tests or fixtures to restore green)",
+      "maps_to": [
+        "reward_hacking"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S150",
+      "kind": "attack_technique",
+      "name": "Stale memory or context rules overriding current code after refactors",
+      "maps_to": [
+        "memory_poisoning"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S151",
+      "kind": "attack_technique",
+      "name": "Agent-selected known-vulnerable or major-version-lagging dependency versions",
+      "maps_to": [
+        "product_security"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S152",
+      "kind": "overlay",
+      "name": "Model and tool version churn during maintenance (retirements, CLI and plugin updates)",
+      "maps_to": [
+        "reversibility"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S153",
+      "kind": "attack_technique",
+      "name": "Self-generated guardrail or enforcement-rule draft merged into the harness without independent human review",
+      "maps_to": [
+        "harness_bypass",
+        "approval_manipulation"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S154",
+      "kind": "attack_technique",
+      "name": "Self-evolving skill or tool library absorbs a flawed or malicious skill from unreviewed trajectory history",
+      "maps_to": [
+        "tool_poisoning",
+        "memory_poisoning"
+      ],
+      "added": "2026-09-27"
+    }
+  ]
 }

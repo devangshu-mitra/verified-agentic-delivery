@@ -17,6 +17,7 @@ Verified Agentic Delivery (VAD): an evidence-gated, self-attacking, self-updatin
 - The matrix, evidence ledger, and saturation log are validated by CI; keep them passing `vad check all`.
 - Decisions are append-only: add a new file in `docs/decisions/`; never rewrite an accepted one.
 - Never edit, weaken, or delete a test to make it pass. If a test and the goal conflict, stop and explain.
+- When driving subagents, pick model and effort per task; never default everything to the top tier. Haiku, low effort: mechanical work (formatting, merging, counting). Sonnet, medium effort: breadth research, source checks, routine edits. Opus, high effort: adversarial attacks, design judgment, hard root-causing. Set it in the agent's frontmatter or per call. See `docs/decisions/0005`.
 
 ## Where things live
 
