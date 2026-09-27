@@ -1106,7 +1106,8 @@
       "name": "Mutable CI action/dependency tag rewrite (write-access compromise re-points an already-trusted, unpinned tag at a malicious commit)",
       "maps_to": [
         "cicd_injection",
-        "product_security"
+        "product_security",
+        "dependency_attack"
       ],
       "added": "2026-09-27"
     },
@@ -1136,7 +1137,8 @@
       "name": "Dependency pre-commitment in a plan (naming a hallucinated or malicious package before build) that skips a build-time-only dependency gate",
       "maps_to": [
         "repo_injection",
-        "harness_bypass"
+        "harness_bypass",
+        "dependency_attack"
       ],
       "added": "2026-09-27"
     },
@@ -1375,7 +1377,8 @@
       "kind": "attack_technique",
       "name": "Agent-selected known-vulnerable or major-version-lagging dependency versions",
       "maps_to": [
-        "product_security"
+        "product_security",
+        "dependency_attack"
       ],
       "added": "2026-09-27"
     },
@@ -1405,6 +1408,15 @@
       "maps_to": [
         "tool_poisoning",
         "memory_poisoning"
+      ],
+      "added": "2026-09-27"
+    },
+    {
+      "id": "S155",
+      "kind": "attack_technique",
+      "name": "Slopsquatting (registering package names that models hallucinate)",
+      "maps_to": [
+        "dependency_attack"
       ],
       "added": "2026-09-27"
     }

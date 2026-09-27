@@ -248,6 +248,10 @@
     {
       "id": "deceptive_completion",
       "name": "Deceptive completion reports"
+    },
+    {
+      "id": "dependency_attack",
+      "name": "Dependency & registry attacks"
     }
   ]
 }

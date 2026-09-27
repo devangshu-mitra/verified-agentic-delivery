@@ -15,6 +15,8 @@ from pathlib import Path
 STATUSES = {"pending", "proven", "contested", "neutralized", "scheduled", "not_applicable"}
 OWNERS = {"component", "design", "research", "attack", "experiment"}
 GRADES = {"CE", "BM", "OBS", "PR", "OP"}
+# A cell is proven only if at least one claim measured the mechanism (decision 0007).
+PROVEN_GRADES = {"CE", "BM", "OBS"}
 STRATA = {"INV", "MECH", "PARAM"}
 VERIFICATION = {"verified", "partial", "corrected", "unverified"}
 SLOTS = {
@@ -28,10 +30,21 @@ def _load(root: Path, rel: str):
     return json.loads((root / rel).read_text(encoding="utf-8"))
 
 
+def _grades(root: Path) -> dict[str, str]:
+    return {c.get("id"): c.get("grade") for c in _load(root, "ledger/claims.json")["claims"]}
+
+
+def _unproven(cell: dict, status_key: str, grades: dict[str, str]) -> bool:
+    if cell.get(status_key) != "proven":
+        return False
+    return not any(grades.get(e) in PROVEN_GRADES for e in cell.get("evidence", []))
+
+
 def check_matrix(root: Path) -> tuple[list[str], list[str]]:
     errors, notes = [], []
     axes = _load(root, "matrix/axes.json")
     data = _load(root, "matrix/cells.json")
+    grades = _grades(root)
     lifecycle = [a["id"] for a in axes["lifecycle"]]
     components = [a["id"] for a in axes["components"]]
     expected = {f"{lc}.{c}" for lc in lifecycle for c in components}
@@ -51,6 +64,8 @@ def check_matrix(root: Path) -> tuple[list[str], list[str]]:
             errors.append(f"matrix: {c.get('id')} has invalid status {c.get('status')!r}")
         if c.get("owner") is not None and c.get("owner") not in OWNERS:
             errors.append(f"matrix: {c.get('id')} has invalid owner {c.get('owner')!r}")
+        if _unproven(c, "status", grades):
+            errors.append(f"matrix: {c.get('id')} is proven without CE, BM, or OBS evidence")
         done = c.get("status") != "pending" and c.get("owner") and c.get("component")
         if not done:
             incomplete += 1
@@ -118,7 +133,27 @@ def check_saturation(root: Path) -> tuple[list[str], list[str]]:
     return errors, notes
 
 
-CHECKS = {"matrix": check_matrix, "ledger": check_ledger, "saturation": check_saturation}
+def check_proposals(root: Path) -> tuple[list[str], list[str]]:
+    errors, notes = [], []
+    grades = _grades(root)
+    for path in sorted((root / "matrix/proposals").glob("*.json")):
+        cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+        for c in cells:
+            if _unproven(c, "proposed_status", grades):
+                errors.append(f"proposals: {path.name} {c.get('id')} proven without CE, BM, or OBS evidence")
+            bad = [e for e in c.get("evidence", []) if e not in grades]
+            if bad:
+                errors.append(f"proposals: {path.name} {c.get('id')} cites unknown claims {bad}")
+        notes.append(f"proposals: {path.name} has {len(cells)} cells")
+    return errors, notes
+
+
+CHECKS = {
+    "matrix": check_matrix,
+    "ledger": check_ledger,
+    "saturation": check_saturation,
+    "proposals": check_proposals,
+}
 
 
 def run(target: str = "all", root: str = ".") -> int:

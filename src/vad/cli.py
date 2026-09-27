@@ -11,7 +11,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", action="version", version=f"vad {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
     check = sub.add_parser("check", help="validate the matrix, evidence ledger, and saturation log")
-    check.add_argument("target", nargs="?", default="all", choices=["all", "matrix", "ledger", "saturation"])
+    check.add_argument("target", nargs="?", default="all", choices=["all", *checks.CHECKS])
     check.add_argument("--root", default=".")
     args = parser.parse_args(argv)
     if args.cmd == "check":

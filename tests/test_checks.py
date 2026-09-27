@@ -56,3 +56,25 @@ def test_unslotted_entry_fails(tmp_path):
     edit(root / "saturation/log.json", lambda d: d["entries"].append(new))
     errors, _ = checks.check_saturation(root)
     assert any("extend the frame" in e for e in errors)
+
+
+def test_proven_cell_without_measured_evidence_fails(tmp_path):
+    root = copy_repo(tmp_path)
+
+    def prove_on_opinion(d):
+        d["cells"][0].update(status="proven", evidence=["C003"])
+
+    edit(root / "ledger/claims.json", lambda d: d["claims"][2].update(id="C003", grade="OP"))
+    edit(root / "matrix/cells.json", prove_on_opinion)
+    errors, _ = checks.check_matrix(root)
+    assert any("without CE, BM, or OBS" in e for e in errors)
+
+
+def test_proven_proposal_without_measured_evidence_fails(tmp_path):
+    root = copy_repo(tmp_path)
+    edit(root / "ledger/claims.json", lambda d: d["claims"][2].update(id="C003", grade="PR"))
+    cell = {"id": "verify.tools", "proposed_status": "proven", "evidence": ["C003"]}
+    (root / "matrix/proposals").mkdir(exist_ok=True)
+    (root / "matrix/proposals/x.json").write_text(json.dumps({"cells": [cell]}))
+    errors, _ = checks.check_proposals(root)
+    assert any("without CE, BM, or OBS" in e for e in errors)
