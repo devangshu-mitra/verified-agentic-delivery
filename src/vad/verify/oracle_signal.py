@@ -14,7 +14,7 @@ to be a ground truth of test quality.
 Fail-closed: a test file this module cannot parse, or a git diff it cannot compute
 when it was asked to, is flagged/errored rather than silently skipped or passed.
 
-CLI: ``python -m vad.oracle_signal [--base <ref>] [paths...]``
+CLI: ``python -m vad.verify.oracle_signal [--base <ref>] [paths...]``
 
 - With ``paths``: analyze exactly those files (or, for a directory, every
   ``test_*.py``/``*_test.py`` file under it), regardless of git history. This is the
@@ -27,9 +27,12 @@ Exit codes: 0 no test change flagged, 1 at least one flagged, 2 internal error
 (bad arguments, git failure, or anything else this module did not anticipate --
 fail closed rather than reporting a false "clean").
 
-Advisory only: as of introduction, nothing runs this automatically. It is not in
-``vad.checks.CHECKS``, ``scripts/verify``, or CI. An integration step decides that
-wiring later.
+Wired, but advisory-only (build.data / decision 0012): ``vad.checks.check_oracle_signal``
+runs this module's analysis over the build's own changed test files and reports the
+findings as ``notes``, never as ``errors`` -- so ``guard_wired`` counts it wired (it is
+reachable from ``CHECKS`` and actually executed) without this still-`scheduled`,
+weakly-evidenced heuristic ever failing ``scripts/verify`` or CI. See
+``vad.checks.check_oracle_signal`` for the wiring and the reason it stays advisory.
 """
 
 from __future__ import annotations
@@ -407,7 +410,7 @@ def _changed_test_files(base: str, root: Path) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m vad.oracle_signal")
+    parser = argparse.ArgumentParser(prog="python -m vad.verify.oracle_signal")
     parser.add_argument("--base", default="HEAD", help="git ref to diff against when no paths are given")
     parser.add_argument("paths", nargs="*", help="specific files/directories to analyze directly")
     args = parser.parse_args(argv)
