@@ -1,4 +1,4 @@
-# evals/model_selection/fixtures/providers.sample.yaml
+# src/vad/evals/model_selection/fixtures/providers.sample.yaml
 #
 # A synthetic sample in the same shape as gateway/providers.yaml (the real file lives
 # in the separate claude-config repo and is never copied here). Used only by this

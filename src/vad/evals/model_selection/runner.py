@@ -3,7 +3,7 @@ indicators. Stdlib only. No network calls to a real provider happen from this re
 from CI -- the gateway this talks to runs on the owner's Mac, and ``--dry-run`` (with a
 fake client and no endpoint contact at all) is how this is exercised in tests.
 
-    python -m evals.model_selection.runner \\
+    python -m vad.evals.model_selection.runner \\
         --model review-sample-a --providers-yaml /path/to/gateway/providers.yaml
 
 No results this prints or writes are matrix/ledger evidence by themselves; this is the
@@ -24,9 +24,9 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from evals.model_selection import allowlist as allowlist_mod
-from evals.model_selection import tasks as tasks_mod
-from evals.model_selection.client import ChatClient, FakeChatClient, GatewayError, load_api_key
+from vad.evals.model_selection import allowlist as allowlist_mod
+from vad.evals.model_selection import tasks as tasks_mod
+from vad.evals.model_selection.client import ChatClient, FakeChatClient, GatewayError, load_api_key
 from vad.verify import runner as hardened_runner
 
 ResultRecord = dict[str, Any]
@@ -132,7 +132,7 @@ def build_client(*, dry_run: bool, endpoint: str) -> Client:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m evals.model_selection.runner")
+    parser = argparse.ArgumentParser(prog="python -m vad.evals.model_selection.runner")
     parser.add_argument("--model", required=True, help="model alias (providers.yaml) or a claude-* model id")
     parser.add_argument(
         "--providers-yaml", required=True, type=Path, help="path to the gateway's providers.yaml"
@@ -169,7 +169,7 @@ def main(argv: list[str] | None = None) -> int:
 
     results = [run_task(client, args.model, task) for task in tasks_mod.load_default_tasks()]
 
-    out = args.out or (Path(__file__).with_name("results") / f"{dt.datetime.now(dt.UTC).date()}.json")
+    out = args.out or (Path("evals") / "results" / f"{dt.datetime.now(dt.UTC).date()}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "model": args.model,
