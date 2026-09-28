@@ -1,1 +1,1 @@
-# SSH allowed signers for owner approval of harness changes (format: man ssh-keygen, ALLOWED SIGNERS). Placeholder: no keys yet, so no harness change can be approved; the owner adds "<email> namespaces="git" <public key>" here.
+125595975+devangshu-mitra@users.noreply.github.com namespaces="git" ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMNs+YMgs1vITRV3oUp5IugJae4XdkgUswvlbreAW9F+ZD70w5cvxJaQftPznPstrUpbFAwJblXnSG0qqAdTxqo=
