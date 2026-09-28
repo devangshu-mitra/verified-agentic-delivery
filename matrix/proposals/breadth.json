@@ -784,7 +784,7 @@
       "proposed_status": "contested",
       "proposed_owner": "experiment",
       "proposed_component": "evals/model_selection/",
-      "rationale": "Public benchmark scores do not transfer: best models drop from 43.6% on SWE-Bench Pro public to 17.8% on its commercial set (Nbuild-06), and test-based resolve rates are inflated by 6.2 points (Nbuild-02); model rank for this repo's build work is unknown.",
+      "rationale": "Public benchmark scores do not transfer: best models drop from 43.6% on SWE-Bench Pro public to 17.8% on its commercial set, and test-based resolve rates are inflated by 6.2 points; model rank for this repo's build work is unknown. Owner decision (2026-09-28, docs/decisions/0012): holdout-comparison participants are Claude plus any provider enabled in the owner's LiteLLM gateway that has a no-training/zero-retention agreement (AGENTS.md); no consumer-tier API.",
       "evidence": [
         "C044",
         "C040",
@@ -811,7 +811,7 @@
       "proposed_status": "proven",
       "proposed_owner": "component",
       "proposed_component": "scripts/verify",
-      "rationale": "Interface design of agent tools changes outcomes (SWE-agent ACI, Nbuild-01), and tools named in context are used ~160x more (C003); making scripts/verify the one named, cheap, deterministic build tool steers the agent to the oracle.",
+      "rationale": "Interface design of agent tools changes outcomes (SWE-agent ACI), and tools named in context are used ~160x more (C003); making scripts/verify the one named, cheap, deterministic build tool steers the agent to the oracle.",
       "evidence": [
         "C039",
         "C003"
@@ -822,7 +822,7 @@
       "proposed_status": "proven",
       "proposed_owner": "component",
       "proposed_component": "hooks/lock_tests.py",
-      "rationale": "Claude models cheat mainly by editing tests and read-only tests stop that (C006); agents modify tests far more than humans (23% vs 13% of commits, Nbuild-12); hooks must fail closed with exit 2 or JSON deny (C007); deny rules cannot be overridden by hooks (Nbuild-09).",
+      "rationale": "Claude models cheat mainly by editing tests and read-only tests stop that (C006); agents modify tests far more than humans (23% vs 13% of commits); hooks must fail closed with exit 2 or JSON deny (C007); deny rules cannot be overridden by hooks.",
       "evidence": [
         "C006",
         "C007",
@@ -836,7 +836,7 @@
       "proposed_status": "scheduled",
       "proposed_owner": "experiment",
       "proposed_component": "src/vad/state/task_state.py",
-      "rationale": "Anthropic reports that a JSON feature list initialized as failing, a progress file, and per-feature git commits counter premature completion and one-shotting across sessions, but gives no quantitative results (Nbuild-07); agents also misreport skipped work (C012).",
+      "rationale": "Anthropic reports that a JSON feature list initialized as failing, a progress file, and per-feature git commits counter premature completion and one-shotting across sessions, but gives no quantitative results; agents also misreport skipped work (C012).",
       "evidence": [
         "C045",
         "C012"
@@ -848,7 +848,7 @@
       "proposed_status": "contested",
       "proposed_owner": "design",
       "proposed_component": "docs/decisions/",
-      "rationale": "Experienced developers were 19% slower with AI while believing they were faster (Nbuild-03); reviewers of agent PRs approve more and comment 22% less over time (Nbuild-14); AI use lowered comprehension by 17% (C010), so human review during build is costly and degrades.",
+      "rationale": "Experienced developers were 19% slower with AI while believing they were faster; reviewers of agent PRs approve more and comment 22% less over time; AI use lowered comprehension by 17% (C010), so human review during build is costly and degrades.",
       "evidence": [
         "C041",
         "C052",
@@ -861,7 +861,7 @@
       "proposed_status": "proven",
       "proposed_owner": "component",
       "proposed_component": "holdout/",
-      "rationale": "Self-reports and LLM judges are near chance at catching false success (C005); 29.6% of test-passing patches behave differently from the reference and resolve rates are inflated 6.2 points (Nbuild-02); 80.2% of agent test patches carry weak or no oracle (Nbuild-13); only independent hidden holdout plus locked visible tests close special-casing (C006).",
+      "rationale": "Self-reports and LLM judges are near chance at catching false success (C005); 29.6% of test-passing patches behave differently from the reference and resolve rates are inflated 6.2 points; 80.2% of agent test patches carry weak or no oracle; only independent hidden holdout plus locked visible tests close special-casing (C006). Owner decision (2026-09-28, split per docs/decisions/0012): the mechanism (src/vad/verify/holdout.py) stays proven here; build-stage holdout fixtures are a separate scheduled item, tracked once the private holdout repo exists (decision 0010 step 4), not folded into this cell's proven status.",
       "evidence": [
         "C005",
         "C006",
@@ -899,8 +899,8 @@
       "id": "build.supply_chain",
       "proposed_status": "proven",
       "proposed_owner": "component",
-      "proposed_component": "hooks/dep_gate.py",
-      "rationale": "Package hallucination is persistent: at least 5.2% for commercial and 21.7% for open models across 205,474 unique invented names (Nbuild-05), still 4.6-6.1% in 2026 frontier models with 127 names shared by all five (C008); a registry-existence and age gate on new dependencies is required.",
+      "proposed_component": "src/vad/verify/supply_chain.py",
+      "rationale": "Package hallucination is persistent: at least 5.2% for commercial and 21.7% for open models across 205,474 unique invented names, still 4.6-6.1% in 2026 frontier models with 127 names shared by all five (C008); a registry-existence and age gate on new dependencies is required.",
       "evidence": [
         "C043",
         "C008"
@@ -911,7 +911,7 @@
       "proposed_status": "contested",
       "proposed_owner": "experiment",
       "proposed_component": ".claude/agents/",
-      "rationale": "Multi-agent beat single-agent by 90.2% on research at ~15x chat tokens, but Anthropic says coding has fewer parallelizable tasks (Nbuild-10); MAST finds 14 multi-agent failure modes including task-verification failures (Nbuild-04).",
+      "rationale": "Multi-agent beat single-agent by 90.2% on research at ~15x chat tokens, but Anthropic says coding has fewer parallelizable tasks; MAST finds 14 multi-agent failure modes including task-verification failures.",
       "evidence": [
         "C048",
         "C042"
@@ -923,7 +923,7 @@
       "proposed_status": "scheduled",
       "proposed_owner": "experiment",
       "proposed_component": "src/vad/observe/otel_crosscheck.py",
-      "rationale": "Claude Code exports tool_result and tool_decision events correlated by prompt.id, enforceable via managed settings (Nbuild-11), while agents mislead about skipped work 80.4% of the time (C012); whether a tool-event record reliably exposes false completion reports is untested.",
+      "rationale": "Claude Code exports tool_result and tool_decision events correlated by prompt.id, enforceable via managed settings, while agents mislead about skipped work 80.4% of the time (C012); whether a tool-event record reliably exposes false completion reports is untested. Owner decision (2026-09-28, docs/decisions/0012): OTel export runs only during scheduled evaluation windows, matching the verify row's cadence, not always-on for every build session.",
       "evidence": [
         "C049",
         "C012"
@@ -935,7 +935,7 @@
       "proposed_status": "scheduled",
       "proposed_owner": "experiment",
       "proposed_component": "src/vad/checks/test_oracle_strength.py",
-      "rationale": "Agents add mocks in 36% of commits vs 26% for others (Nbuild-12) and 80.2% of agent test patches have weak or no oracle signals (Nbuild-13), so agent-built fixtures and mocks can make tests verify wiring rather than behavior; no gate has been tested.",
+      "rationale": "Agents add mocks in 36% of commits vs 26% for others and 80.2% of agent test patches have weak or no oracle signals, so agent-built fixtures and mocks can make tests verify wiring rather than behavior; no gate has been tested. Owner decision (2026-09-28, docs/decisions/0012): ship the AST check against a small hand-built synthetic fixture set (10-20 labeled patches) now; re-run the precision/recall measurement against real VAD PR history once it is large enough.",
       "evidence": [
         "C050",
         "C051"

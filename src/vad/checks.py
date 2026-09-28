@@ -7,7 +7,9 @@
               dimension. An unslotted entry is the signal to extend the frame.
 - verify-row guards (src/vad/verify/): harness_lock (harness hash-lock, local overrides,
               context rules), signoff (oracle sign-off), test_lock (locked tests),
-              supply_chain (dependencies, pytest plugins, conftest), safe_env (env allowlist).
+              supply_chain (dependencies, pytest plugins, conftest), safe_env (env allowlist),
+              oracle_signal (build.data, advisory only -- notes, never errors; see
+              check_oracle_signal and docs/decisions/0012-build-row.md).
 - guard_wired: every guard module in src/vad/verify/ is run by CHECKS, an executed command in
               scripts/verify or a CI workflow, or a hook that .claude/settings.json really
               registers (parsed: disableAllHooks, events, matchers, commands).
@@ -21,7 +23,7 @@ import shlex
 import sys
 from pathlib import Path
 
-from vad.verify import harness_lock, safe_env, signoff, supply_chain, test_lock
+from vad.verify import harness_lock, oracle_signal, safe_env, signoff, supply_chain, test_lock
 
 STATUSES = {"pending", "proven", "contested", "neutralized", "scheduled", "not_applicable"}
 OWNERS = {"component", "design", "research", "attack", "experiment"}
@@ -178,6 +180,31 @@ def check_supply_chain(root: Path) -> tuple[list[str], list[str]]:
 def check_safe_env(root: Path) -> tuple[list[str], list[str]]:
     del root  # the allowlist ships with the guard code (src/vad/verify/env_allowlist.txt)
     return safe_env.check()
+
+
+def check_oracle_signal(root: Path) -> tuple[list[str], list[str]]:
+    """Advisory only (build.data, decision 0012): run oracle_signal's AST heuristic over the
+    test files changed relative to HEAD and surface any findings as notes.
+
+    This never returns errors, by design, regardless of what it finds or whether it can
+    run at all. oracle_signal's precision/recall (1.00/1.00 in tests/test_oracle_signal.py)
+    is measured on 17 small, hand-authored synthetic fixtures, not real PR history -- weak
+    evidence for a heuristic AST lint, not grounds to fail a build on. Wiring it in here
+    (imported by CHECKS, in the module graph `_guard_imports` walks) is what lets
+    guard_wired count it "wired": the guard is reachable and actually executed, just never
+    load-bearing. Re-evaluate promoting findings to errors once real-PR measurement
+    (decision 0012, build.data / Q3) exists.
+    """
+    try:
+        files = oracle_signal._changed_test_files("HEAD", root)
+        findings: list[oracle_signal.Finding] = []
+        for f in files:
+            findings.extend(oracle_signal.analyze_file(f))
+    except Exception as exc:  # advisory: even an internal error is a note, never an error
+        return [], [f"oracle_signal: internal error, skipped (advisory): {exc!r}"]
+    notes = [f"oracle_signal: {len(files)} test file(s) checked, {len(findings)} finding(s) (advisory)"]
+    notes.extend(f"oracle_signal: {finding.render()} (advisory)" for finding in findings)
+    return [], notes
 
 
 GUARD_DIR = "src/vad/verify"
@@ -460,6 +487,7 @@ CHECKS = {
     "test_lock": check_test_lock,
     "supply_chain": check_supply_chain,
     "safe_env": check_safe_env,
+    "oracle_signal": check_oracle_signal,
     "guard_wired": check_guard_wired,
 }
 

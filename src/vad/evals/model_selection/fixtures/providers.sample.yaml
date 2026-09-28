@@ -1,0 +1,63 @@
+# src/vad/evals/model_selection/fixtures/providers.sample.yaml
+#
+# A synthetic sample in the same shape as gateway/providers.yaml (the real file lives
+# in the separate claude-config repo and is never copied here). Used only by this
+# package's own tests, to exercise allowlist.py's parser and refusal logic without
+# needing the real, private gateway config. No real provider, key, or secret here.
+
+version: 1
+
+providers:
+
+  # ---------------------------------------------------------------------
+  # An allowed provider: enabled and no-training.
+  # ---------------------------------------------------------------------
+  - name: sample-allowed
+    litellm_prefix: openai
+    api_base: https://sample.example/v1
+    keychain_item: litellm-sample-allowed
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://sample.example/privacy
+      date: "2026-01-01"
+    enabled: true
+    notes: >
+      Sample provider used only by this package's tests. Multiple lines fold into
+      one string, the same as providers.yaml's real "notes:" fields.
+    models:
+      review-sample-a: sample-model-a
+      review-sample-b: sample-model-b
+
+  # ---------------------------------------------------------------------
+  # Disabled by owner decision despite a clean no-training policy (mirrors xai).
+  # ---------------------------------------------------------------------
+  - name: sample-disabled
+    litellm_prefix: sample
+    keychain_item: litellm-sample-disabled
+    tier: strong
+    no_training: true
+    evidence:
+      url: https://sample.example/other-privacy
+      date: "2026-01-01"
+    enabled: false
+    notes: >
+      Excluded by explicit owner decision even though the policy is clean.
+    models:
+      review-sample-disabled: sample-model-disabled
+
+  # ---------------------------------------------------------------------
+  # Excluded on the merits: enabled but trains on inputs (mirrors nvidia-nim-free).
+  # ---------------------------------------------------------------------
+  - name: sample-trains
+    litellm_prefix: sample_trains
+    keychain_item: litellm-sample-trains
+    tier: cheap
+    no_training: false
+    evidence:
+      url: https://sample.example/trains-privacy
+      date: "2026-01-01"
+    enabled: false
+    notes: >
+      Trains on inputs by default. EXCLUDED -- do not enable.
+    models: {}
