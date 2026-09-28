@@ -1,0 +1,16 @@
+# Environment variables the test-execution subprocess may inherit from the parent shell.
+# One name per line; blank lines and lines starting with # are ignored.
+#
+# This list IS the control: keep it short and human-reviewed. Do not add PYTHONPATH
+# (it can point pytest/interpreter startup at attacker-controlled sitecustomize.py or
+# arbitrary modules outside the pinned .venv) or anything else that changes what code
+# runs rather than how it runs. safe_env.check()'s credential-name regex below is a
+# backstop against an obviously-bad addition slipping through review, not the reason
+# an entry is considered safe -- a name can be minimal and still wrong (e.g. PATHX
+# aliasing a real secret var) if someone puts something there that shouldn't be here.
+PATH
+HOME
+LANG
+LC_ALL
+VIRTUAL_ENV
+TMPDIR

@@ -25,9 +25,12 @@
           { "context": "verify (ubuntu-latest, py3.11)", "integration_id": 15368 },
           { "context": "verify (ubuntu-latest, py3.12)", "integration_id": 15368 },
           { "context": "verify (ubuntu-latest, py3.13)", "integration_id": 15368 },
+          { "context": "verify (macos-latest, py3.13)", "integration_id": 15368 },
+          { "context": "verify (windows-latest, py3.13)", "integration_id": 15368 },
           { "context": "secrets", "integration_id": 15368 },
           { "context": "code-and-deps", "integration_id": 15368 },
-          { "context": "conventional-commit", "integration_id": 15368 }
+          { "context": "conventional-commit", "integration_id": 15368 },
+          { "context": "approval", "integration_id": 15368 }
         ]
       }
     }

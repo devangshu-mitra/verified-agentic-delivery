@@ -1,0 +1,5 @@
+{
+  "fixture_count": null,
+  "holdout_manifest_sha256": null,
+  "note": "Owner-signed pin for the private holdout repo: sha256 of its holdout.manifest.json and its fixture count. Null until holdouts exist; while null, a supplied holdout dir fails and no holdout dir reports NOT VERIFIED (exit 3)."
+}

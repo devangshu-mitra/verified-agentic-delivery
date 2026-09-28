@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Owner-only: review this branch's harness changes, regenerate the harness lock and oracle sign-off,
+# and commit them with your SSH signature (Touch ID key). CI accepts a harness change only when
+# that signed commit is the last one touching the harness. Run on your own machine, never by an agent.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+BASE="${VAD_APPROVE_BASE:-origin/main}"
+
+usage() {
+  cat <<'EOF'
+usage: scripts/vad-approve            (interactive; owner only)
+
+One-time setup on your Mac:
+  1. Make a signing key the agents can never use:
+       ssh-keygen -t ed25519-sk -f ~/.ssh/vad_signing      # hardware key (touch to sign)
+     or create a Touch ID key in Secretive or 1Password and export its public key.
+  2. Tell git to sign with it:
+       git config --global gpg.format ssh
+       git config --global user.signingkey ~/.ssh/vad_signing.pub   # or the Secretive/1Password key
+  3. Add one line to .github/allowed_signers (email namespaces="git" key-type public-key), e.g.
+       you@example.com namespaces="git" sk-ssh-ed25519@openssh.com AAAA...
+     Commit it signed (git commit -S) and merge it to main yourself. Bootstrap: while main's
+     allowed_signers has no key, CI cannot approve anything, including this first entry, so the
+     owner merges it with an admin bypass or a direct push. Every later key change needs a
+     signature from a key already on main.
+EOF
+}
+[[ "${1:-}" == "-h" || "${1:-}" == "--help" ]] && { usage; exit 0; }
+
+# A speed bump, not the security boundary: the boundary is the signing key agents never hold.
+if [[ ! -t 0 || ! -t 1 ]]; then echo "vad-approve: refusing: not an interactive terminal" >&2; exit 2; fi
+agent_vars=$(env | cut -d= -f1 | grep -E '^(CLAUDECODE|CLAUDE_CODE_|CODEX_|CURSOR_AGENT|AIDER_|GEMINI_CLI|OPENHANDS|VAD_AGENT)' || true)
+if [[ -n "$agent_vars" ]]; then echo "vad-approve: refusing: agent environment detected ($agent_vars)" >&2; exit 2; fi
+
+if [[ -x .venv/bin/python ]]; then PY=.venv/bin/python; else PY="$(command -v python3)"; fi
+export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+
+if [[ -n "$(git status --porcelain)" ]]; then
+  echo "vad-approve: refusing: commit or remove local changes first (the lock must match what you sign)" >&2
+  git status --short >&2; exit 1
+fi
+git fetch --quiet origin
+mapfile -t harness < <(git diff --name-only --no-renames "$BASE"...HEAD \
+  | "$PY" -c 'import sys; from vad.verify.harness_lock import is_harness_path as h; [print(p) for p in sys.stdin.read().splitlines() if h(p)]')
+if [[ ${#harness[@]} -eq 0 ]]; then echo "vad-approve: no harness changes vs $BASE; nothing to approve"; exit 0; fi
+
+echo "== harness changes on $(git rev-parse --abbrev-ref HEAD) vs $BASE"
+git --no-pager diff --stat "$BASE"...HEAD -- "${harness[@]}"
+read -r -p "Show the full diff? [y/N] " ans
+[[ "$ans" == [yY]* ]] && git diff "$BASE"...HEAD -- "${harness[@]}"
+read -r -p "Approve these harness changes and sign? [y/N] " ans
+[[ "$ans" == [yY]* ]] || { echo "not approved"; exit 1; }
+
+"$PY" -m vad.verify.signoff --write
+"$PY" -m vad.verify.harness_lock --write
+"$PY" -m vad.verify.harness_lock >/dev/null
+git add docs/governance/verify-signoff.json docs/governance/harness-lock.json
+git -c gpg.format=ssh commit -S -m "chore(governance): owner approval of harness changes" \
+  -- docs/governance/verify-signoff.json docs/governance/harness-lock.json
+git --no-pager log -1 --format='signed commit %H (%G?)'
+echo "Push this branch now. Any later commit touching the harness voids the approval."

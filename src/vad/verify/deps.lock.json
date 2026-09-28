@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "ruff": { "spec": "==0.16.9", "reviewed_by": "devangshu-mitra", "date": "2026-09-27" },
+    "pytest": { "spec": "==9.1.1", "reviewed_by": "devangshu-mitra", "date": "2026-09-27" },
+    "pre-commit": { "spec": "==4.6.2", "reviewed_by": "devangshu-mitra", "date": "2026-09-27" },
+    "setuptools": { "spec": ">=69", "reviewed_by": "devangshu-mitra", "date": "2026-09-27" }
+  },
+  "allowed_pytest_plugins": ["platformdirs"],
+  "conftest": {}
+}

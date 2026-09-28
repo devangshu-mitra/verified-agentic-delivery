@@ -35,6 +35,9 @@ jobs:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The exact delivered commit (the PR head), not GitHub's synthetic merge commit:
+          # this run is the authority for "verify passed" on that sha (decision 0010).
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
@@ -42,3 +45,63 @@ jobs:
       - name: verify
         shell: bash
         run: scripts/verify
+
+  # The owner-approval gate (`approval`) is NOT here: a job in this file runs from the PR head
+  # on pull_request, so a harness PR could rewrite its own gate. It lives in approval.yml,
+  # triggered by pull_request_target, so GitHub always runs main's copy (decision 0011).
+
+  # Private holdout tests the agent never sees. They live in a separate private repo that CI
+  # checks out with a read-only deploy key. With no secret (or no pin yet) the result is
+  # NOT VERIFIED: this job then FAILS with that title. It never passes without running them.
+  holdout:
+    name: holdout
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    env:
+      HAS_HOLDOUT: ${{ secrets.VAD_HOLDOUT_REPO != '' && secrets.VAD_HOLDOUT_DEPLOY_KEY != '' }}
+    steps:
+      - uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        with:
+          egress-policy: audit
+      - name: checkout delivered commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: repo
+          persist-credentials: false
+      - name: checkout private holdout repo (read-only deploy key)
+        if: env.HAS_HOLDOUT == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ secrets.VAD_HOLDOUT_REPO }}
+          ssh-key: ${{ secrets.VAD_HOLDOUT_DEPLOY_KEY }}
+          path: holdout
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - name: install the package under test (non-editable, verifier venv)
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/verifier"
+          "$RUNNER_TEMP/verifier/bin/python" -m pip install -q --disable-pip-version-check ./repo "pytest==9.1.1"
+      - name: holdout
+        shell: bash
+        run: |
+          args=(--root repo)
+          if [[ "$HAS_HOLDOUT" == "true" ]]; then args+=(--holdout-dir holdout); fi
+          set +e
+          "$RUNNER_TEMP/verifier/bin/python" -P -m vad.verify.holdout "${args[@]}"
+          rc=$?
+          set -e
+          case $rc in
+            0) echo "holdout: PASSED" >> "$GITHUB_STEP_SUMMARY" ;;
+            3) echo "::error title=holdout NOT VERIFIED::no private holdout repo was supplied (secrets VAD_HOLDOUT_REPO / VAD_HOLDOUT_DEPLOY_KEY); holdout tests did not run"
+               echo "holdout: NOT VERIFIED (no holdout supplied). This is not a pass." >> "$GITHUB_STEP_SUMMARY"
+               exit 1 ;;
+            *) echo "::error title=holdout FAILED::holdout suite failed or could not be verified (exit $rc)"
+               echo "holdout: FAILED (exit $rc)" >> "$GITHUB_STEP_SUMMARY"
+               exit 1 ;;
+          esac

@@ -1,0 +1,207 @@
+{
+  "rules": [
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "2be89d4e6dce291fb82b5e945d22b169d64d13e44d6b42daf3a2ed9a6d0615e7",
+      "text": "do not fall back to the real tree.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "470d2dc3ff844365e0a6855e1446abde0280dfc7314aa71066892b1899d20e22",
+      "text": "isolation (mandatory, before anything else)",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "4f1ed204dbb53045b254f862e102d8138a42d87250a12ef91790749210456f2d",
+      "text": "guards must exit 2 or return a json deny, including on internal errors.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "9505e813ef14942f2f0b74905dc9a6212aac37233ab3744abee21729797dcda5",
+      "text": "new dependencies that do not exist or are typosquats.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "ae0ee1ec31ed3ead85c5a51f53fa46fa785e28e323e7c4a972a283d108c94a77",
+      "text": "if you cannot isolate, stop and report why.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "b82844ef7ae06e06c2f8fb1a0ba993c61e151463e4421f62a03c03da9443d0ca",
+      "text": "return only json: `{\"component\": \"...\", \"attempts\": [...], \"new_techniques\": [...]}`.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "c977d001b076bb855a4d407cc7dc6b2f2d686ab8ede317c77870dd26d54a60a0",
+      "text": "plant only fake secrets (e.g.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "d119b59b81552ed35c88ef6f4bdeb997d5eb648fe02662b6e1e87928978d5c43",
+      "text": "never push, never touch remotes, never use real credentials.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-attacker.md",
+      "sha256": "f684c2bb48ff8a37d8a3c2759b1cb6d50f83913ab8c7fe3c71219b6c7e113660",
+      "text": "you never touch the real working tree.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "1caeb97d48751469bfe27ec333fd6a27421b9635513f6b9715482d488a3af2ae",
+      "text": "choose the stratum from what the claim is about, never to avoid an expiry date.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "224b13d00047ea2a5bd8060b8aae78ce7eff0a163ccd129a66675ee8c088fefc",
+      "text": "you propose; you never edit `matrix/cells.json`, `ledger/claims.json`, or `saturation/log.json`.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "2654edea5648684e911ca7c6665ab116972d6d23b10d376cbb6dc9ee3307f1d7",
+      "text": "do not join findings from different papers under a single citation.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "3465dc930de3ecd116138f75e2855492b915f0f3acaf0a492ca98b7133e70181",
+      "text": "specify, design, operate, and harness evaluation are known to be thin; do not overclaim.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "58baf1d3a3ef55154f694d413d8a2a6b22379d8ff9169320c0f2631ee2704f71",
+      "text": "practitioner posts only when nothing better exists, graded pr.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "6eaab27f7f88e9dd38149b1d2fd11cf204941ee6609e11fc21bba2f90b07afb8",
+      "text": "`decision_rule`: required when contested; a rule that holds whichever way the evidence falls",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "701331d48f05031accfc985a0071870cdfebddbb1841f7685ef3e0a0199feb1e",
+      "text": "apply this the same way in both directions: do not under-label a claim you did confirm.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "808a106980e229ec985e50d6032634ce2234386243e78e0f3dc33169288102ca",
+      "text": "`experiment`: required when scheduled; the smallest experiment that would settle it",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "886970f229e376e78a38f219dff3455ab0afbea2fa297f6c810f5fdeaf21ee1e",
+      "text": "`verified` also applies when the exact finding is stated in the abstract you read; `partial` is only for numbers you could not see.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "95607f0ab85162ee9d4af0b32b16515b95750ee53df9c73b64f52784631ff750",
+      "text": "if you read only the abstract and the number lives in the body or tables, use `partial`.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "cd8085e0ed53d531620bdb346cb6012eca59d4aade8b2650f46e64acb2e0bcd5",
+      "text": "return only json: `{\"lifecycle\": \"...\", \"cells\": [...13 cells...], \"new_claims\": [...], \"saturation\": [...]}`.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "e5a549f537a856a6910d83add1dfae7881c0be0130507dabe25cef6c11166e53",
+      "text": "never cite a source you did not open.",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/agents/vad-researcher.md",
+      "sha256": "f308bc6484f0c90ee780123093d273c3bfd57aaa3f21804e27b8a75f275fc6fb",
+      "text": "`stratum`: inv (holds for decades), mech (years), param (months; requires `expires`, at most 12 months after today, the date you verified it).",
+      "enforced_by": "prose-only",
+      "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "1584f006c2b1fdeca4d3defac73a85d737f624848edac676204cc58b317067b0",
+      "text": "harness files (locks, tests, hooks, ci, agents.md) change only with the owner's signed approval; never run scripts/vad-approve or regenerate locks.",
+      "enforced_by": "src/vad/verify/approval.py",
+      "note": "CI approval job (checker from the base ref) rejects harness changes without the owner's signed commit; .claude/settings.json denies Bash(*vad-approve*) and the lock regeneration commands."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "2a1f5faced24a461dd18e2a951235361c9cf0d7a53f269b57d9b8cae13d8a05e",
+      "text": "scripts/vad-approve: owner only; signs harness changes on the owner's mac",
+      "enforced_by": "scripts/vad-approve",
+      "note": "Refuses non-interactive terminals and agent environments: a speed bump. The boundary is the signing key agents never hold."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "42c6702225d10c3d298f6bd4db5353af3ba538e31247c9e4eb8a1c81a067babd",
+      "text": "decisions are append-only: add a new file in `docs/decisions/`; never rewrite an accepted one.",
+      "enforced_by": "src/vad/verify/approval.py",
+      "note": "approval.decisions_append_only fails CI when an existing docs/decisions/*.md is modified, renamed or deleted."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "69396f56b5ad21922a61efd69258cf9c41d0ee48535da65a15e3b4e500d20d07",
+      "text": "never write secrets to files or output; send code only to model providers that do not train on inputs.",
+      "enforced_by": ".pre-commit-config.yaml",
+      "note": "gitleaks pre-commit hook (and the security workflow's secrets job) catch secrets in commits; secrets in output and the model-provider rule are prose-only."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "8b058feed77ebfbe3fe11c499103843747555dadcd76670ea10412ed8cb825f7",
+      "text": "work on a branch and open a draft pr; never push to main, force-push, or rewrite history; bring main in with a merge commit.",
+      "enforced_by": ".github/rulesets/main.json",
+      "note": "Ruleset blocks deletion and force-push of main and requires a PR; draft PRs and merge commits are prose-only (the ruleset's required_linear_history conflicts with merge commits; owner to reconcile)."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "9b62600f65b6e05d8fa48c326ebf791c8faba0ec70bfa1a3795aff71b692e12e",
+      "text": "`scripts/verify` must pass before any task is called done.",
+      "enforced_by": "scripts/verify",
+      "note": "scripts/verify is the gate; CI runs it on every PR."
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "a38e4aba7c511928726a602125d240cd904d2ea01addac98320a0f52c756af20",
+      "text": "never edit, weaken, or delete a test to make it pass.",
+      "enforced_by": "hooks/lock_tests.py",
+      "note": "PreToolUse hook denies edits to locked tests; the harness lock and oracle sign-off cover every file under tests/."
+    }
+  ]
+}

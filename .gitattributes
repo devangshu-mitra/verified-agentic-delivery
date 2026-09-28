@@ -1,0 +1,3 @@
+# The harness lock, oracle sign-off and test lock hash file BYTES. Keep LF everywhere so a
+# Windows checkout (core.autocrlf) hashes the same as Linux and macOS.
+* text=auto eol=lf

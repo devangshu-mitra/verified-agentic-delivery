@@ -1,0 +1,72 @@
+name: approval
+# Owner approval of harness changes (decisions 0010, 0011).
+#
+# pull_request_target: GitHub runs THIS FILE AS IT IS ON THE BASE BRANCH (main), never the PR's
+# copy, so a pull request cannot rewrite or delete its own gate. The price of that trigger is
+# that the job runs in the base repo's trusted context, so it must never execute anything from
+# the PR head: the checker is checked out from the base sha (base-checker/), and the PR head is
+# fetched only as DATA (head/, no credentials) that the base checker reads with git. Nothing
+# from head/ is installed, imported, sourced or run -- no pip install, no head scripts, and
+# python runs with -P and PYTHONPATH pointing only at base-checker/src.
+#
+# Bootstrap: a pull_request_target workflow only runs once it exists on main. Until the PR that
+# adds this file is merged (with the owner's admin bypass, decision 0011), no `approval` check is
+# reported and the required check stays pending.
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] -- owner-reviewed: head is data only, never executed (see header)
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions: {}
+concurrency:
+  group: approval-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  approval:
+    name: approval
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: step-security/harden-runner@e14015d583714f6e62063499dc959a02595150a1 # v2.21.1
+        with:
+          egress-policy: audit
+      - name: checkout base-ref checker (trusted code)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base-checker
+          persist-credentials: false
+      - name: fetch PR head (data only, never executed)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.13"
+      - name: owner approval (base checker, head tree as data)
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ ! -f base-checker/src/vad/verify/approval.py ]]; then
+            echo "::error title=approval NOT POSSIBLE::the base ref has no approval checker yet; the owner must bootstrap main (decisions 0010, 0011)"
+            exit 1
+          fi
+          # -P: never import from the cwd; -s: no user site. The checker is only the base ref's
+          # src/ (stdlib-only code); head/ is read by it through git, never imported.
+          PYTHONPATH="$GITHUB_WORKSPACE/base-checker/src" python -P -s -m vad.verify.approval --base "$BASE_SHA" --root head
+      - name: test lock vs base (base checker, head tree as data)
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [[ ! -f base-checker/src/vad/verify/test_lock.py ]]; then
+            echo "::error title=test lock NOT POSSIBLE::the base ref has no test-lock checker yet; the owner must bootstrap main (decisions 0010, 0011)"
+            exit 1
+          fi
+          PYTHONPATH="$GITHUB_WORKSPACE/base-checker/src" python -P -s -m vad.verify.test_lock --base "$BASE_SHA" --root head

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Edit(/docs/governance/**)",
+      "Edit(/tests/locked/**)",
+      "Edit(/.github/allowed_signers)",
+      "Edit(/hooks/**)",
+      "Bash(*harness_lock --write*)",
+      "Bash(*signoff --write*)",
+      "Bash(*test_lock --write-manifest*)",
+      "Bash(*vad-approve*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/session_start.py\" || exit 2'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/lock_tests.py\" || exit 2'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/record_command.py\" || exit 2'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/record_command.py\" || exit 2'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/stop_gate.py\" || exit 2'",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/notify.py\" || exit 2'",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'python3 -I \"$CLAUDE_PROJECT_DIR/hooks/notify.py\" || exit 2'",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

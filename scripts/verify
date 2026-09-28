@@ -1,11 +1,30 @@
 #!/usr/bin/env bash
 # Single definition of "done" for this repo. Used locally, by pre-commit, by agents, and by CI.
 # Bootstraps its own virtualenv; nothing to install by hand.
+#   scripts/verify          lint, format, repo checks (incl. guards), tests via the hardened runner
+#   scripts/verify --fast   the same without tests
+# CI running this on the exact delivered commit is the authority for "verify passed";
+# a local run is advisory (docs/decisions/0010-verify-row-guards.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-FAST=0; [[ "${1:-}" == "--fast" ]] && FAST=1
+FAST=0
+case "${1:-}" in
+  "") ;;
+  --fast) FAST=1 ;;
+  *) echo "usage: scripts/verify [--fast]" >&2; exit 2 ;;
+esac
 
-if [[ -z "${VAD_NO_VENV:-}" ]]; then
+# VAD_NO_VENV (use whatever python is already active) is for CI images that preinstall the
+# package. Anywhere else it would let a run use tools from outside the pinned .venv, so it is
+# refused unless CI=true (set by GitHub Actions). Setting CI=true locally only fools this local,
+# advisory run; the authoritative run is CI itself.
+if [[ -n "${VAD_NO_VENV:-}" ]]; then
+  if [[ "${CI:-}" != "true" ]]; then
+    echo "verify: refusing VAD_NO_VENV outside CI (CI=true); run without it to use the pinned .venv" >&2
+    exit 2
+  fi
+  echo "verify: VAD_NO_VENV set in CI; using the active interpreter $(command -v python)"
+else
   PY="${PYTHON:-python3}"; command -v "$PY" >/dev/null || PY=python
   [[ -d .venv ]] || "$PY" -m venv .venv
   if [[ -f .venv/Scripts/activate ]]; then source .venv/Scripts/activate; else source .venv/bin/activate; fi
@@ -15,5 +34,5 @@ fi
 echo "== lint";   ruff check .
 echo "== format"; ruff format --check .
 echo "== repo checks"; python -m vad.checks all
-if [[ $FAST -eq 0 ]]; then echo "== tests"; python -m pytest -q; fi
+if [[ $FAST -eq 0 ]]; then echo "== tests"; python -m vad.verify.runner; fi
 echo "verify: PASS"

@@ -1,0 +1,16 @@
+# 0010: Verify-row guards: where trust comes from (2026-09-27)
+
+- Context: The attack round on the verify-row guards (test lock, holdout, harness lock, oracle sign-off, recorder, env and dependency guards) found two root weaknesses. (1) Local, unkeyed evidence is forgeable: the agent that runs `scripts/verify` can rewrite, re-chain or delete the local verify log. (2) In-tree manifests self-attest: the harness lock, the sign-off and the test manifest live in the tree they protect, so the agent can regenerate them. The round also found every guard unwired (not in `scripts/verify`, `vad check`, hooks or CI).
+- Decision (owner, final):
+  1. "Verify passed" means CI ran `scripts/verify` on the exact delivered commit. The local hash-chained log (`.vad/verify-log.jsonl`) is hardened but advisory; the Stop hook uses it only to challenge an unbacked "done". Motivated by (1).
+  2. Harness changes (locks, tests, hooks, CI, instructions, guard code) are approved only by the owner's SSH-signed commit made with `scripts/vad-approve`. CI's `approval` job runs the checker from the base ref against the PR head and reads `.github/allowed_signers` from the base ref, never from the PR. Motivated by (2).
+  3. Holdout tests live in a separate private repo that CI checks out with a read-only deploy key (secrets `VAD_HOLDOUT_REPO`, `VAD_HOLDOUT_DEPLOY_KEY`). Without it the holdout reports NOT VERIFIED (exit 3) and the `holdout` job fails under that title; it never passes silently. Motivated by (2): tests the agent can see and rewrite cannot be the only oracle.
+  4. Per-model guard profiles are dropped: every model gets every guard. Motivated by the profile attack (self-declared identity picked a weaker profile).
+  5. Hooks only, no sandbox. File-borne secrets outside the scrubbed environment stay readable by test code; this is accepted and documented in `safe_env`.
+- Consequences: `scripts/verify` runs the guards in `vad check` (both modes) and tests through the hardened runner; a `guard_wired` check fails if a guard module is not wired. `.claude/settings.json` registers the hooks and denies edits to governance, locked tests, allowed signers and hooks. Main has no signer key yet, so every harness-changing PR, including the one adding this record, fails the `approval` job until the owner bootstraps. That is expected and is not to be worked around. The locks committed with this change are unsigned until the owner runs `scripts/vad-approve`.
+- Owner bootstrap:
+  1. Create a signing key agents never hold (hardware `ed25519-sk` or a Touch ID key in Secretive or 1Password); `git config --global gpg.format ssh` and `user.signingkey` to it.
+  2. Add `<email> namespaces="git" <public key>` to `.github/allowed_signers`, commit it signed, and merge it to main with an admin bypass (the only unsigned-anchor step; every later key change needs a key already on main).
+  3. On this branch run `scripts/vad-approve` on your Mac, push, and merge once `approval` passes.
+  4. Create the private holdout repo with `holdout.manifest.json`; pin its sha256 and fixture count in `docs/governance/holdout.ref.json` (signed); add a read-only deploy key to it and set secrets `VAD_HOLDOUT_REPO` (owner/name) and `VAD_HOLDOUT_DEPLOY_KEY` (private key) on this repo.
+- Status: accepted
