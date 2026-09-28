@@ -15,6 +15,9 @@ the agents never hold, via scripts/vad-approve). For the change base...HEAD:
      no harness path may differ between it and HEAD (nothing sneaks in after approval).
 2. docs/decisions/*.md are append-only: modifying, renaming or deleting an existing one
    fails, signed or not.
+3. With --test-lock (what CI runs), the test lock is checked too: the head tree must match
+   its manifest, and the manifest must not drop or change a locked entry of the base ref
+   unless step 1 verified the owner's signature over this change (decision 0013).
 
 An empty or comment-only allowed_signers on the base ref means nothing can be approved:
 every harness change fails closed.
@@ -35,7 +38,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from vad.verify import harness_lock, signoff
+from vad.verify import harness_lock, signoff, test_lock
 
 ALLOWED_SIGNERS_PATH = ".github/allowed_signers"
 APPROVAL_FILES = (harness_lock.LOCK_PATH, signoff.SIGNOFF_PATH)
@@ -124,6 +127,22 @@ def _last_touch(root: Path, mb: str, path: str) -> str:
 
 def approve(root: Path, base: str) -> tuple[list[str], list[str]]:
     """(errors, notes) for base...HEAD. Raises ApprovalError on internal failures."""
+    errors, notes, _signed = _approve(root, base)
+    return errors, notes
+
+
+def approve_with_test_lock(root: Path, base: str) -> tuple[list[str], list[str]]:
+    """approve() plus the test lock, whose base comparison is owner-approved only when
+    approve() found a harness change, verified the owner's signature over it, and
+    reported no error at all."""
+    errors, notes, signed = _approve(root, base)
+    lock_errors, lock_notes = test_lock.check_test_lock(root)
+    base_errors, base_notes = test_lock.check_against_base(root, base, owner_approved=signed and not errors)
+    return errors + lock_errors + base_errors, notes + lock_notes + base_notes
+
+
+def _approve(root: Path, base: str) -> tuple[list[str], list[str], bool]:
+    """(errors, notes, signed): signed is True only if the owner's signature was verified."""
     mb = merge_base(root, base)
     head = _git(root, "rev-parse", "HEAD").stdout.strip()
     notes = [f"approval: base {base} merge-base {mb[:12]} head {head[:12]}"]
@@ -132,7 +151,7 @@ def approve(root: Path, base: str) -> tuple[list[str], list[str]]:
     harness_changed = sorted(p for p in changed_paths(root, mb) if harness_lock.is_harness_path(p))
     if not harness_changed:
         notes.append("approval: no harness paths changed; owner signature not required")
-        return errors, notes
+        return errors, notes, False
     notes.append(f"approval: {len(harness_changed)} harness path(s) changed: {harness_changed}")
 
     dirty = _z(_git(root, "status", "--porcelain", "-z", "--untracked-files=no").stdout)
@@ -148,8 +167,9 @@ def approve(root: Path, base: str) -> tuple[list[str], list[str]]:
             "every harness change fails closed until the owner merges their public key there "
             "(see scripts/vad-approve --help)"
         )
-        return errors, notes
+        return errors, notes, False
 
+    signed = True
     approvals: dict[str, str] = {}
     for path in APPROVAL_FILES:
         commit = _last_touch(root, mb, path)
@@ -160,6 +180,7 @@ def approve(root: Path, base: str) -> tuple[list[str], list[str]]:
             f"approval: harness changed but {harness_lock.LOCK_PATH} was not re-approved in this change; "
             "the owner must run scripts/vad-approve"
         )
+        signed = False
     for path, commit in sorted(approvals.items()):
         good, detail = verify_signature(root, commit, signers)
         if not good:
@@ -167,6 +188,7 @@ def approve(root: Path, base: str) -> tuple[list[str], list[str]]:
                 f"approval: last commit touching {path} ({commit[:12]}) lacks a good SSH signature from "
                 f"an allowed signer on {base}: {detail or 'no signature'}"
             )
+            signed = False
             continue
         notes.append(f"approval: {path} approved in {commit[:12]}: {detail.splitlines()[0]}")
         if _git(root, "merge-base", "--is-ancestor", mb, commit, ok_codes=(0, 1)).returncode != 0:
@@ -176,7 +198,7 @@ def approve(root: Path, base: str) -> tuple[list[str], list[str]]:
         after = sorted(p for p in changed_paths(root, commit) if harness_lock.is_harness_path(p))
         if after:
             errors.append(f"approval: harness paths changed after approval commit {commit[:12]}: {after}")
-    return errors, notes
+    return errors, notes, signed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -185,9 +207,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--base", required=True, help="base ref, e.g. origin/main")
     parser.add_argument("--root", default=".")
+    parser.add_argument(
+        "--test-lock", action="store_true", help="also check the test lock (owner-approved only if signed)"
+    )
     args = parser.parse_args(argv)
+    check = approve_with_test_lock if args.test_lock else approve
     try:
-        errors, notes = approve(Path(args.root), args.base)
+        errors, notes = check(Path(args.root), args.base)
     except Exception as exc:  # internal error: never report pass
         print(f"approval: internal error: {exc}", file=sys.stderr)
         return 2

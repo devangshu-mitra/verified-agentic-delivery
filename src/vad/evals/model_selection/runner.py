@@ -169,7 +169,13 @@ def main(argv: list[str] | None = None) -> int:
 
     results = [run_task(client, args.model, task) for task in tasks_mod.load_default_tasks()]
 
-    out = args.out or (Path("evals") / "results" / f"{dt.datetime.now(dt.UTC).date()}.json")
+    if args.out:
+        out = args.out
+    elif args.dry_run:
+        # A dry run proves the rig works; it must never leave files in the repo.
+        out = Path(tempfile.mkdtemp(prefix="vad-model-selection-")) / "results.json"
+    else:
+        out = Path("evals") / "results" / f"{dt.datetime.now(dt.UTC).date()}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "model": args.model,

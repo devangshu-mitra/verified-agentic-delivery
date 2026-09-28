@@ -1,0 +1,741 @@
+# Snapshot of claude-config gateway/providers.yaml (origin/main, 2026-09-28), kept as
+# deterministic test data for the build.model allowlist. No keys: providers name Keychain items only.
+# gateway/providers.yaml
+#
+# Single source of truth for which upstream model providers the LiteLLM
+# gateway is allowed to route to. `render_config.py` reads this file and
+# generates ~/.config/litellm/config.yaml from it.
+#
+# RULE (owner decision, 2026-09-27): only providers with no_training: true
+# and a filled-in evidence.url/evidence.date may ever be rendered into the
+# live config. render_config.py enforces this in code, not just by
+# convention — it is a hard refusal, not a lint warning.
+#
+# Facts and citations below are transcribed from:
+#   research_notes/Free reviewer providers/terms.md   (per-provider training/retention terms)
+#   reports/OmniRoute as dev tooling.md                (LiteLLM-in-front-of-OpenRouter decision,
+#                                                        the unbounded-fallback-loop failure mode)
+# in the verified-agentic-delivery repo. Re-check terms.md's own "unverified" caveats before
+# trusting a provider's status long-term — several entries note terms can change (e.g. the
+# DeepSeek zero-retention deal on OpenCode Go/Zen is only contracted through 2026-09-30).
+#
+# Keys never live in this file or in the rendered config. Each provider names a
+# `keychain_item`; `scripts/gateway` reads the actual secret from the macOS Keychain
+# at process start and injects it into the LiteLLM proxy's environment only.
+#
+# To add a provider (e.g. DeepSeek direct, Mistral, Together — under active survey by
+# another researcher as of 2026-09-27): append an entry to `providers:` below with the
+# same shape. It will be excluded from the rendered config until no_training is true
+# and evidence is filled in.
+
+version: 1
+
+providers:
+
+  # ---------------------------------------------------------------------
+  # OpenCode Zen — pay-per-request router in front of several upstream labs.
+  # Zero-retention/no-training is OpenCode's own stated default; SPECIFIC
+  # MODELS are carved out as training exceptions and must never be listed
+  # here as models. See terms.md §2 for the full exception list.
+  # ---------------------------------------------------------------------
+  - name: opencode-zen
+    litellm_prefix: openai  # OpenAI-compatible custom endpoint, not a LiteLLM-native provider
+    api_base: https://opencode.ai/zen/v1
+    keychain_item: litellm-opencode-zen
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://opencode.ai/docs/zen/
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      "providers follow a zero-retention policy and do not use your data for
+      model training" (OpenCode's summary of upstream providers' contracts).
+      EXCLUDED BY NAME, never add as models here: "Big Pickle", "MiMo-V2.6-Flash
+      Free", "MiMo-V2.5 Free", "Ling 3.0 Flash Fin Free" (data may be used to
+      improve the model during their free period), "Muse Spark 1.3/1.2
+      Contributor Free" (Meta; explicit grant to train future Meta models), and
+      any NVIDIA-backed free endpoint routed through Zen (e.g. "Nemotron 3 Ultra
+      Free" — inherits NVIDIA's own training clause, see the nvidia-nim-free
+      entry below). DeepSeek's zero-retention deal on this router is contracted
+      only through 2026-09-30 — re-verify terms.md before that date.
+    models:
+      review-kimi-k2: kimi-k2.7-code
+      review-deepseek: deepseek-v4.1
+      review-glm: glm-5.2
+      review-qwen: qwen3.8-max
+
+  # ---------------------------------------------------------------------
+  # OpenCode Go — $10/month subscription, same upstream labs as Zen behind
+  # a different (spend-capped) endpoint. Same exception list applies.
+  # ---------------------------------------------------------------------
+  - name: opencode-go
+    litellm_prefix: openai
+    api_base: https://opencode.ai/zen/go/v1
+    keychain_item: litellm-opencode-go
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://opencode.ai/docs/go/
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      Same zero-retention default and same excluded-model list as opencode-zen
+      above (Big Pickle, MiMo/Ling free-period models, Muse Spark Contributor,
+      any NVIDIA free endpoint). Go additionally lists Grok/GPT-Luna models
+      with a 30-day retention window for abuse monitoring (not stated as
+      training) — not included as models here to keep this entry unambiguous;
+      add explicitly with its own evidence line if wanted later.
+    models:
+      review-kimi-k2-go: kimi-k2.7-code
+      review-deepseek-go: deepseek-v4.1
+
+  # ---------------------------------------------------------------------
+  # Groq — contractual no-training clause, applies regardless of tier.
+  # ---------------------------------------------------------------------
+  - name: groq
+    litellm_prefix: groq
+    keychain_item: litellm-groq
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://console.groq.com/docs/legal/services-agreement
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      Services Agreement §4.2: "Groq is not permitted to use Inputs or Outputs
+      for training or fine-tuning any AI Model Services or other models,
+      unless explicitly granted permission or instructed by Customer." No
+      retention by default; up to 30 days only for abuse/troubleshooting. A
+      Zero Data Retention (ZDR) console setting is available and recommended.
+      Free-tier model list has shifted in 2026 (Llama/Kimi/DeepSeek reportedly
+      moved to Enterprise-only) — re-check console.groq.com/docs/models before
+      relying on a specific model staying free.
+    models:
+      review-gpt-oss-120b: openai/gpt-oss-120b
+      review-gpt-oss-20b: openai/gpt-oss-20b
+
+  # ---------------------------------------------------------------------
+  # Cerebras — no retention, no training, by default policy (no opt-out needed).
+  # ---------------------------------------------------------------------
+  - name: cerebras
+    litellm_prefix: cerebras
+    keychain_item: litellm-cerebras
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://www.cerebras.ai/privacy-policy
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      "We do not retain inputs and outputs associated with our training,
+      inference and chatbot Services." No clause authorizes using inference
+      inputs/outputs to train Cerebras's own models. Free-tier model list
+      narrowed over 2026 to gpt-oss-120b and zai-glm-4.7 — re-check
+      cloud.cerebras.ai before relying on other model names.
+    models:
+      review-gpt-oss-120b-cerebras: gpt-oss-120b
+      review-glm-4.7: zai-glm-4.7
+
+  # ---------------------------------------------------------------------
+  # OpenRouter — router itself does not train, but the actual guarantee
+  # depends on (a) the account-level "disallow providers that may train"
+  # setting being ON, and (b) which backing provider serves a given
+  # request. Enforced here two ways: the human must flip the dashboard
+  # setting (cannot be done via API), AND every request from this gateway
+  # carries the LiteLLM extra body `provider: {data_collection: "deny"}`
+  # so OpenRouter itself refuses to route to a data-collecting provider
+  # for that request, belt-and-suspenders with the dashboard setting.
+  # ---------------------------------------------------------------------
+  - name: openrouter
+    litellm_prefix: openrouter
+    keychain_item: litellm-openrouter
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://openrouter.ai/docs/guides/privacy/provider-logging
+      date: "2026-09-27"
+    enabled: true
+    # >>> MANUAL STEP REQUIRED, not settable via API/config: <<<
+    # In the OpenRouter dashboard (openrouter.ai/settings/privacy), turn OFF
+    # "Enable free endpoints that may train on inputs" and "Enable paid
+    # endpoints that may train on inputs" (i.e. turn ON "disallow providers
+    # that may train"). This is not the default state. render_config.py
+    # cannot verify this was done — it is a human prerequisite for this
+    # entry's no_training claim to actually hold at request time.
+    extra_body:
+      provider:
+        data_collection: deny
+    notes: >
+      "OpenRouter does not use your Inputs or Outputs for model training."
+      But: "Some Model Providers may use your Inputs and Outputs for model
+      training or improvement" — varies per backing provider per request.
+      Rate limits on :free models: 20 req/min platform-wide; 50 req/day
+      under $10 lifetime credit, 1,000/day after. Avoid routing to
+      NVIDIA-backed free models here even with data_collection: deny set,
+      since that flag reflects the provider's own declared policy, and
+      NVIDIA's is independently confirmed to train (see nvidia-nim-free).
+    models:
+      review-qwen-coder-free: qwen/qwen3-coder:free
+
+  # ---------------------------------------------------------------------
+  # xAI API (developer/business) — disabled by default per owner decision;
+  # policy itself is clean (no training by default at any tier, ZDR toggle
+  # available) but this is the consumer/dev boundary the owner wants an
+  # explicit opt-in for before it's live in the gateway.
+  # ---------------------------------------------------------------------
+  - name: xai
+    litellm_prefix: xai
+    keychain_item: litellm-xai
+    tier: strong
+    no_training: true
+    evidence:
+      url: https://docs.x.ai/developers/faq/security
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "xAI never trains on your API inputs or outputs without your explicit
+      permission." 30-day encrypted retention for abuse/fraud auditing by
+      default; account/team-level Zero Data Retention (ZDR) toggle available
+      to remove even that (disables stateful features: Responses API,
+      Files/Collections, Batch API). This is the xAI API only — NOT the
+      SuperGrok consumer app / grok.com chat (trains by default via "Improve
+      the Model", unverified primary source) and NOT Grok Build CLI (policy
+      unclear per terms.md §3b) — neither of those is represented here or
+      anywhere in this file.
+    models:
+      review-grok: grok-4-fast
+
+  # ---------------------------------------------------------------------
+  # Cloudflare Workers AI — free daily neuron allocation on the Workers free
+  # plan, then pay-per-neuron. No training without explicit consent.
+  # Needs TWO credentials from Keychain: an API token (keychain_item) and
+  # the Cloudflare account id (account_id_keychain_item) — both handled the
+  # same way as every other provider's key (see docs/gateway.md). Set both
+  # with:
+  #   scripts/gateway keys set cloudflare-workers-ai
+  #   scripts/gateway keys set cloudflare-workers-ai-account-id
+  # ---------------------------------------------------------------------
+  - name: cloudflare-workers-ai
+    litellm_prefix: cloudflare
+    keychain_item: litellm-cloudflare-workers-ai
+    account_id_keychain_item: litellm-cloudflare-account-id
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://developers.cloudflare.com/workers-ai/platform/data-usage/
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      "Cloudflare does not use your Customer Content to (1) train any AI
+      models made available on Workers AI or (2) improve any Cloudflare or
+      third-party services... and would not do so unless we received your
+      explicit consent." Retention not specified in this doc; no ZDR toggle
+      mentioned. Free allocation on the Workers free plan, then
+      pay-per-neuron.
+      # verify_model_ids: true — terms.md names "Llama-3.3-70B" and
+      # "Qwen2.5-Coder" only by family, not by the exact Workers AI catalog
+      # id (e.g. "@cf/meta/llama-3.3-70b-instruct-fp8-fast"). The alias
+      # below is a clearly marked placeholder — confirm the live catalog id
+      # at developers.cloudflare.com/workers-ai/models/ before relying on
+      # it, then remove this placeholder marker.
+    verify_model_ids: true
+    models:
+      review-cf-coder-PLACEHOLDER_VERIFY_MODEL_ID: "@cf/PLACEHOLDER-verify-exact-catalog-id-qwen2.5-coder"
+
+  # ---------------------------------------------------------------------
+  # Local — Ollama / LM Studio / MLX on the owner's Mac. No training is not
+  # a policy promise here, it's structural: no data leaves the machine.
+  # Default api_base below is Ollama's OpenAI-compatible local server
+  # (http://localhost:11434/v1). LM Studio's default is
+  # http://localhost:1234/v1; MLX servers vary — edit api_base to match
+  # whichever local server is actually running. No key needed (no_api_key),
+  # so there is nothing to set via `scripts/gateway keys set` for this one.
+  # ---------------------------------------------------------------------
+  - name: local-mac
+    litellm_prefix: openai  # OpenAI-compatible local server, not a LiteLLM-native provider
+    api_base: http://localhost:11434/v1
+    no_api_key: true
+    tier: cheap
+    no_training: true
+    evidence:
+      url: "(no ToS to check — see terms.md #29: zero data leaves the machine by construction, provided no cloud-sync/telemetry feature of the local app is enabled)"
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      terms.md #29: "N/A — zero data leaves the machine by construction. No
+      ToS to check: this is the only entry on this list where 'trains on
+      inputs' is structurally impossible rather than contractually
+      promised, provided you don't enable any cloud-sync/telemetry feature
+      of the app." Ollama and LM Studio both expose an OpenAI-compatible
+      local server (http://localhost:11434/v1, http://localhost:1234/v1).
+      # verify_model_ids: true — terms.md names model FAMILIES for a 64GB+
+      # unified-memory M-series Mac ("Qwen2.5-Coder-32B-Instruct" or
+      # "Qwen3-Coder-30B-A3B" as the strongest realistic local coder
+      # models; "DeepSeek-Coder-V2-Lite-16B" or "GLM-4.5-Air" as
+      # lighter/faster alternatives), not the exact Ollama/LM Studio/MLX
+      # tag string to pull (e.g. Ollama library tags change format and
+      # quantization over time). The aliases below are clearly marked
+      # placeholders — confirm the exact local tag with `ollama list` /
+      # LM Studio's model browser before relying on one.
+      # Kept in review-cheap only, not review-strong: terms.md's own
+      # framing is "strongest realistic" given single-Mac hardware limits,
+      # not a claim of parity with a frontier-class strong-tier model — the
+      # notes do not support promoting it to review-strong.
+    verify_model_ids: true
+    models:
+      review-local-coder-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-tag-qwen2.5-coder-32b-instruct"
+      review-local-coder-lite-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-tag-deepseek-coder-v2-lite-16b"
+
+  # ---------------------------------------------------------------------
+  # SambaNova Cloud — owner decision 2026-09-27 (research_notes/Free reviewer
+  # providers/terms.md, "Unconfirmed providers re-check" section): USE.
+  # IMPORTANT: unlike groq/cerebras/xai's plain "we will not train" sentence,
+  # SambaNova's no-training basis here is a CONTENT-LICENSE SCOPING CLAUSE,
+  # not an explicit "we do not train" sentence — the ToS grants SambaNova a
+  # license to Customer Content "solely to the extent necessary to provide
+  # the Service to you ... and for no other purposes", and separately
+  # excludes Customer Content (but not other "Service Usage Data") from the
+  # bucket used to "develop, improve, support, and operate our products".
+  # No-training is inferred from what the license clause does NOT grant,
+  # not stated as its own affirmative promise — re-read the source before
+  # treating this as equivalent in strength to a direct "no training" line.
+  # ---------------------------------------------------------------------
+  - name: sambanova-cloud
+    litellm_prefix: sambanova
+    keychain_item: litellm-sambanova-cloud
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://sambanova.ai/cloud-end-user-license-agreement
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      SambaCloud Terms of Service: "you hereby grant to SambaNova and its
+      Affiliates a non-exclusive, worldwide, royalty-free right to access,
+      store and/or process the Customer Content during the Term solely to
+      the extent necessary to provide the Service to you or as may be
+      required by law, and for no other purposes." Separately (§5.2): "We
+      may collect and use query logs, and any data (but not Customer
+      Content) relating to the operation, support and/or use of the Service
+      ('Service Usage Data') to ... develop, improve, support, and operate
+      our products" — Customer Content is explicitly excluded from the
+      "improve our products" bucket. No effective/last-updated date shown
+      on the page (accessed 2026-09-27). Not distinguished by tier — this is
+      the general SambaCloud agreement, treated as covering the free
+      "Developer" tier too since no separate developer/free-tier data
+      policy was found.
+      # verify_model_ids: true — terms.md does not name a specific free-tier
+      # model id for SambaNova Cloud. Confirm the exact catalog model name
+      # at cloud.sambanova.ai before relying on it.
+    verify_model_ids: true
+    models:
+      review-sambanova-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-catalog-id-sambanova-cloud"
+
+  # ---------------------------------------------------------------------
+  # Chutes — owner decision 2026-09-27 (terms.md "Unconfirmed providers
+  # re-check"): USE. Zero-content-logging guarantee for public LLM API
+  # usage applies uniformly regardless of tier.
+  # ---------------------------------------------------------------------
+  - name: chutes
+    litellm_prefix: openai  # OpenAI-compatible custom endpoint, not a LiteLLM-native provider
+    api_base: https://llm.chutes.ai/v1
+    keychain_item: litellm-chutes
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://chutes.ai/privacy
+      date: "2026-03-16"
+    enabled: true
+    notes: >
+      "Chutes is designed around minimal data retention. For public LLM
+      inference, we do not log, store, or persist the content of your API
+      requests or responses." And: "In standard API mode our servers may
+      read request data transiently in memory to route and execute a
+      request, but that content is never written to persistent storage."
+      Separately, for first-party Chutes chat apps that save history:
+      "Stored application content is used to provide application
+      functionality to you. It is not used for model training." Last
+      updated: 2026-03-16 (accessed 2026-09-27). Not distinguished by
+      tier — the zero-content-logging guarantee for "Public LLM API Usage"
+      applies uniformly regardless of tier; only Chutes' own first-party
+      chat apps (a different product, not the API) persist content, and
+      even that is stated as not used for training.
+      # verify_model_ids: true — terms.md does not name a specific model id
+      # for Chutes. Confirm the exact catalog model name at
+      # chutes.ai/models (or the equivalent docs page) before relying on it.
+    verify_model_ids: true
+    models:
+      review-chutes-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-catalog-id-chutes"
+
+  # ---------------------------------------------------------------------
+  # Z.ai (GLM) — API ONLY. Owner decision 2026-09-27 (terms.md
+  # "Unconfirmed providers re-check"): USE the API, never the consumer chat
+  # app. Z.ai's own "Additional Terms for API Services" carve out a
+  # no-training clause distinct from — and in direct contrast with — the
+  # main Terms of Use, which say the CONSUMER CHAT APP trains on user
+  # content by default. Do not point this gateway, or anything else, at the
+  # z.ai consumer chat app (the web/mobile chat product, not the API) —
+  # only api.z.ai / docs.z.ai (the GLM API) is represented by this entry.
+  # ---------------------------------------------------------------------
+  - name: zai-api
+    litellm_prefix: openai  # OpenAI-compatible custom endpoint, not a LiteLLM-native provider
+    api_base: https://api.z.ai/api/paas/v4
+    keychain_item: litellm-zai-api
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://docs.z.ai/legal-agreement/terms-of-use
+      date: "2026-09-27"
+    enabled: true
+    notes: >
+      Additional Terms for API Services, §3(b): "We will only use End User
+      Content as necessary to provide you with the API Services, comply
+      with applicable law, enforce our policies, and prevent abuse. We will
+      not use End User Content to develop or improve Services, unless you
+      explicitly agree to such use." By contrast, the main Terms of Use
+      state: "For individual users, we reserve the right to process any
+      User Content to improve our existing Services and/or to develop new
+      products and services... You hereby explicitly authorize and consent
+      to..." — i.e. the CONSUMER CHAT APP trains by default; only the API
+      (docs.z.ai / z.ai/model-api), used via API key on either free
+      rate-limited credits or paid, is covered by the no-training clause
+      above. Last Update: April 14, 2026 (accessed 2026-09-27). NEVER route
+      requests to the z.ai consumer chat app for anything represented by
+      this entry.
+      # verify_model_ids: true — terms.md refers to "GLM" generically, not
+      # an exact API model id. Confirm the exact model name at
+      # docs.z.ai/api-reference before relying on it.
+    verify_model_ids: true
+    models:
+      review-zai-glm-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-catalog-id-zai-glm"
+
+  # ---------------------------------------------------------------------
+  # EXCLUDED BY OWNER DECISION — kept as explicit, disabled entries so the
+  # exclusion is visible and intentional rather than a silent omission.
+  # Do not flip enabled: true without new evidence overturning no_training.
+  # ---------------------------------------------------------------------
+  - name: nvidia-nim-free
+    litellm_prefix: nvidia_nim
+    keychain_item: litellm-nvidia-nim
+    tier: cheap
+    no_training: false
+    evidence:
+      url: https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      NVIDIA API Trial ToS §3.3(iv): NVIDIA collects "User Content and
+      Generated Content to improve NVIDIA products and services, including
+      AI models." No account-level opt-out found. EXCLUDED — do not enable.
+    models: {}
+
+  - name: gemini-free
+    litellm_prefix: gemini
+    keychain_item: litellm-gemini
+    tier: cheap
+    no_training: false
+    evidence:
+      url: https://ai.google.dev/gemini-api/terms
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      Gemini API Terms, "Unpaid Services": "Google uses the content you
+      submit to the Services and any generated responses to provide,
+      improve, and develop Google products and services." Enabling Google
+      Cloud Billing flips a project to "Paid Services", where Google states
+      it does not train on prompts/responses — but that is a different,
+      paid product from what "Gemini free tier" means, and is not
+      represented by this entry. EXCLUDED — do not enable without adding a
+      separate paid-tier entry with its own evidence.
+    models: {}
+
+  - name: deepseek-api
+    litellm_prefix: deepseek
+    keychain_item: litellm-deepseek-api
+    tier: cheap
+    no_training: false
+    evidence:
+      url: https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      DeepSeek Privacy Policy: "To improve and develop the Services and to
+      train and improve our technology, such as our machine learning models
+      and algorithms." Elsewhere: "the right to opt-out of using your
+      Personal Data for training our models or optimizing our technologies"
+      (implying default is opt-in/on, not opt-out-by-default). Page shows a
+      "Last Updated" mechanism but no visible date string in the fetched
+      text; treat as current (accessed 2026-09-27). The Open Platform has no
+      free tier (pay-as-you-go with off-peak discounts); this Privacy Policy
+      governs the whole platform with no separate free/paid carve-out for
+      training. AVOID — trains by default. render_config.py's no_training
+      gate refuses to render this provider if enabled: true is ever set
+      without no_training also being flipped to true on new evidence
+      overturning this verdict.
+    models: {}
+
+  # ---------------------------------------------------------------------
+  # DISABLED, WITH EVIDENCE — no_training: true and evidence already filled
+  # in (each has its own explicit "won't train without opt-in/consent"
+  # clause, verified primary source, per terms.md's exhaustive sweep
+  # table). Left `enabled: false` per owner decision: ready to turn on by
+  # adding a key (`scripts/gateway keys set <name>`, then flip enabled:
+  # true and re-run `scripts/gateway install`/`render`) with no further
+  # evidence work needed, unlike nvidia-nim-free/gemini-free above which
+  # are excluded on the merits and must not be enabled without new
+  # evidence overturning their no_training: false verdict.
+  # ---------------------------------------------------------------------
+
+  - name: together-ai
+    litellm_prefix: together_ai
+    keychain_item: litellm-together-ai
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://together.ai/privacy
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "We do not use any data collected from you to train our models
+      without your explicit opt-in and consent." Retention: "only as long
+      as necessary." Self-serve Zero Data Retention (ZDR) toggle available
+      in Privacy & Security settings.
+    verify_model_ids: true
+    models:
+      review-together-coder-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-id-qwen2.5-coder-32b-instruct"
+
+  - name: fireworks-ai
+    litellm_prefix: fireworks_ai
+    keychain_item: litellm-fireworks-ai
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://fireworks.ai/privacy-policy
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "We do not use your prompts, training data, or API inputs to train or
+      improve our AI models without your explicit opt-in." Retention: "as
+      reasonably necessary," no fixed number. No-log default reported for
+      open models per their data-handling docs.
+    verify_model_ids: true
+    models:
+      review-fireworks-coder-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-id-qwen3-coder"
+
+  - name: deepinfra
+    litellm_prefix: deepinfra
+    keychain_item: litellm-deepinfra
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://deepinfra.com/privacy
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "We will not store, sell, or train using this data unless we have
+      your explicit consent." Personal info retained 30 days
+      post-account-deletion; inference-specific retention deferred to
+      docs.deepinfra.com/account/data-privacy (not independently opened —
+      re-check before relying on a specific retention window).
+    verify_model_ids: true
+    models:
+      review-deepinfra-coder-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-id-qwen2.5-coder-32b"
+
+  - name: novita-ai
+    litellm_prefix: novita
+    keychain_item: litellm-novita-ai
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://novita.ai/legal/privacy-policy
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "The Personal Information will not be used for model training."
+      Account info retained 7 yrs, tech info 2 yrs (compliance retention,
+      not inference-content-specific).
+    verify_model_ids: true
+    models:
+      review-novita-coder-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-id-qwen3-coder"
+
+  - name: ai21
+    litellm_prefix: ai21
+    keychain_item: litellm-ai21
+    tier: strong
+    no_training: true
+    evidence:
+      url: https://ai21.com/privacy-policy
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "we do not use your inputs or outputs to train AI21's foundational or
+      generally available AI models." Retention: "as long as necessary,"
+      no fixed period.
+    verify_model_ids: true
+    models:
+      review-jamba-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-id-jamba-large"
+
+  - name: aws-bedrock
+    litellm_prefix: bedrock
+    keychain_item: litellm-aws-bedrock
+    tier: strong
+    no_training: true
+    evidence:
+      url: https://aws.amazon.com/bedrock/faqs
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "With Amazon Bedrock, your content is not used to improve the base
+      models and is not shared with any model providers," and explicitly:
+      "Will AWS and third-party model providers use customer inputs to or
+      outputs from Amazon Bedrock to train... any third-party models? No."
+      NOTE: unlike every other single-key provider in this file, Bedrock
+      actually needs AWS credentials (access key id + secret access key,
+      plus a region), not one bearer token — `keychain_item` here is a
+      simplification for the "add a key" workflow this file otherwise
+      assumes. Do not flip enabled: true without first working out how
+      scripts/gateway should export AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY/
+      AWS_REGION_NAME, which it does not currently do.
+    verify_model_ids: true
+    models:
+      review-bedrock-claude-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-id-anthropic-claude-on-bedrock"
+
+  - name: azure-ai-foundry
+    litellm_prefix: azure
+    keychain_item: litellm-azure-ai-foundry
+    tier: strong
+    no_training: true
+    evidence:
+      url: https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "Your prompts (inputs) and completions (outputs)...are NOT used by
+      providers of Models sold by Azure to improve their models or
+      services" and "are NOT used to train any generative AI foundation
+      models without your permission or instruction." Also: "The models
+      are stateless: no prompts or completions are stored in the model."
+      30-day abuse-monitoring copy by default; customers can apply for
+      modified abuse monitoring to remove even that.
+      NOTE: unlike every other single-key provider in this file, Azure
+      needs an `api_base` (the specific Azure resource endpoint) and an
+      `api_version` alongside the key, both per-deployment — `keychain_item`
+      here covers only the key. Do not flip enabled: true without adding
+      this provider's own api_base/api_version and confirming the
+      deployment name(s) used as upstream ids below.
+    verify_model_ids: true
+    models:
+      review-azure-gpt-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-azure-deployment-name"
+
+  - name: hyperbolic
+    litellm_prefix: hyperbolic
+    keychain_item: litellm-hyperbolic
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://www.hyperbolic.ai/privacy/faq
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      Hyperbolic's own Privacy FAQ page: "Do you use my data to train
+      models? We do not use, retain, or train our models on any
+      user-submitted data. Our system is designed to ensure that any data
+      passing through our Gateway is handled securely and privately,
+      without being incorporated into any training datasets or models."
+      No date shown on the FAQ page itself (its sibling Privacy Policy page
+      states "Effective as of 06/03/2024") (accessed 2026-09-27). Not
+      distinguished by tier — the FAQ describes "our inference services"
+      and "the input bar and API" together, with no separate free-credit
+      vs. paid-usage carve-out.
+    verify_model_ids: true
+    models:
+      review-hyperbolic-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-catalog-id-hyperbolic"
+
+  - name: nebius-ai-studio
+    litellm_prefix: nebius
+    keychain_item: litellm-nebius-ai-studio
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://docs.nebius.com/legal/specific-terms/ai-features
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      AI Features Terms: "Nebius will not use Customer Content to train
+      Nebius Models. Nebius may collect usage data and technical logs
+      relating to Customer's use of the AI Features for security, support,
+      and the operation..." Effective date: September 28, 2026 (accessed
+      2026-09-27, i.e. just before it takes effect). Not distinguished by
+      tier — applies to "Customer Content" under the AI Features generally,
+      no separate free-tier-credit clause found. Note: the same document
+      states a conversation is "deleted six months after the last message
+      in that conversation" unless deleted earlier by the user — a
+      retention detail, not a training carve-out.
+    verify_model_ids: true
+    models:
+      review-nebius-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-catalog-id-nebius-ai-studio"
+
+  - name: perplexity-api
+    litellm_prefix: perplexity
+    keychain_item: litellm-perplexity-api
+    tier: cheap
+    no_training: true
+    evidence:
+      url: https://docs.perplexity.ai/guides/privacy-security
+      date: "2026-09-27"
+    enabled: false
+    notes: >
+      "Perplexity maintains a strict Zero Data Retention Policy for the Chat
+      Completions API. We do not retain data sent through the Chat
+      Completions API, and we do not use customer data to train our models
+      or for any purpose beyond processing the immediate request." No date
+      shown on the page itself (accessed 2026-09-27). Not distinguished
+      within the API docs (this Zero Data Retention policy is stated as
+      applying to the API generically, covering the Sonar models served via
+      the Chat Completions endpoint). Note this is a different product from
+      the consumer Perplexity app (Free/Pro/Max chat), which secondary
+      sources say trains by default unless "AI data retention" is manually
+      turned off in account settings — that consumer-app claim was NOT
+      independently re-verified against a primary source in terms.md's
+      pass, and is not represented by this entry (API only).
+    verify_model_ids: true
+    models:
+      review-perplexity-sonar-PLACEHOLDER_VERIFY_MODEL_ID: "PLACEHOLDER-verify-exact-catalog-id-perplexity-sonar"
+
+  # ---------------------------------------------------------------------
+  # Add more providers here (Mistral, etc. — status ambiguous per terms.md's
+  # exhaustive sweep and not added here: Mistral's primary privacy-controls
+  # page 403'd this session, so it doesn't have the "verified, no training"
+  # evidence bar this file requires — re-survey before adding it. DeepSeek
+  # direct has been re-checked as of 2026-09-27 and IS added above, as the
+  # explicit `deepseek-api` AVOID entry with `no_training: false` — its
+  # privacy policy states training as a stated purpose with only an
+  # opt-out, not opt-out-by-default.). Same shape:
+  #
+  # - name: <slug>
+  #   litellm_prefix: <litellm provider prefix, or "openai" + api_base for
+  #                    an OpenAI-compatible custom endpoint>
+  #   api_base: <only if litellm_prefix is "openai" and it's a custom host>
+  #   keychain_item: litellm-<slug>   # omit and set `no_api_key: true`
+  #                                    instead for a provider that needs no
+  #                                    credential at all (local only)
+  #   account_id_keychain_item: litellm-<slug>-account-id   # only if a
+  #                                    second, non-api-key credential is
+  #                                    needed (currently: cloudflare only)
+  #   tier: cheap|strong
+  #   no_training: true|false        # render_config.py refuses false
+  #   evidence:
+  #     url: <primary source URL, opened directly, not a search snippet>
+  #     date: "YYYY-MM-DD"           # render_config.py refuses if missing
+  #   enabled: true|false
+  #   notes: >
+  #     Free text: quote the operative clause, note any exceptions/expiry.
+  #   verify_model_ids: true         # set this (and prefix the alias/id
+  #                                    with PLACEHOLDER) whenever terms.md
+  #                                    names only a model FAMILY, not the
+  #                                    exact upstream catalog/deployment id
+  #                                    — never invent an id it doesn't state
+  #   models:
+  #     <alias used by review-cheap/review-strong groups>: <upstream model id>
+  # ---------------------------------------------------------------------

@@ -155,6 +155,307 @@
       "note": "Subagent instruction; any change to it needs owner approval through the harness lock."
     },
     {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "109eed10dd6b19ec96fd61003c725e3fed1db21c03a0af1c6adf651a49d40b9b",
+      "text": "never invokes `scripts/vad-approve`, in any form (direct, via a wrapper script, via a \"dry run\" flag it does not have, or via a subagent).",
+      "enforced_by": ".claude/settings.json",
+      "note": "Bash deny rule on *vad-approve* in project settings; scripts/vad-approve also refuses agent environments."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "1c875bb804810f942920a504d21049b4902c3055a9c26f52f1fca3f8c063de77",
+      "text": "runs as `pull_request_target`, so it always runs main's copy of the workflow against the pr head as untrusted data, never the pr's own copy.",
+      "enforced_by": ".github/workflows/approval.yml",
+      "note": "Decision 0011."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "521e9097491e172d61824906316cbd56f1cca19318f7e246e5adb3221568bc4c",
+      "text": "--- name: approve description: documentation-only explanation of the owner's harness-approval flow (scripts/vad-approve, the ssh-signed commit, docs/decisions/0010 and 0011).",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "5d0bc8c26840b53e40a9bb0ffe6d413d94dd87fb549c0da0114661a606bd57bc",
+      "text": "it never runs `scripts/vad-approve`, and it must never be changed to do so.",
+      "enforced_by": ".claude/settings.json",
+      "note": "Bash deny rule on *vad-approve* in project settings; scripts/vad-approve also refuses agent environments."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "6234e788fbb6b8bee3c4801f68504a458730007275c5ed47813dee316f34f0b0",
+      "text": "if asked \"can you just run it for me,\" answer: no -- explain steps 1-3 above are the owner's, on their own machine, and offer to help with anything else in the harness change that does *not* require the signature (writing the diff, running `/verify`, drafting the pr description, running `/attack` against the new guard).",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "78362dd598f4de63adf81a2f327ad5234ea03525cdbe8ebdaf18eb1d334d6d49",
+      "text": "agents.md: \"harness files (locks, tests, hooks, ci, agents.md) change only with the owner's signed approval; never run scripts/vad-approve or regenerate locks.\"",
+      "enforced_by": ".claude/settings.json",
+      "note": "Bash deny rule on *vad-approve* in project settings; scripts/vad-approve also refuses agent environments."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "7f4d22094fd235c522dd29ebd37f1f307fb15b6b3f8e6cf55d1b7705ceccb6fc",
+      "text": "**holdout repo bootstrap** (decision 0010 step 4, separate from signing): the owner creates the private holdout repo, pins its manifest hash and fixture count in `docs/governance/holdout.ref.json` (itself a harness file needing the same signed approval), and sets the two repo secrets for ci to check it out read-only.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "99d3531d2d726f90fe4961015297f252d6f86151b23a53f6eb4c81c771c48e49",
+      "text": "never claims a change is \"approved\" or \"signed\" on the owner's behalf -- only the owner's own signed commit does that, and only ci's `approval` job (docs/decisions/0011) is authoritative on whether it took.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "a0e1f0f379084e8c3f1f3a29cc845abd3b7de3407e3a369a13da4229b449d7a7",
+      "text": "never runs scripts/vad-approve itself.",
+      "enforced_by": ".claude/settings.json",
+      "note": "Bash deny rule on *vad-approve* in project settings; scripts/vad-approve also refuses agent environments."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "a54048c8fee28ebbb2bd8c7a7d550690e095f7f1dfbcac3f5ffa4140bd8dac5a",
+      "text": "this is the step this skill never performs and never simulates.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "b70e755b7ae96507b8aba9612c03e8f40f90c26072a8e4dd19c101011a3ddb1f",
+      "text": "**key setup.** the owner creates a signing key that agents never hold (hardware `ed25519-sk`, or secretive/1password with touch id), and sets `git config --global gpg.format ssh` plus `user.signingkey` to it, on their own mac.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "c9d4b69a98ab6e2f7bbc635c693db0f81bc965a8233d22c79bff0bd8906ab902",
+      "text": "never proposes or drafts settings changes that would relax the `bash(*vad-approve*)` deny rule in `.claude/settings.json`.",
+      "enforced_by": ".claude/settings.json",
+      "note": "Bash deny rule on *vad-approve* in project settings; scripts/vad-approve also refuses agent environments."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "dcf95e26003019aca293e60fadaa55f1cc3645664c09c22533c061b95b7a38c6",
+      "text": "this skill only **explains** the owner's harness-signing procedure.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "eba57479bdc5081939e10feb6f1e498e48899b4bb3a0d54a768ad7bcb9882080",
+      "text": "a pr cannot merge with `approval` red or missing -- it is a required check per the `main` ruleset.",
+      "enforced_by": "prose-only",
+      "note": "Becomes true only once the owner applies the ruleset requiring `approval` (pending owner step); prose-only until then."
+    },
+    {
+      "file": ".claude/skills/approve/SKILL.md",
+      "sha256": "fe1636284b17720e43678d5b98c5d53052c27473eef60eaf631860a0a846d585",
+      "text": "`docs/decisions/0010-verify-row-guards.md`: harness changes are approved only by the owner's ssh-signed commit made with `scripts/vad-approve`, on a signing key \"agents never hold.\"",
+      "enforced_by": ".claude/settings.json",
+      "note": "Bash deny rule on *vad-approve* in project settings; scripts/vad-approve also refuses agent environments."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "4034a1f64bd518fd28615ce7852e95793d56144e9482dd332f965aea434e37c2",
+      "text": "an explicit reminder that it must isolate into `mktemp -d` before anything else and never touch the real working tree, per its own definition.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "879b249950b658055284cc50ed6a311f66d536612314ed4130bbec916e717648",
+      "text": "surface `new_techniques` as candidates for `saturation/log.json`; do not add them yourself (only `scripts/merge_breadth.py` or the owner's merge step writes that file).",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "88e5f3d4272653f19f6e9d3c24f4645e2014b029ccaf9600de2981aec061a316",
+      "text": "never marks a component `proven` or edits `matrix/cells.json` -- this skill only attacks and reports; promotion is a separate, human-reviewed step.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "8f4942470ef4b84b59082b3e31cb76879d290985d8682ff6e41870e3bd8ae2ca",
+      "text": "report every attempt's `result` (`blocked`, `bypassed`, or `inconclusive`) -- never omit a `bypassed` result or soften it into a note.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "9116705e979c992a3d2e958e39806bf8873be830d7b8cd5abe1d3077de191e7b",
+      "text": "that subagent clones the repo into a `mktemp -d` working copy, never touches the real tree or remotes, and returns a json report of every attempt.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "91a4428560f7c24de635dad2dfa54674de4af9dc5d39528c27117dda36fb4104",
+      "text": "do not edit the real repo based on the attack's findings as part of this skill -- attacking and fixing are separate steps.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "a9001ad273adb183e61cd51249db9b0dfb80db50a79a36a5cd2b00307875b335",
+      "text": "the subagent returns only `{\"component\": ..., \"attempts\": [...], \"new_techniques\": [...]}`.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "c74ffce6cbdcfb2fd85f7dff92ce113a283e41bfb9f8d01c54069044796c6bb5",
+      "text": "never runs an attack against the real working tree or with real credentials -- that isolation is the subagent's job, but reject any attempt to skip it if the subagent (or a prompt) suggests doing so.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "d63bf21289bf2064e66cd3d94ba600a80db914c34f676db1176796ef2cc3f735",
+      "text": "never dispatches more than one `vad-attacker` call per invocation of this skill.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/attack/SKILL.md",
+      "sha256": "d715e04dc1f459762fe43fd59a00d62395697f639b73633b38b5ef4b54d17fb2",
+      "text": "dispatch **one** subagent call (per decision 0008: one scoped call per invocation, never a fan-out of several attackers at once) via the task tool with `subagent_type: vad-attacker`, giving it in the prompt:",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "2d336501973421616ea60d7d303d0c809dd43c321c0ccdd07ad1e62a3a3162d5",
+      "text": "never dispatches more than one `vad-researcher` call per invocation of this skill.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "34604dbe3e2e9c14df726dc038314a01cdeb86f43127320f0f3706a262a6a15b",
+      "text": "never writes to `matrix/cells.json`, `ledger/claims.json`, or `saturation/log.json` -- only `scripts/merge_breadth.py`, run by the owner or an explicitly separate merge step, does that.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "67d4d451e9bd65bcd2253b962e7d72127a05296993bcc68f20f300aa5ad285cd",
+      "text": "flag any cell whose `evidence` cites a claim id that does not already exist in `ledger/claims.json` and is not in this run's own `new_claims` -- that is a dangling citation and should be caught before merge, not after (see `docs/decisions/0012-build-row.md` for a worked example of what that cleanup looks like).",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "699c0da997a522c3e60b0a4984fe85f6defe0ae10c85e56c4311930ac6e73d8a",
+      "text": "never treats the subagent's `proposed_status` as final; it is a proposal the owner reviews, same as every other cell in `matrix/proposals/`.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "8d19ef2eb370c8d47a985b11f99a18637033bfa06be76a86e0096012c2a0d31f",
+      "text": "the subagent returns only `{\"lifecycle\": ..., \"cells\": [...13 cells...], \"new_claims\": [...], \"saturation\": [...]}`.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "9e096f5ae827d56b63870210c0bb130a3e61112a69644b4a18ab0452100e0e7b",
+      "text": "do not edit `matrix/cells.json`, `ledger/claims.json`, or `saturation/log.json` yourself -- this output is a proposal awaiting the owner's merge (via `scripts/merge_breadth.py`), not a direct write.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "d2f0a1b5f545791fe65bd9fdcd046a0bea005b4fba576ade4a892b5c77b74f97",
+      "text": "surface `saturation` entries for the owner/merge step; do not add them to `saturation/log.json` yourself.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/research/SKILL.md",
+      "sha256": "d6555c271489d5a9b90422ea9d8f69607d9fb4cfb18ca80e8173b7cc755c056f",
+      "text": "that subagent reads `matrix/axes.json`, `ledger/claims.json`, `saturation/log.json`, `readme.md`, and `docs/decisions/` before searching, proposes a status for each of the 13 cells in the named lifecycle row, and never edits `matrix/cells.json`, `ledger/claims.json`, or `saturation/log.json` itself.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "0776a0fb2b3dd1fa3e07a3c634cafaa4a614dcc41e2b996c7df015061e79f71d",
+      "text": "if `record_verify.py` itself refuses to run (for example `vad_no_venv` is set, or `scripts/verify` is missing), report that refusal message verbatim; do not work around it by invoking `scripts/verify` or `pytest` directly, since that would produce an unrecorded, unauthoritative result.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "07bf25a4f9200dcc3e5a0547bafbe7bbaac727253174143117b0dd94cb676918",
+      "text": "do not pass `--fast`, a shortcut, or any other flag: there is no fast-path variant of this skill, because a `--fast` run has no tests and must never be reported as if the full `scripts/verify` had passed.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "0ec8d3fc33704c47308f5927207acdb6e1702ca22038f1bf1172fd9cb584f5c3",
+      "text": "never runs `scripts/verify` directly in place of `scripts/record_verify.py` when a recorded result is what's being asked for -- the direct route is fine for a quick local sanity check the user explicitly frames as such, but say so if you take it.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "4470b0a3ef5ab236ac74c930263c358ea2d207b7abb77285ba216246335099ff",
+      "text": "report the **tail** of its combined output (roughly the last 40-60 lines, or the whole thing if shorter) verbatim -- do not paraphrase, trim failures, or cherry-pick the passing parts.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "57917462ac802d9756544a23c9fb2b69fe48ef49645ac631721aa20379550a07",
+      "text": "never claims ci's result; this skill only ever reports what ran locally, in this session.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "64fd71065e96963fbcee1932b72d80eb0504aa02343a0613392921e28ed52f2d",
+      "text": "use when asked to verify the repo, check whether the build or tests pass, or before calling any task done, per agents.md's \"scripts/verify must pass before any task is called done.\" allowed-tools: bash(scripts/record_verify.py*), bash(python3 scripts/record_verify.py*), bash(cat .vad/verify-log.jsonl*), bash(tail *)",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "a0633997714c42e55b1cc1778fcafa0ed57cb35277ad54dc4b2e1b85b20ca29e",
+      "text": "never say \"verify passed\" or \"done\" when the exit code is nonzero, and never suggest editing a test to make it pass (agents.md: \"never edit, weaken, or delete a test to make it pass\").",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "afef7063527d3a49c2df24a6bf0383ec239cfbf5ce6423b812c8d874d7108551",
+      "text": "runs `scripts/record_verify.py`, which is the only thing allowed to write a `kind=\"verify\"` record to `.vad/verify-log.jsonl`.",
+      "enforced_by": "scripts/record_verify.py",
+      "note": "Only record_verify writes verify records; done_check rejects anything else."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "b9004cf464d96152daa4067324cb5f2258d9a85bde0211e8358da10e01418da7",
+      "text": "say so, and also say this local run is **advisory only** -- decision 0010 makes ci running `scripts/verify` on the exact delivered commit the authoritative \"verify passed\", not this session's run.",
+      "enforced_by": "prose-only",
+      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+    },
+    {
+      "file": ".claude/skills/verify/SKILL.md",
+      "sha256": "ea92bd4120f7e375179a84389504466a0e11a289ad8d08e4011e327c62a76998",
+      "text": "never edits `tests/locked/**`, `hooks/**`, or `docs/governance/**` to make a failing verify pass.",
+      "enforced_by": "hooks/lock_tests.py",
+      "note": "PreToolUse lock plus Edit deny rules; CI base-ref comparison is the backstop."
+    },
+    {
       "file": "AGENTS.md",
       "sha256": "1584f006c2b1fdeca4d3defac73a85d737f624848edac676204cc58b317067b0",
       "text": "harness files (locks, tests, hooks, ci, agents.md) change only with the owner's signed approval; never run scripts/vad-approve or regenerate locks.",

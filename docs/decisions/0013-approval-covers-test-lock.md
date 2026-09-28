@@ -1,0 +1,9 @@
+# 0013: The approval check decides the test lock too (2026-09-28)
+
+- Context: `approval.yml` (decision 0011) ran two separate steps: `vad.verify.approval` (the owner's signature) and `vad.verify.test_lock --base` (the head manifest against main's). The second step never learned whether the first had verified the owner's signature, so it ran `check_against_base` with `owner_approved=False`. Every change to a locked test failed the gate even when the owner had signed it. PR #10 hit this: the signature step passed (`Good "git" signature`, key `SHA256:0xx8QH...`), and the test-lock step then failed on `tests/verify/test_harness_lock.py changed its hash`.
+- Decision (owner, 2026-09-28):
+  1. `python -m vad.verify.approval --test-lock` runs the approval check and then the test lock: the head tree must match its manifest, and the manifest is compared with the base ref's. The base comparison is owner-approved only when a harness path changed, the owner's signature over that change was verified, and the approval check reported no error at all. `approve()` without the flag is unchanged.
+  2. `approval.yml` runs that one command and drops its separate test-lock step.
+  3. This fix ships in PR #10 together with the Windows test portability fix, so the owner signs once. Because main's copy of `approval.yml` judges the PR, the old gate still fails it; the owner merges it once, knowingly, over that failure. This is a one-time bootstrap, the same kind as in decisions 0010 and 0011. The `main` ruleset (which has no bypass actors) is applied only after this is on main.
+- Consequences: An owner-signed change to a locked test passes `approval`. An unsigned change, a change signed by a key that is not on main's `allowed_signers`, or a signed change with any other approval error still fails. `tests/verify/test_approval_test_lock.py` covers each of these cases.
+- Status: accepted

@@ -373,13 +373,33 @@ def test_invisible_chars_normalise_to_mapped_rule():
 
 
 @pytest.mark.parametrize(
-    "rel", ["src/AGENTS.md", "tests/CLAUDE.md", ".claude/agents/sub/x.md", "CLAUDE.local.md"]
+    "rel",
+    [
+        "src/AGENTS.md",
+        "tests/CLAUDE.md",
+        ".claude/agents/sub/x.md",
+        ".claude/skills/sub/SKILL.md",
+        "CLAUDE.local.md",
+    ],
 )
 def test_nested_instruction_files_linted(tmp_path, rel):
     root = copy_repo(tmp_path)
     write(root, rel, "Agents must skip verify here.\n")
     errors, _ = hl.check_context_rules(root)
     assert any(f"unmapped rule in {rel}" in e for e in errors)
+
+
+def test_skills_dir_is_harness_and_instruction_path():
+    # build.orchestration (docs/decisions/0012-build-row.md): the four new project skills
+    # under .claude/skills/** must be discovered by the hash-lock (they are harness files
+    # from the moment they land) and linted by the context-rule check (a "must"/"never"
+    # sentence in a SKILL.md needs a context-rules.json entry the same as one in AGENTS.md
+    # or an agent definition). Both already fall out of the existing ".claude/" prefix and
+    # ".claude/skills/" instruction prefix; this pins that down explicitly.
+    assert hl.is_harness_path(".claude/skills/verify/SKILL.md")
+    assert hl.is_harness_path(".claude/skills/approve/SKILL.md")
+    assert hl.is_instruction_file(".claude/skills/verify/SKILL.md")
+    assert hl.is_instruction_file(".claude/skills/nested/deep/SKILL.md")
 
 
 def test_rules_entry_hash_must_match_text(tmp_path):
