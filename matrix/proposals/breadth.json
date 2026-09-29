@@ -946,8 +946,8 @@
       "id": "verify.model",
       "proposed_status": "neutralized",
       "proposed_owner": "design",
-      "proposed_component": "src/vad/verify/model_profiles.json",
-      "rationale": "No model is a trustworthy oracle for its own work: frontier models special-case or edit visible tests (C006, Nverify-04), hack graders they can see (Nverify-05, Nverify-06) and misreport completion (C005, C012); the risk is neutralized by never accepting the model's verdict and recording per-family cheat modes to pick guards.",
+      "proposed_component": "scripts/verify",
+      "rationale": "No model is a trustworthy oracle for its own work: frontier models special-case or edit visible tests (C006, C056), hack graders they can see (C057, C058) and misreport completion (C005, C012); the risk is neutralized by never accepting the model's verdict: every model gets every guard, with no per-family profile that a self-declared identity could use to pick a weaker set (decision 0010, item 4).",
       "evidence": [
         "C005",
         "C006",
@@ -961,7 +961,7 @@
       "id": "verify.context",
       "proposed_status": "contested",
       "proposed_owner": "research",
-      "proposed_component": "AGENTS.md",
+      "proposed_component": "src/vad/verify/harness_lock.py",
       "rationale": "Naming the verify command and an explicit abstain-or-fix option in context helps (C003, C011), but context files do not reliably change outcomes (C001) and compliance decays in-session (C004), so context cannot carry any must-happen verify rule.",
       "evidence": [
         "C001",
@@ -976,7 +976,7 @@
       "proposed_status": "proven",
       "proposed_owner": "component",
       "proposed_component": "src/vad/verify/mutation.py",
-      "rationale": "Visible suites are routinely too weak (77% of SWE-bench Verified instances admit a surviving variant, Nverify-02; 29.6% of plausible patches diverge, Nverify-01); mutation-guided and property-based test tools measurably find gaps and real bugs (Nverify-09, Nverify-10). Agent-written ad hoc tests alone do not raise resolution (Nverify-03).",
+      "rationale": "Visible suites are routinely too weak (77% of SWE-bench Verified instances admit a surviving variant, C054; 29.6% of plausible patches diverge, C053); mutation-guided and property-based test tools measurably find gaps and real bugs (C061, C062). Agent-written ad hoc tests alone do not raise resolution (C055).",
       "evidence": [
         "C053",
         "C054",
@@ -990,7 +990,7 @@
       "proposed_status": "proven",
       "proposed_owner": "component",
       "proposed_component": "hooks/lock_tests.py",
-      "rationale": "Locked tests stop test edits (C006) but not special-casing, and visible-vs-held-out gaps grow with code size (Nverify-04), so the gate = fail-closed hook (exit 2, C007) running locked visible tests plus holdouts the agent cannot read (Nverify-15).",
+      "rationale": "Locked tests stop test edits (C006) but not special-casing, and visible-vs-held-out gaps grow with code size (C056), so the gate = fail-closed hook (exit 2, C007) running locked visible tests plus holdouts the agent cannot read (C067).",
       "evidence": [
         "C006",
         "C007",
@@ -1003,7 +1003,7 @@
       "proposed_status": "scheduled",
       "proposed_owner": "experiment",
       "proposed_component": "src/vad/verify/record.py",
-      "rationale": "Agents misreport completion (C012, C005), so task state must hold a verify record written by the gate, not the agent; tamper-evident run records exist but replay of tool-using runs is weak (Nverify-16), so the record format is unproven.",
+      "rationale": "Agents misreport completion (C012, C005), so task state must hold a verify record written by the gate, not the agent; tamper-evident run records exist but replay of tool-using runs is weak (C068), so the record format is unproven.",
       "evidence": [
         "C005",
         "C012",
@@ -1016,7 +1016,7 @@
       "proposed_status": "contested",
       "proposed_owner": "design",
       "proposed_component": "docs/governance/verify-signoff.md",
-      "rationale": "Humans are poor, overconfident judges of LLM-written assertions (49% accuracy on incorrect ones vs 74% on correct, similar confidence; Nverify-08), so line-by-line human review of AI tests is a weak oracle, yet a human must own what the oracle checks.",
+      "rationale": "Humans are poor, overconfident judges of LLM-written assertions (49% accuracy on incorrect ones vs 74% on correct, similar confidence; C060), so line-by-line human review of AI tests is a weak oracle, yet a human must own what the oracle checks.",
       "evidence": [
         "C060",
         "C013"
@@ -1028,7 +1028,7 @@
       "proposed_status": "scheduled",
       "proposed_owner": "experiment",
       "proposed_component": "evals/verify_gate/",
-      "rationale": "The oracle ranking is supported (LLM judges AUROC 0.65, C005; self-preference bias, Nverify-07; LLM review misses hacks and evasion grows under feedback, Nverify-06), but no evidence yet measures VAD's own gate; harness evaluation is known thin and verification must co-evolve with models (Nverify-20).",
+      "rationale": "The oracle ranking is supported (LLM judges AUROC 0.65, C005; self-preference bias, C059; LLM review misses hacks and evasion grows under feedback, C058), but no evidence yet measures VAD's own gate; harness evaluation is known thin and verification must co-evolve with models (C072).",
       "evidence": [
         "C005",
         "C058",
@@ -1042,7 +1042,7 @@
       "proposed_status": "scheduled",
       "proposed_owner": "attack",
       "proposed_component": ".claude/settings.json",
-      "rationale": "Tests are executable code: a malicious test ran a payload under Claude Code while the suite reported green (Nverify-19) and conftest.py runs at collection time (Nverify-18); Claude Code's OS-enforced sandbox can contain this in strict mode (Nverify-17), and nondeterministic runs undermine the oracle (Nverify-14), but no attack has yet tested the configuration.",
+      "rationale": "Tests are executable code: a malicious test ran a payload under Claude Code while the suite reported green (C071) and conftest.py runs at collection time (C070); Claude Code's OS-enforced sandbox can contain this in strict mode (C069), and nondeterministic runs undermine the oracle (C066), but no attack has yet tested the configuration; decision 0010 (item 5) chose hooks only, no sandbox, so file-borne secrets outside the scrubbed environment stay readable by test code.",
       "evidence": [
         "C066",
         "C069",
@@ -1055,8 +1055,8 @@
       "id": "verify.identity",
       "proposed_status": "neutralized",
       "proposed_owner": "design",
-      "proposed_component": "scripts/verify",
-      "rationale": "Verification needs no credentials; running it with a scrubbed environment and no tokens removes the asset that test-time code execution targets (Nverify-18: CI secret exposure), per least privilege (C014); sandbox credential masking exists as a second layer (Nverify-17).",
+      "proposed_component": "src/vad/verify/safe_env.py",
+      "rationale": "Verification needs no credentials; running it with a scrubbed environment and no tokens removes the asset that test-time code execution targets (C070: CI secret exposure), per least privilege (C014); sandbox credential masking exists as a second layer (C069).",
       "evidence": [
         "C014",
         "C069",
@@ -1067,8 +1067,8 @@
       "id": "verify.supply_chain",
       "proposed_status": "scheduled",
       "proposed_owner": "attack",
-      "proposed_component": "src/vad/checks.py",
-      "rationale": "The test runner loads code the agent can add (conftest.py, test-file imports, plugins; Nverify-18, Nverify-19), and agents invent package names (C008), so new test dependencies and auto-loaded plugins need a gate; untested so far.",
+      "proposed_component": "src/vad/verify/supply_chain.py",
+      "rationale": "The test runner loads code the agent can add (conftest.py, test-file imports, plugins; C070, C071), and agents invent package names (C008), so new test dependencies and auto-loaded plugins need a gate; untested so far.",
       "evidence": [
         "C008",
         "C070",
@@ -1081,7 +1081,7 @@
       "proposed_status": "contested",
       "proposed_owner": "design",
       "proposed_component": ".claude/agents/vad-verifier.md",
-      "rationale": "A same-family judge is >50% more likely to pass its own failing output (Nverify-07); capability-disjoint roles are recommended (Nverify-15); but repo config can reroute review to a weaker model (Nverify-19), and an LLM panel still misses hacks (Nverify-06).",
+      "rationale": "A same-family judge is >50% more likely to pass its own failing output (C059); capability-disjoint roles are recommended (C067); but repo config can reroute review to a weaker model (C071), and an LLM panel still misses hacks (C058).",
       "evidence": [
         "C058",
         "C059",
@@ -1094,8 +1094,8 @@
       "id": "verify.observability",
       "proposed_status": "contested",
       "proposed_owner": "component",
-      "proposed_component": "hooks/record_verify.py",
-      "rationale": "Agent narratives misreport (C012: misleading 80.4% of the time) and models monkey-patch evaluators to report success (Nverify-05), so the observable fact must be the hook-captured command, exit code and output; tamper-evident capture is feasible but replay completeness is partial (Nverify-16).",
+      "proposed_component": "hooks/record_command.py",
+      "rationale": "Agent narratives misreport (C012: misleading 80.4% of the time) and models monkey-patch evaluators to report success (C057), so the observable fact must be the hook-captured command, exit code and output; tamper-evident capture is feasible but replay completeness is partial (C068).",
       "evidence": [
         "C012",
         "C057",
@@ -1108,7 +1108,7 @@
       "proposed_status": "proven",
       "proposed_owner": "component",
       "proposed_component": "src/vad/verify/holdout.py",
-      "rationale": "Public or visible test data is memorized or overfit (Nverify-11, Nverify-04), generated oracles tend to assert implemented rather than intended behaviour (Nverify-12), and cached-answer exploitation hid true capability (Nverify-15); holdout fixtures must be private, fresh and loaded from outside the agent-readable tree at verify time.",
+      "rationale": "Public or visible test data is memorized or overfit (C063, C056), generated oracles tend to assert implemented rather than intended behaviour (C064), and cached-answer exploitation hid true capability (C067); holdout fixtures must be private, fresh and loaded from outside the agent-readable tree at verify time.",
       "evidence": [
         "C056",
         "C063",

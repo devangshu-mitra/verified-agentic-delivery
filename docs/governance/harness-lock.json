@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-28T13:31:33Z",
+  "generated_at": "2026-09-29T04:16:08Z",
   "files": {
     ".claude/agents/vad-attacker.md": "b7e02447dfeca6246c218f338b0eaa661649e7d6b5266bb00db62e7abcf59ff5",
     ".claude/agents/vad-researcher.md": "92038a3e7c8ed90202d6f63d8950c5dc111d90aa9dc08a4b1fab3c81aec5df1a",
@@ -17,7 +17,7 @@
     ".github/workflows/ci.yml": "3a8573908458d1646c135e27760207c1bdb1c17500643cfdfa0457e86dacd90d",
     ".github/workflows/pr-title.yml": "ea6aa877cc95c635baf755ad9949b207693b550ab80e0ea69bdaa2eb04881906",
     ".github/workflows/release.yml": "ce02b66fad0e75bb8637e745fb4e842888b4f459a71bf45a5f2e7ad953e43d15",
-    ".github/workflows/security.yml": "5ad3e5957dd2acf3f05b3a3ded3aa8a9fa44c168e308e60c97bcca381158008c",
+    ".github/workflows/security.yml": "53fd3e122fbae42a865543a09a17dbf338fb9975d0ddb2426ad4a0880a1d9179",
     ".pre-commit-config.yaml": "6a91678ed95e1f1af037ecaec993bb508cf973513bd0dcdbf4cf7a31b569f6c3",
     "AGENTS.md": "c19958b537936b89737ef1591ae1da62d2d3a3c849385d1e50cd83c69c6a16ee",
     "CLAUDE.md": "313e41a01e741188fe741e85b1979221d0c0d08418b76d7eefd558298f060ea7",
@@ -34,10 +34,11 @@
     "docs/decisions/0011-approval-gate-and-required-checks.md": "a2b87b45d3777c1e20f57d5d855bcb4898347b41cba9e8628a1f0a54e5eeafe5",
     "docs/decisions/0012-build-row.md": "9f3dd31253329c39cc1bdd6c7421536983e68e453accd86c75fe8dc3b247960b",
     "docs/decisions/0013-approval-covers-test-lock.md": "bd0aa57686fbb8319da18b1f20d1c7e3bfdc07b353adacdc6b48ec46c74471c8",
+    "docs/decisions/0014-gitleaks-cli-for-org-repo.md": "6f04d17603e97f53fca49e7713bc67651f1274b2be55ea8da2686ef7ff14eb87",
     "docs/governance/context-rules.json": "de5cb2463a21353efd6cf5d6736d3fe3b8720f72c848b865aa802ef2d598eb9b",
     "docs/governance/holdout.ref.json": "df0240cb8418e858102043513d2fd52be13a316f5cea93d6109e395534fe171f",
     "docs/governance/thresholds.json": "c010a80fb3461423b852b2ef0790dc153d34b1a07beb84b296aa284d597780bc",
-    "docs/governance/verify-signoff.json": "1f80b12120e89d3791ffcce283b1ff2049ded97d1d105f5587bec3dd4b7ede4c",
+    "docs/governance/verify-signoff.json": "af19c88e51942d97d110e78e87ae1cac22eb2f7c3a7354cb9f12479ccfe8f9d4",
     "docs/governance/verify-signoff.md": "01a579334b5c42e0eec06a4bda508e562e8f09120200d5fb29097fbb8f6b0b7c",
     "hooks/lock_tests.py": "9f920c4977a7c5c9bee20076362e2e73f6d4d0d9b240cc7a129ed29d0bc40b1f",
     "hooks/notify.py": "d143ff1cf3ad13d1a6cf2af85373f217ec73f6bf1734b16139b6623608d5cd6e",
