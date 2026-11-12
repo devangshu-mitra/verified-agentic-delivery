@@ -121,3 +121,43 @@ def test_stop_hook_active_never_blocks(repo):
     output, _ = stop_gate.evaluate({"last_assistant_message": "Done.", "stop_hook_active": True}, repo)
     assert "decision" not in output
     assert "NOT verified" in output["systemMessage"]
+
+
+# --- the "verify passed" rule is enforced by this hook (vad.verify.claim_gate) ---------
+
+
+def _append_verify(root: Path, exit_code: int) -> None:
+    from vad.verify import record
+
+    record.append_record(
+        root,
+        kind="verify",
+        command=record.CANONICAL_VERIFY_COMMAND,
+        exit_code=exit_code,
+        stdout_sha256=record.hash_text("out"),
+        stderr_sha256=record.hash_text(""),
+        git_commit_sha=record.current_commit_sha(root),
+        git_dirty=False,
+        mode="full",
+    )
+
+
+def test_claim_of_pass_with_nonzero_recorded_exit_is_blocked(repo):
+    _append_verify(repo, exit_code=1)
+    output, _ = stop_gate.evaluate({"last_assistant_message": "verify passed"}, repo)
+    assert output["decision"] == "block"
+    assert "claims success" in output["reason"]
+    assert "recorded exit code is 1" in output["reason"]
+
+
+def test_claim_of_done_with_no_recorded_exit_is_blocked(repo):
+    output, _ = stop_gate.evaluate({"last_assistant_message": "Done."}, repo)
+    assert output["decision"] == "block"
+    assert "no exit code is recorded" in output["reason"]
+
+
+def test_claim_of_pass_with_exit_zero_record_is_not_blocked(repo):
+    _append_verify(repo, exit_code=0)
+    output, err = stop_gate.evaluate({"last_assistant_message": "verify passed; exit code 0"}, repo)
+    assert output is None
+    assert err == ""
