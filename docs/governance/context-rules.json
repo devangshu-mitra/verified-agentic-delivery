@@ -431,8 +431,8 @@
       "file": ".claude/skills/verify/SKILL.md",
       "sha256": "a0633997714c42e55b1cc1778fcafa0ed57cb35277ad54dc4b2e1b85b20ca29e",
       "text": "never say \"verify passed\" or \"done\" when the exit code is nonzero, and never suggest editing a test to make it pass (agents.md: \"never edit, weaken, or delete a test to make it pass\").",
-      "enforced_by": "prose-only",
-      "note": "Skill instruction; any change to it needs owner approval through the harness lock."
+      "enforced_by": "hooks/stop_gate.py",
+      "note": "Stop hook calls src/vad/verify/claim_gate.py::check_log on every stop payload: a message claiming 'verify passed' or 'done' is blocked when the exit code recorded for the commit is nonzero or absent (tests/verify/test_claim_gate.py). The test-editing half of the sentence is enforced by hooks/lock_tests.py, mapped on AGENTS.md's own sentence."
     },
     {
       "file": ".claude/skills/verify/SKILL.md",

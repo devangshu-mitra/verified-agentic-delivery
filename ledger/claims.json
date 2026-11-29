@@ -311,11 +311,13 @@
       "grade": "BM",
       "stratum": "PARAM",
       "verification": "verified",
-      "expires": "2026-11-06"
+      "expires": "2027-05-12",
+      "reverified_at": "2026-11-12",
+      "reverification_note": "arXiv:2511.04064 is still at v1 (no newer version published). Abstract confirms the claim: state-of-the-art agents 'can fulfill approximately 50% of requirements' on E2EDevBench, with success 'critically dependent on the architectural strategy', and the 'primary bottleneck is the omission of requirements and inadequate self-verification'. Claim unchanged; expiry extended 6 months."
     },
     {
       "id": "C033",
-      "claim": "LLM planning performance splits into two distinct competencies — operational reasoning (local action applicability, immediate state transitions) and structural enumeration (goal reachability, landmark structure) — with operational reasoning improving under model scaling and longer reasoning traces while structural enumeration stays comparatively insensitive to scale.",
+      "claim": "LLM planning performance splits into two distinct competencies \u2014 operational reasoning (local action applicability, immediate state transitions) and structural enumeration (goal reachability, landmark structure) \u2014 with operational reasoning improving under model scaling and longer reasoning traces while structural enumeration stays comparatively insensitive to scale.",
       "source": "'What We Talk About When We Talk About LLM Planning: Evidence for Two Distinct Planning Abilities', arXiv:2607.11197 v1",
       "source_date": "2026-07-13",
       "grade": "BM",

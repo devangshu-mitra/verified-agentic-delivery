@@ -17,6 +17,11 @@ here and passed explicitly). Then:
   ``{"decision": "block", "reason": ...}`` telling the agent to run
   ``scripts/record_verify.py`` on a committed, clean tree or to say plainly that the work
   is not verified.
+- Independently, ``vad.verify.claim_gate`` checks the message against the exit code recorded
+  for this commit: a "verify passed" / "done" claim over a nonzero or missing exit code is
+  always a reason to block. That module is what makes .claude/skills/verify/SKILL.md's
+  "never say \"verify passed\" or \"done\" when the exit code is nonzero" enforced by code
+  rather than prose; this hook is the only place that can see an agent's words.
 - No delivery claim: never block; if done_check fails, add an advisory ``systemMessage``.
 
 Claude Code also caps consecutive stop-hook continuations (8 by default), a second backstop
@@ -125,16 +130,20 @@ def is_delivery_claim(message: object) -> bool:
 def evaluate(payload: dict, root: Path) -> tuple[dict | None, str]:
     """(JSON output or None, stderr text) for one Stop payload."""
     sys.path.append(str(Path(__file__).resolve().parent.parent / "src"))
-    from vad.verify import done_check, record
+    from vad.verify import claim_gate, done_check, record
 
     sha = record.current_commit_sha(root)
     if sha is None:
         errors = ["HEAD does not name a commit (nothing committed yet?)"]
     else:
         errors, _notes = done_check.check(root, sha)
-    if not errors:
+    # The specific rule this hook also enforces: a message may not claim "verify passed"
+    # or "done" while the exit code recorded for this commit is nonzero, or when no exit
+    # code was recorded at all (vad.verify.claim_gate, mapped in context-rules.json).
+    claim_errors, _claim_notes = claim_gate.check_log(root, sha, payload.get("last_assistant_message"))
+    if not errors and not claim_errors:
         return None, ""
-    summary = "; ".join(errors[:5])
+    summary = "; ".join([*claim_errors, *errors][:5])
     where = sha[:12] if sha else "HEAD"
     if payload.get("stop_hook_active") is True:
         return {"systemMessage": f"VAD: work at {where} is NOT verified locally: {summary}"}, ""

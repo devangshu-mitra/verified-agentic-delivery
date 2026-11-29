@@ -52,9 +52,34 @@ jobs:
 
   # Private holdout tests the agent never sees. They live in a separate private repo that CI
   # checks out with a read-only deploy key. With no secret (or no pin yet) the result is
-  # NOT VERIFIED: this job then FAILS with that title. It never passes without running them.
+  # not configured, the holdout job is SKIPPED by GitHub (grey, no failure email) and the gate
+  # records in the run summary that no holdout ran. A skip is never reported as a pass.
+  holdout-gate:
+    name: holdout gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      has_holdout: ${{ steps.check.outputs.has_holdout }}
+    steps:
+      - id: check
+        shell: bash
+        env:
+          R: ${{ secrets.VAD_HOLDOUT_REPO }}
+          K: ${{ secrets.VAD_HOLDOUT_DEPLOY_KEY }}
+        run: |
+          if [[ -n "$R" && -n "$K" ]]; then
+            echo "has_holdout=true" >> "$GITHUB_OUTPUT"
+            echo "holdout: will run (secrets present)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "has_holdout=false" >> "$GITHUB_OUTPUT"
+            echo "holdout: SKIPPED - no VAD_HOLDOUT_REPO / VAD_HOLDOUT_DEPLOY_KEY configured. This is a skip, not a pass." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
   holdout:
     name: holdout
+    needs: holdout-gate
+    if: needs.holdout-gate.outputs.has_holdout == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

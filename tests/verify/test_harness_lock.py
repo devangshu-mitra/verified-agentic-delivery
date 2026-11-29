@@ -134,6 +134,30 @@ def test_prose_only_reported_as_note(tmp_path):
     assert any("not enforced by code (prose-only)" in n for n in notes)
 
 
+def test_claim_of_pass_rule_is_mapped_to_enforcing_code(tmp_path):
+    """The skill's 'never say "verify passed" ... nonzero' sentence must name real code.
+
+    The rule used to be prose-only: stated in .claude/skills/verify/SKILL.md, nothing in
+    the repo enforced it. It is now mapped to the Stop hook, which calls
+    vad.verify.claim_gate on every stop payload (tests/verify/test_claim_gate.py and
+    tests/verify/test_stop_gate.py pin the behaviour). This test pins the registry side:
+    the entry exists, it is not prose-only, and the file it names is present.
+    """
+    root = copy_repo(tmp_path)
+    rules = json.loads((root / hl.RULES_PATH).read_text())
+    entry = next(
+        r
+        for r in rules["rules"]
+        if r["file"] == ".claude/skills/verify/SKILL.md" and 'never say "verify passed"' in r["text"]
+    )
+    assert entry["enforced_by"] != "prose-only"
+    assert (root / entry["enforced_by"]).is_file()
+
+    errors, notes = hl.check_context_rules(root)
+    assert errors == []
+    assert not any("never say" in n and "not enforced by code" in n for n in notes), notes
+
+
 def test_missing_agents_md_fails_closed(tmp_path):
     root = copy_repo(tmp_path)
     (root / "AGENTS.md").unlink()
