@@ -1,6 +1,6 @@
 [project]
 name = "verified-agentic-delivery"
-version = "0.0.0"
+version = "0.1.0"
 description = "Verified Agentic Delivery (VAD): evidence-gated, self-attacking, self-updating harness for AI coding agents."
 readme = "README.md"
 requires-python = ">=3.11"
