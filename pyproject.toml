@@ -8,7 +8,7 @@ authors = [{ name = "Devangshu Mitra" }]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["ruff==0.16.9", "pytest==9.1.1", "pre-commit==4.6.2"]
+dev = ["ruff==0.16.9", "pytest==9.2.0", "pre-commit==4.6.2"]
 
 [project.scripts]
 vad = "vad.cli:main"
